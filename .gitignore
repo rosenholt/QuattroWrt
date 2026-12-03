@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.private*
+*.bin
+*.ipk
+*.apk
+*.img
+*.tar.gz
+dist/
+password.txt

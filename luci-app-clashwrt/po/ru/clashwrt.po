@@ -1,0 +1,1766 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-clashwrt\n"
+"MIME-Version: 1.0\n"
+"Last-Translator: ClashWrt\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Status unavailable."
+msgstr "Состояние недоступно."
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Firewall ruleset"
+msgstr "Правила файрвола"
+
+msgid "mihomo daemon"
+msgstr "Служба mihomo"
+
+msgid "Tun device"
+msgstr "Tun-интерфейс"
+
+msgid "Tun route"
+msgstr "Маршрут в tun"
+
+msgid "TPROXY port"
+msgstr "Порт TPROXY"
+
+msgid "Redirect port"
+msgstr "Порт redirect"
+
+msgid "Testing, this takes a few seconds…"
+msgstr "Проверка, это займёт несколько секунд…"
+
+msgid "No output."
+msgstr "Нет вывода."
+
+msgid "Test TPROXY support"
+msgstr "Проверить поддержку TPROXY"
+
+msgid "Status"
+msgstr "Состояние"
+
+msgid "enabled"
+msgstr "включено"
+
+msgid "disabled"
+msgstr "выключено"
+
+msgid "Disable protocol split"
+msgstr "Выключить разделение протоколов"
+
+msgid "Enable protocol split"
+msgstr "Включить разделение протоколов"
+
+msgid "TCP / UDP protocol split"
+msgstr "Разделение протоколов TCP и UDP"
+
+msgid "Interception mode"
+msgstr "Режим перехвата"
+
+msgid "TPROXY — TCP + UDP"
+msgstr "TPROXY — TCP + UDP"
+
+msgid "TPROXY for TCP + tun for UDP"
+msgstr "TPROXY для TCP + tun для UDP"
+
+msgid "Tun — TCP + UDP"
+msgstr "Tun — TCP + UDP"
+
+msgid "NAT redirect for TCP + tun for UDP"
+msgstr "NAT-redirect для TCP + tun для UDP"
+
+msgid "LAN device"
+msgstr "Интерфейс локальной сети"
+
+msgid "Mihomo directory"
+msgstr "Каталог mihomo"
+
+msgid "Manage firewall zone"
+msgstr "Управлять зоной файрвола"
+
+msgid "Block QUIC"
+msgstr "Блокировать QUIC"
+
+msgid "Hijack LAN DNS"
+msgstr "Перехватывать DNS локальной сети"
+
+msgid "Bypass destinations"
+msgstr "Исключённые назначения"
+
+msgid "Bypass clients"
+msgstr "Исключённые клиенты"
+
+msgid "Advanced"
+msgstr "Дополнительно"
+
+msgid "Mihomo DNS port"
+msgstr "DNS-порт mihomo"
+
+msgid "Mihomo API port"
+msgstr "API-порт mihomo"
+
+msgid "Mihomo routing mark"
+msgstr "Метка маршрутизации mihomo"
+
+msgid "TCP fwmark"
+msgstr "Метка fwmark для TCP"
+
+msgid "Tun fwmark"
+msgstr "Метка fwmark для tun"
+
+msgid "TPROXY routing table"
+msgstr "Таблица маршрутизации TPROXY"
+
+msgid "Tun routing table"
+msgstr "Таблица маршрутизации tun"
+
+msgid "Rule preference"
+msgstr "Приоритет правила"
+
+msgid "Tun wait (seconds)"
+msgstr "Ожидание tun (секунды)"
+
+msgid "Downloading and installing…"
+msgstr "Загрузка и установка…"
+
+msgid "Install selected"
+msgstr "Установить выбранную"
+
+msgid "Enter a URL first."
+msgstr "Сначала укажите ссылку."
+
+msgid "Install from URL"
+msgstr "Установить по ссылке"
+
+msgid "Web dashboard"
+msgstr "Веб-панель"
+
+msgid "Dashboard:"
+msgstr "Панель:"
+
+msgid "Or install any other dashboard from a .tar.gz archive containing index.html. Note that .zip is not supported: OpenWrt images routinely ship without unzip."
+msgstr "Либо установите любую другую панель из архива .tar.gz с файлом index.html. Формат .zip не поддерживается: в образах OpenWrt обычно нет unzip."
+
+msgid "Checking…"
+msgstr "Проверка…"
+
+msgid "Check syntax"
+msgstr "Проверить синтаксис"
+
+msgid "Save and apply"
+msgstr "Сохранить и применить"
+
+msgid "The configuration will be checked, backed up and installed, then mihomo will be restarted. If the check fails nothing is changed."
+msgstr "Конфигурация будет проверена, сохранена в резервную копию и установлена, затем mihomo перезапустится. Если проверка не пройдёт, ничего не изменится."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Applying…"
+msgstr "Применение…"
+
+msgid "Reloaded from disk."
+msgstr "Перечитано с диска."
+
+msgid "Discard changes"
+msgstr "Отменить изменения"
+
+msgid "Backups:"
+msgstr "Резервные копии:"
+
+msgid "Restoring…"
+msgstr "Восстановление…"
+
+msgid "Restore selected"
+msgstr "Восстановить выбранную"
+
+msgid "nothing open"
+msgstr "ничего не открыто"
+
+msgid "Delete file"
+msgstr "Удалить файл"
+
+msgid "Delete %s? A config that still refers to it will fail to load."
+msgstr "Удалить %s? Конфигурация, которая на него ссылается, перестанет загружаться."
+
+msgid "Deleted."
+msgstr "Удалено."
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Lines"
+msgstr "Строк"
+
+msgid "Bytes"
+msgstr "Байт"
+
+msgid "Enter a file name first."
+msgstr "Сначала укажите имя файла."
+
+msgid "New file staged. It is created on the router when you save."
+msgstr "Новый файл подготовлен. Он будет создан на роутере при сохранении."
+
+msgid "New file"
+msgstr "Новый файл"
+
+msgid "Open or create a file first."
+msgstr "Сначала откройте или создайте файл."
+
+msgid "Saved."
+msgstr "Сохранено."
+
+msgid "Save file"
+msgstr "Сохранить файл"
+
+msgid "Rule files"
+msgstr "Файлы правил"
+
+msgid "Files in %s"
+msgstr "Файлы в %s"
+
+msgid "Everything direct, except the selected lists"
+msgstr "Всё напрямую, кроме выбранных списков"
+
+msgid "Everything through the proxy, except Russia"
+msgstr "Всё через прокси, кроме России"
+
+msgid "empty = all nodes"
+msgstr "пусто = все узлы"
+
+msgid "No nodes yet."
+msgstr "Узлов пока нет."
+
+msgid "Parsed %d node(s): %d UDP-native (%s), %d TCP-based."
+msgstr "Разобрано узлов: %d. Из них с родным UDP — %d (%s), поверх TCP — %d."
+
+msgid "Splitting will have nothing to send UDP through."
+msgstr "Разделять нечем: не найдено ни одного узла с родным UDP."
+
+msgid "Subscription only — node protocols are unknown until it is fetched, so the split relies on the name filters below."
+msgstr "Только подписка — протоколы узлов неизвестны, пока она не загружена, поэтому разделение опирается на фильтры имён ниже."
+
+msgid "%d line(s) could not be parsed."
+msgstr "Не удалось разобрать строк: %d."
+
+msgid "Add a subscription URL or at least one working node link first."
+msgstr "Сначала добавьте ссылку на подписку или хотя бы одну рабочую ссылку узла."
+
+msgid "Generated. Review it below, then apply."
+msgstr "Сгенерировано. Просмотрите ниже и примените."
+
+msgid "Generate"
+msgstr "Сгенерировать"
+
+msgid "Replace configuration"
+msgstr "Заменить конфигурацию"
+
+msgid "This replaces mihomo's config.yaml. The current one is backed up first, and nothing is installed unless mihomo accepts the new file."
+msgstr "Это заменит config.yaml mihomo. Текущий файл сначала копируется в резерв, и ничего не устанавливается, пока mihomo не примет новый."
+
+msgid "Replace and apply"
+msgstr "Заменить и применить"
+
+msgid "Apply configuration"
+msgstr "Применить конфигурацию"
+
+msgid "Setup wizard"
+msgstr "Мастер настройки"
+
+msgid "Subscription URLs"
+msgstr "Ссылки на подписки"
+
+msgid "One per line. Each becomes a proxy-provider."
+msgstr "По одной в строке. Каждая станет proxy-provider."
+
+msgid "Node links"
+msgstr "Ссылки узлов"
+
+msgid "vless://, vmess://, trojan://, ss://, hysteria2://, tuic:// — one per line."
+msgstr "vless://, vmess://, trojan://, ss://, hysteria2://, tuic:// — по одной в строке."
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "Custom servers, one per line. If filled, these win over the preset."
+msgstr "Свои серверы, по одному в строке. Если поле заполнено, оно важнее пресета."
+
+msgid "Routing strategy"
+msgstr "Стратегия маршрутизации"
+
+msgid "Lists"
+msgstr "Списки"
+
+msgid "Used by the \"everything direct, except…\" strategy."
+msgstr "Используются стратегией «всё напрямую, кроме…»."
+
+msgid "Split TCP and UDP across protocols"
+msgstr "Разделить TCP и UDP по протоколам"
+
+msgid "Sends UDP to QUIC-based nodes (Hysteria2, TUIC) and leaves everything else on the TCP-based ones. Worth doing when a subscription carries both: the QUIC protocols handle datagrams natively instead of tunnelling them."
+msgstr "Направляет UDP на узлы поверх QUIC (Hysteria2, TUIC), а остальное оставляет на узлах поверх TCP. Имеет смысл, когда в подписке есть и те и другие: протоколы поверх QUIC работают с датаграммами напрямую, а не тоннелируют их."
+
+msgid "UDP node filter (regex, Go RE2 — no lookahead):"
+msgstr "Фильтр UDP-узлов (регулярное выражение, Go RE2 — без опережающих проверок):"
+
+msgid "TCP node filter:"
+msgstr "Фильтр TCP-узлов:"
+
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Configuration"
+msgstr "Конфигурация"
+
+msgid "ClashWrt"
+msgstr "ClashWrt"
+
+msgid "checking…"
+msgstr "проверка…"
+
+msgid "unknown"
+msgstr "неизвестно"
+
+msgid "Applies to the configuration that is installed now, whether the wizard wrote it or you did. The result is checked before it replaces anything."
+msgstr "Применяется к той конфигурации, которая установлена сейчас — неважно, написал её мастер или вы сами. Результат проверяется перед заменой."
+
+msgid "unavailable"
+msgstr "недоступно"
+
+msgid "No dashboard list available."
+msgstr "Список панелей недоступен."
+
+msgid "Restarting mihomo…"
+msgstr "Перезапуск mihomo…"
+
+msgid "mihomo restarted."
+msgstr "mihomo перезапущен."
+
+msgid "Restart mihomo"
+msgstr "Перезапустить mihomo"
+
+msgid "Open dashboard"
+msgstr "Открыть панель"
+
+msgid "If the panel still looks unchanged, reload its tab once — the previous dashboard holds it in the browser cache until then."
+msgstr "Если панель выглядит по-прежнему, перезагрузите её вкладку один раз — до этого предыдущая панель держит её в кеше браузера."
+
+msgid "filter, e.g. an IP or a domain"
+msgstr "фильтр, например IP или домен"
+
+msgid "%d line(s)"
+msgstr "строк: %d"
+
+msgid "connecting to %s"
+msgstr "подключение к %s"
+
+msgid "this browser cannot read a streaming response"
+msgstr "этот браузер не умеет читать потоковый ответ"
+
+msgid "stream ended"
+msgstr "поток завершён"
+
+msgid "stream error: %s"
+msgstr "ошибка потока: %s"
+
+msgid "If mihomo is running, check that its API is reachable at %s."
+msgstr "Если mihomo запущен, проверьте доступность его API по адресу %s."
+
+msgid "nothing logged yet"
+msgstr "записей пока нет"
+
+msgid "reading from %s"
+msgstr "источник: %s"
+
+msgid "proxy-related"
+msgstr "связанное с прокси"
+
+msgid "everything"
+msgstr "всё"
+
+msgid "kernel"
+msgstr "ядро"
+
+msgid "mihomo (live)"
+msgstr "mihomo (в реальном времени)"
+
+msgid "system log"
+msgstr "системный журнал"
+
+msgid "Level:"
+msgstr "Уровень:"
+
+msgid "Show:"
+msgstr "Показывать:"
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Logs"
+msgstr "Логи"
+
+msgid "The live view is mihomo's own log, read straight from its API — this is where you see which rule matched a connection and which node carried it. The system log shows everything around it: the firewall engine, hotplug and the daemon being restarted."
+msgstr "В реальном времени показывается собственный лог mihomo, читаемый прямо из его API: здесь видно, какое правило сработало для соединения и через какой узел оно пошло. Системный журнал показывает всё вокруг: движок файрвола, hotplug и перезапуски службы."
+
+msgid "Source:"
+msgstr "Источник:"
+
+msgid "Filter:"
+msgstr "Фильтр:"
+
+msgid "Auto-scroll"
+msgstr "Автопрокрутка"
+
+msgid "update available"
+msgstr "доступно обновление"
+
+msgid "up to date"
+msgstr "актуальная версия"
+
+msgid "cannot tell"
+msgstr "не удалось определить"
+
+msgid "Update core"
+msgstr "Обновить ядро"
+
+msgid "Update ClashWrt"
+msgstr "Обновить ClashWrt"
+
+msgid "Downloading the core, this takes a while…"
+msgstr "Загрузка ядра, это займёт некоторое время…"
+
+msgid "Update finished. Reload this page to load the new interface — you may have to log in again, because the update restarts rpcd."
+msgstr "Обновление завершено. Перезагрузите страницу, чтобы получить новый интерфейс — возможно, придётся войти заново, так как обновление перезапускает rpcd."
+
+msgid "Lost contact with the router, which is what the last step of the update looks like: it restarts rpcd and ends this session. Log in again and reload the page."
+msgstr "Связь с роутером потеряна — именно так выглядит последний шаг обновления: он перезапускает rpcd и обрывает эту сессию. Войдите заново и перезагрузите страницу."
+
+msgid "Starting the update…"
+msgstr "Запуск обновления…"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "mihomo core"
+msgstr "ядро mihomo"
+
+msgid "Updating the core downloads the build for this CPU and restarts mihomo if it was running; your configuration is untouched. Updating ClashWrt re-runs the installer, which keeps /etc/config/clashwrt and config.yaml but replaces the LuCI pages — reload the page once it reports finished."
+msgstr "Обновление ядра скачивает сборку под этот процессор и перезапускает mihomo, если тот был запущен; конфигурация не затрагивается. Обновление ClashWrt заново запускает установщик: он сохраняет /etc/config/clashwrt и config.yaml, но заменяет страницы LuCI — после сообщения о завершении перезагрузите страницу."
+
+msgid "If unsure, try TPROXY first and fall back to NAT redirect + tun."
+msgstr "Если не уверены, начните с TPROXY, а при проблемах переходите на NAT-redirect + tun."
+
+msgid "Currently installed:"
+msgstr "Сейчас установлена:"
+
+msgid "Address:"
+msgstr "Адрес:"
+
+msgid "Editing:"
+msgstr "Редактируется:"
+
+msgid "present"
+msgstr "есть"
+
+msgid "absent"
+msgstr "нет"
+
+msgid "running"
+msgstr "работает"
+
+msgid "stopped"
+msgstr "остановлен"
+
+msgid "up"
+msgstr "поднят"
+
+msgid "missing"
+msgstr "отсутствует"
+
+msgid "ok"
+msgstr "в порядке"
+
+msgid "<strong>TPROXY</strong> is the correct transparent-proxy mechanism and the only one that preserves the original destination of UDP without a tun device — but on some kernels it is silently broken: the rule matches and marks the packet, yet it is never delivered to the transparent socket."
+msgstr "<strong>TPROXY</strong> — правильный механизм прозрачного проксирования и единственный, который сохраняет исходное назначение UDP без tun-интерфейса. Но на некоторых ядрах он незаметно сломан: правило срабатывает и помечает пакет, однако в прозрачный сокет он так и не попадает."
+
+msgid "<strong>NAT redirect</strong> always works but cannot carry UDP at all (there is no SO_ORIGINAL_DST for datagrams), so it has to be paired with a tun device."
+msgstr "<strong>NAT-redirect</strong> работает всегда, но совсем не умеет UDP: для датаграмм нет SO_ORIGINAL_DST, поэтому его приходится дополнять tun-интерфейсом."
+
+msgid "<strong>Tun</strong> works everywhere but every packet takes a trip through userspace, which costs throughput."
+msgstr "<strong>Tun</strong> работает везде, но каждый пакет проходит через пространство пользователя, что снижает пропускную способность."
+
+msgid "Bypass"
+msgstr "Обход"
+
+msgid "A list of your own"
+msgstr "Свой список"
+
+msgid "Work it out from mihomo's routing"
+msgstr "Определить по маршрутизации mihomo"
+
+msgid "List URL"
+msgstr "Ссылка на список"
+
+msgid "Plain CIDR per line, or a YAML <code>payload:</code> list. Anything that is not an IPv4 network is ignored."
+msgstr "По одной сети CIDR в строке либо список YAML <code>payload:</code>. Всё, что не является сетью IPv4, игнорируется."
+
+msgid "Refresh interval (seconds)"
+msgstr "Интервал обновления (секунды)"
+
+msgid "Refresh now"
+msgstr "Обновить сейчас"
+
+msgid "Downloading…"
+msgstr "Загрузка…"
+
+msgid "Russian sites through Yandex DNS"
+msgstr "Российские сайты через Яндекс DNS"
+
+msgid "Resolves Russian domains with Yandex over DoH, and everything else with the resolver chosen above. A resolver abroad returns whichever CDN node is closest to itself, so RU sites end up pointed at distant edges — and those answers are the ones least in need of hiding."
+msgstr "Российские домены разрешаются через Яндекс по DoH, остальные — выбранным выше резолвером. Зарубежный резолвер возвращает тот узел CDN, который ближе к нему самому, поэтому российские сайты оказываются направлены на далёкие точки — а именно эти ответы скрывать нужно меньше всего."
+
+msgid "Use Yandex DNS for the Russian domain set"
+msgstr "Использовать Яндекс DNS для набора российских доменов"
+
+msgid "Skip the proxy for"
+msgstr "Мимо прокси идёт"
+
+msgid "Nothing — everything goes to mihomo"
+msgstr "Ничего — весь трафик идёт в mihomo"
+
+msgid "Russian networks (ipdeny)"
+msgstr "Российские сети (ipdeny)"
+
+msgid "Russian networks (meta-rules-dat)"
+msgstr "Российские сети (meta-rules-dat)"
+
+msgid "Everything except what is blocked in Russia (Re-filter)"
+msgstr "Всё, кроме заблокированного в России (Re-filter)"
+
+msgid "Which way round"
+msgstr "В какую сторону"
+
+msgid "Skip the proxy for the listed addresses"
+msgstr "Мимо прокси идут адреса из списка"
+
+msgid "Skip the proxy for everything except the listed addresses"
+msgstr "Мимо прокси идёт всё, кроме адресов из списка"
+
+msgid "Done."
+msgstr "Готово."
+
+msgid "config.yaml cannot serve this"
+msgstr "config.yaml не может это обслужить"
+
+msgid "Its inbounds fit: "
+msgstr "Его входящие подходят для: "
+
+msgid "matches config.yaml"
+msgstr "совпадает с config.yaml"
+
+msgid "config.yaml not readable"
+msgstr "config.yaml не прочитан"
+
+msgid "https://example.com or a service name, e.g. youtube"
+msgstr "https://example.com или название сервиса, например youtube"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "No sites added."
+msgstr "Сайты не добавлены."
+
+msgid "Not recognised as a site — enter a URL, a hostname, or a service name."
+msgstr "Не похоже на сайт — введите URL, имя хоста или название сервиса."
+
+msgid "Will add %d domain(s): %s"
+msgstr "Будет добавлено доменов: %d — %s"
+
+msgid "Added %d domain(s): %s"
+msgstr "Добавлено доменов: %d — %s"
+
+msgid "The installed config.yaml has %d inline node(s) that the wizard cannot recover from it. Generating without pasting their links again drops them."
+msgstr "В установленном config.yaml есть узлов, заданных прямо в файле: %d. Мастер не может восстановить их ссылки. Если не вставить ссылки заново, при генерации эти узлы пропадут."
+
+msgid "A generated configuration only has the Proxy group. Pick Proxy or DIRECT, or use \"Add to current config only\" to target \"%s\"."
+msgstr "В сгенерированной конфигурации есть только группа Proxy. Выберите Proxy или DIRECT либо используйте «Добавить только в текущий конфиг», чтобы направить сайты в «%s»."
+
+msgid "The preview holds the \"add to current config\" result. Press Generate first, or use \"Add to current config only\" to apply it."
+msgstr "В предпросмотре результат «добавления в текущий конфиг». Сначала нажмите «Сгенерировать» или примените его кнопкой «Добавить только в текущий конфиг»."
+
+msgid "Add at least one site first."
+msgstr "Сначала добавьте хотя бы один сайт."
+
+msgid "Every one of these sites is already in the config for that group."
+msgstr "Все эти сайты уже есть в конфиге для этой группы."
+
+msgid "Rules are inserted before the first catch-all rule; the rest of the file is untouched. Review the result below, then confirm."
+msgstr "Правила вставляются перед первым общим правилом, остальной файл не меняется. Проверьте результат ниже и подтвердите."
+
+msgid "Add sites to current configuration"
+msgstr "Добавить сайты в текущую конфигурацию"
+
+msgid "This adds %d site(s) to the rules of the installed config.yaml, sending them to \"%s\". The current file is backed up first, and nothing is installed unless mihomo accepts the result."
+msgstr "В правила установленного config.yaml будет добавлено сайтов: %d, они пойдут в группу «%s». Сначала делается резервная копия, и ничего не устанавливается, пока mihomo не примет результат."
+
+msgid "Add and apply"
+msgstr "Добавить и применить"
+
+msgid "Add to current config only"
+msgstr "Добавить только в текущий конфиг"
+
+msgid "config.yaml could not be read."
+msgstr "Не удалось прочитать config.yaml."
+
+msgid "Fields reloaded from the installed config.yaml."
+msgstr "Поля перезагружены из установленного config.yaml."
+
+msgid "Reload from config.yaml"
+msgstr "Перечитать из config.yaml"
+
+msgid "Sites"
+msgstr "Сайты"
+
+msgid "Add a website by URL or by service name. Its domains are written into the config as plain rules and sent to the chosen group, ahead of the lists above."
+msgstr "Добавьте сайт по URL или названию сервиса. Его домены записываются в конфиг обычными правилами и направляются в выбранную группу — раньше списков выше."
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Added %d domain(s) to the editor: %s. Not saved yet — check the syntax, then save."
+msgstr "В редактор добавлено доменов: %d — %s. Пока не сохранено — проверьте синтаксис и сохраните."
+
+msgid "Add site:"
+msgstr "Добавить сайт:"
+
+msgid "Show all %d sites"
+msgstr "Показать все сайты: %d"
+
+msgid "Show only the first %d"
+msgstr "Показать только первые %d"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Renaming…"
+msgstr "Переименование…"
+
+msgid "New name for \"%s\":"
+msgstr "Новое имя для «%s»:"
+
+msgid "Rename backup"
+msgstr "Переименовать копию"
+
+msgid "Deleting…"
+msgstr "Удаление…"
+
+msgid "Delete backup"
+msgstr "Удалить копию"
+
+msgid "Use a name like config-before-upgrade.yaml: it must start with \"config-\", end with \".yaml\", and contain only letters, digits, dots, dashes and underscores."
+msgstr "Используйте имя вида config-before-upgrade.yaml: оно должно начинаться с «config-», заканчиваться на «.yaml» и содержать только латинские буквы, цифры, точки, дефисы и подчёркивания."
+
+msgid "Delete the backup \"%s\"? This cannot be undone."
+msgstr "Удалить резервную копию «%s»? Это действие необратимо."
+
+msgid "A backup with that name already exists."
+msgstr "Резервная копия с таким именем уже существует."
+
+msgid "The new name is the same as the old one."
+msgstr "Новое имя совпадает со старым."
+
+msgid "Nothing to preview yet: add a subscription URL or a node link, and pick Proxy or DIRECT for added sites."
+msgstr "Пока нечего показывать: добавьте URL подписки или ссылку на узел и выберите Proxy или DIRECT для добавленных сайтов."
+
+msgid "Install from a URL"
+msgstr "Установить по ссылке"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "The router did not answer. Reload the page."
+msgstr "Роутер не ответил. Перезагрузите страницу."
+
+msgid "Direct"
+msgstr "Напрямую"
+
+msgid "The core is running, but the proxy is off: all traffic goes out directly."
+msgstr "Ядро работает, но прокси выключен: весь трафик идёт напрямую."
+
+msgid "Off"
+msgstr "Выключено"
+
+msgid "The mihomo core is not installed yet. All traffic goes out directly."
+msgstr "Ядро mihomo ещё не установлено. Весь трафик идёт напрямую."
+
+msgid "Everything is off. All traffic goes out directly."
+msgstr "Всё выключено. Весь трафик идёт напрямую."
+
+msgid "Bypassed"
+msgstr "В обход"
+
+msgid "The proxy path is down, so traffic goes direct until it recovers."
+msgstr "Путь через прокси не работает, поэтому трафик идёт напрямую, пока он не восстановится."
+
+msgid "Broken"
+msgstr "Неисправно"
+
+msgid "The proxy is on but the core is not running, so traffic is being lost. Start the core or turn the proxy off."
+msgstr "Прокси включён, но ядро не работает, поэтому трафик теряется. Запустите ядро или выключите прокси."
+
+msgid "The proxy is on but its firewall rules are missing. Turn it off and on again."
+msgstr "Прокси включён, но его правил файрвола нет. Выключите и включите его снова."
+
+msgid "No internet"
+msgstr "Нет интернета"
+
+msgid "Your internet connection is down. The proxy cannot fix that."
+msgstr "Интернет-соединение не работает. Прокси тут не поможет."
+
+msgid "Protected"
+msgstr "Защищено"
+
+msgid "Traffic from your network goes through the proxy."
+msgstr "Трафик вашей сети идёт через прокси."
+
+msgid "Hand-maintained lists a config refers to as file-backed rule providers."
+msgstr "Списки, которые вы ведёте вручную и на которые конфиг ссылается как на файловые наборы правил."
+
+msgid "Example"
+msgstr "Пример"
+
+msgid "Reference a list as <code>{ behavior: classical, type: file, format: text, path: ./lst/mylist.txt }</code>. One rule per line, such as <code>DOMAIN-SUFFIX,example.com</code>."
+msgstr "Подключите список так: <code>{ behavior: classical, type: file, format: text, path: ./lst/mylist.txt }</code>. По одному правилу в строке, например <code>DOMAIN-SUFFIX,example.com</code>."
+
+msgid "No backups yet. One is made each time you save."
+msgstr "Резервных копий пока нет. Копия создаётся при каждом сохранении."
+
+msgid "The previous version is kept every time you save."
+msgstr "При каждом сохранении прежняя версия сохраняется."
+
+msgid "Editor"
+msgstr "Редактор"
+
+msgid "Backups"
+msgstr "Копии"
+
+msgid "Edit config.yaml. Mihomo must accept a change before it is installed."
+msgstr "Правка config.yaml. Изменение ставится, только если mihomo его принял."
+
+msgid "Live mihomo log, or the system log."
+msgstr "Живой журнал mihomo или системный журнал."
+
+msgid "What each log shows"
+msgstr "Что показывает каждый журнал"
+
+msgid "Proxy"
+msgstr "Прокси"
+
+msgid "Steers your network into the core. Off: it behaves as if ClashWrt were not installed. Starts off."
+msgstr "Направляет трафик сети в ядро. Выключено: сеть работает, будто ClashWrt не установлен. По умолчанию выключено."
+
+msgid "The engine itself. Off: it also stays stopped after a reboot. Starts on."
+msgstr "Сам движок. Выключено: после перезагрузки он тоже не запустится. По умолчанию включено."
+
+msgid "Everything"
+msgstr "Всё сразу"
+
+msgid "Both together, in the safe order. Use this when something is wrong."
+msgstr "Оба сразу, в безопасном порядке. Используйте, если что-то пошло не так."
+
+msgid "Switching on…"
+msgstr "Включаю…"
+
+msgid "Switching off…"
+msgstr "Выключаю…"
+
+msgid "Turn off the core?"
+msgstr "Выключить ядро?"
+
+msgid "The proxy is still on. With the core off, your network would lose its connection until the proxy is turned off too."
+msgstr "Прокси всё ещё включён. Если выключить ядро, сеть потеряет соединение, пока не выключить и прокси."
+
+msgid "Turn off both (recommended)"
+msgstr "Выключить оба (рекомендуется)"
+
+msgid "Restart core"
+msgstr "Перезапустить ядро"
+
+msgid "Watchdog is on. The VPN is responding, all is well."
+msgstr "Сторож включён. VPN отвечает, всё хорошо."
+
+msgid "The watchdog has just started and is still looking around."
+msgstr "Сторож только запустился и пока присматривается."
+
+msgid "The VPN stopped responding. Checking again (%s of %s)."
+msgstr "VPN перестал отвечать. Проверяю ещё раз (%s из %s)."
+
+msgid "The VPN is not responding, so the internet goes direct. It can come back in %s s at the earliest."
+msgstr "VPN не отвечает, поэтому интернет идёт напрямую. Вернётся не раньше чем через %s с."
+
+msgid "There is no internet at all, so the VPN is not to blame. Waiting."
+msgstr "Интернета нет совсем, VPN тут ни при чём. Жду."
+
+msgid "The proxy is off, so the watchdog has nothing to do."
+msgstr "Прокси выключен, сторожу делать нечего."
+
+msgid "Cannot check the VPN: %s"
+msgstr "Не удаётся проверить VPN: %s"
+
+msgid "The watchdog is not running."
+msgstr "Сторож не запущен."
+
+msgid "Probing…"
+msgstr "Проверяю…"
+
+msgid "Probe now"
+msgstr "Проверить сейчас"
+
+msgid "Restore the proxy now?"
+msgstr "Вернуть прокси сейчас?"
+
+msgid "This brings the proxy back right away, even if the VPN is still not working. After a short pause the watchdog will check it again."
+msgstr "Прокси вернётся сразу, даже если VPN ещё не работает. Через короткую паузу сторож проверит его снова."
+
+msgid "Restore now"
+msgstr "Вернуть сейчас"
+
+msgid "Restore proxy now"
+msgstr "Вернуть прокси сейчас"
+
+msgid "Turn it on in Settings"
+msgstr "Включить в настройках"
+
+msgid "Watchdog"
+msgstr "Сторож"
+
+msgid "Website names may not open: DNS could not be switched away from the stopped core."
+msgstr "Сайты по названию могут не открываться: DNS не удалось переключить с остановленного ядра."
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Group: %s · failed probes: %s · passed probes: %s · quick relapses: %s"
+msgstr "Группа: %s · неудачных проверок: %s · удачных проверок: %s · быстрых повторов сбоя: %s"
+
+msgid "on"
+msgstr "вкл"
+
+msgid "off"
+msgstr "выкл"
+
+msgid "Start the core first."
+msgstr "Сначала запустите ядро."
+
+msgid "The core is not installed. Install it from Settings."
+msgstr "Ядро не установлено. Установите его в настройках."
+
+msgid "Update available"
+msgstr "Есть обновление"
+
+msgid "Status and kill switches. Everything else is in the tabs above."
+msgstr "Состояние и аварийные выключатели. Всё остальное — на вкладках выше."
+
+msgid "Start and stop live on the Overview page."
+msgstr "Запуск и остановка — на странице «Обзор»."
+
+msgid "Checks that this kernel delivers TPROXY packets. Briefly attaches a test interface."
+msgstr "Проверяет, доставляет ли это ядро пакеты TPROXY. Ненадолго создаёт тестовый интерфейс."
+
+msgid "More about the test"
+msgstr "Подробнее о проверке"
+
+msgid "Recommends an interception mode. Requires socat."
+msgstr "Рекомендует режим перехвата. Нужен socat."
+
+msgid "Update the mihomo core?"
+msgstr "Обновить ядро mihomo?"
+
+msgid "mihomo restarts for a moment. Your configuration is untouched."
+msgstr "mihomo ненадолго перезапустится. Конфигурация не изменится."
+
+msgid "Update ClashWrt?"
+msgstr "Обновить ClashWrt?"
+
+msgid "The installer replaces the pages and restarts rpcd. You may have to log in again."
+msgstr "Установщик заменит страницы и перезапустит rpcd. Возможно, придётся войти заново."
+
+msgid "What updating does"
+msgstr "Что делает обновление"
+
+msgid "Sends UDP to QUIC nodes, the rest to TCP nodes. Currently"
+msgstr "UDP идёт на QUIC-узлы, остальное — на TCP-узлы. Сейчас"
+
+msgid "How it works"
+msgstr "Как это работает"
+
+msgid "Safe defaults are set. Change only what you need."
+msgstr "Безопасные значения уже заданы. Меняйте только нужное."
+
+msgid "Basic"
+msgstr "Основные"
+
+msgid "Maintenance"
+msgstr "Обслуживание"
+
+msgid "How LAN traffic is caught. The default works on every kernel."
+msgstr "Как перехватывается трафик локальной сети. Значение по умолчанию работает на любом ядре."
+
+msgid "Which one should I pick?"
+msgstr "Что выбрать?"
+
+msgid "Only traffic arriving on this device is intercepted. Default: br-lan."
+msgstr "Перехватывается только трафик, приходящий на это устройство. По умолчанию: br-lan."
+
+msgid "Sends LAN DNS queries to mihomo. Default: off. Leave off if dnsmasq already forwards to mihomo."
+msgstr "Отправляет DNS-запросы локальной сети в mihomo. По умолчанию: выкл. Оставьте выключенным, если dnsmasq уже пересылает запросы в mihomo."
+
+msgid "Makes browsers fall back to TCP, which the proxy carries more reliably where UDP is throttled. Default: on. Turn off when UDP is proxied well."
+msgstr "Заставляет браузеры переходить на TCP, который прокси передаёт надёжнее там, где UDP замедляют. По умолчанию: вкл. Выключите, если UDP проксируется хорошо."
+
+msgid "VPN watchdog"
+msgstr "Сторож VPN"
+
+msgid "Turns the proxy off for you if the VPN stops working, and back on when it recovers. Default: on."
+msgstr "Сам выключает прокси, если VPN перестал работать, и включает обратно, когда он восстановится. По умолчанию: вкл."
+
+msgid "It tests the proxy every few seconds. After repeated failures with the internet itself up, LAN traffic goes direct until the proxy answers again. Switching the proxy off yourself always wins."
+msgstr "Он проверяет прокси каждые несколько секунд. После повторных сбоев при работающем интернете трафик сети идёт напрямую, пока прокси не ответит снова. Если вы сами выключили прокси, это решение главнее."
+
+msgid "While it is bypassed, DNS is switched to your uplink resolver, and switched back when the proxy returns."
+msgstr "Пока прокси обходится, DNS переключается на резолвер провайдера и возвращается обратно вместе с прокси."
+
+msgid "Destination networks that are never proxied. Default: none."
+msgstr "Сети назначения, которые никогда не проксируются. По умолчанию: нет."
+
+msgid "LAN devices that are never proxied. Default: none."
+msgstr "Устройства сети, которые никогда не проксируются. По умолчанию: нет."
+
+msgid "Skips mihomo in the kernel, which is faster. Default: nothing."
+msgstr "Пропускает mihomo на уровне ядра, это быстрее. По умолчанию: ничего."
+
+msgid "Default: work it out from your mihomo routing."
+msgstr "По умолчанию: определить по маршрутизации mihomo."
+
+msgid "How often the list is downloaded again. Default: 86400 (one day)."
+msgstr "Как часто список скачивается заново. По умолчанию: 86400 (сутки)."
+
+msgid "Must match <code>tun.device</code> in config.yaml. Default: clash-tun."
+msgstr "Должно совпадать с <code>tun.device</code> в config.yaml. По умолчанию: clash-tun."
+
+msgid "Where config.yaml lives; ports are read from it. Default: /etc/mihomo."
+msgstr "Где лежит config.yaml; порты читаются из него. По умолчанию: /etc/mihomo."
+
+msgid "Keeps an fw4 zone for the tun device. Default: on. Without it fw4 rejects forwarded tun traffic."
+msgstr "Поддерживает зону fw4 для tun-устройства. По умолчанию: вкл. Без неё fw4 отклоняет пересылаемый tun-трафик."
+
+msgid "Leave empty to read <code>tproxy-port</code> from config.yaml. Default: empty."
+msgstr "Оставьте пустым, чтобы взять <code>tproxy-port</code> из config.yaml. По умолчанию: пусто."
+
+msgid "Leave empty to read <code>redir-port</code> from config.yaml. Default: empty."
+msgstr "Оставьте пустым, чтобы взять <code>redir-port</code> из config.yaml. По умолчанию: пусто."
+
+msgid "Where mihomo's resolver listens. Default: 1053."
+msgstr "Где слушает резолвер mihomo. По умолчанию: 1053."
+
+msgid "Used by the dashboard and the watchdog. Default: 9090."
+msgstr "Используется панелью и сторожем. По умолчанию: 9090."
+
+msgid "Must match <code>routing-mark</code> in config.yaml, or mihomo's own traffic loops back into itself. Default: 2."
+msgstr "Должна совпадать с <code>routing-mark</code> в config.yaml, иначе собственный трафик mihomo зациклится. По умолчанию: 2."
+
+msgid "Firewall mark for TPROXY traffic. Default: 1."
+msgstr "Метка файрвола для трафика TPROXY. По умолчанию: 1."
+
+msgid "Firewall mark for tun traffic. Default: 3."
+msgstr "Метка файрвола для tun-трафика. По умолчанию: 3."
+
+msgid "Routing table number for TPROXY. Default: 100."
+msgstr "Номер таблицы маршрутизации для TPROXY. По умолчанию: 100."
+
+msgid "Routing table number for tun. Default: 151."
+msgstr "Номер таблицы маршрутизации для tun. По умолчанию: 151."
+
+msgid "Priority of the policy-routing rules. Default: 1002."
+msgstr "Приоритет правил политики маршрутизации. По умолчанию: 1002."
+
+msgid "How long to wait for the tun device at startup. Default: 10. Hotplug re-applies the route once it appears."
+msgstr "Сколько ждать tun-устройство при запуске. По умолчанию: 10. Когда оно появится, hotplug заново применит маршрут."
+
+msgid "Watchdog proxy group"
+msgstr "Группа прокси для сторожа"
+
+msgid "Group whose delay is tested. Default: empty, read from config.yaml."
+msgstr "Группа, задержка которой проверяется. По умолчанию: пусто, берётся из config.yaml."
+
+msgid "Watchdog: failures before bypass"
+msgstr "Сторож: сбоев до обхода"
+
+msgid "Failed tests in a row, with the internet up, before traffic goes direct. Default: 3."
+msgstr "Сколько проверок подряд должно не пройти при работающем интернете, чтобы трафик пошёл напрямую. По умолчанию: 3."
+
+msgid "Watchdog: successes before restore"
+msgstr "Сторож: успехов до возврата"
+
+msgid "Good tests in a row before the proxy comes back. Default: 3."
+msgstr "Сколько удачных проверок подряд нужно, чтобы прокси вернулся. По умолчанию: 3."
+
+msgid "Watchdog: test interval (seconds)"
+msgstr "Сторож: интервал проверок (секунды)"
+
+msgid "Time between tests while all is well. Default: 20."
+msgstr "Пауза между проверками, пока всё хорошо. По умолчанию: 20."
+
+msgid "Watchdog: fast interval (seconds)"
+msgstr "Сторож: быстрый интервал (секунды)"
+
+msgid "Time between tests after a failure. Default: 5."
+msgstr "Пауза между проверками после сбоя. По умолчанию: 5."
+
+msgid "Watchdog: minimum bypass (seconds)"
+msgstr "Сторож: минимальный обход (секунды)"
+
+msgid "Traffic stays direct at least this long. Default: 120."
+msgstr "Трафик идёт напрямую не меньше этого времени. По умолчанию: 120."
+
+msgid "Watchdog: maximum bypass hold (seconds)"
+msgstr "Сторож: максимальное удержание обхода (секунды)"
+
+msgid "The hold doubles on repeated flips, up to this. Default: 900."
+msgstr "При частых переключениях удержание удваивается, но не больше этого значения. По умолчанию: 900."
+
+msgid "Watchdog: boot grace (seconds)"
+msgstr "Сторож: отсрочка после запуска (секунды)"
+
+msgid "No bypass this long after the proxy starts. Default: 90."
+msgstr "Столько секунд после запуска прокси обход не включается. По умолчанию: 90."
+
+msgid "Watchdog: test timeout (seconds)"
+msgstr "Сторож: таймаут проверки (секунды)"
+
+msgid "How long one test waits for an answer. Default: 5."
+msgstr "Сколько одна проверка ждёт ответа. По умолчанию: 5."
+
+msgid "Filled in from your last saved answers."
+msgstr "Заполнено вашими прошлыми сохранёнными ответами."
+
+msgid "Filled in from the installed config.yaml."
+msgstr "Заполнено из установленного config.yaml."
+
+msgid "The wizard did not write this config.yaml. \"Apply configuration\" replaces it whole; to keep it, use \"Add to current config only\"."
+msgstr "Этот config.yaml создан не мастером. «Применить конфигурацию» заменяет его целиком; чтобы сохранить его, используйте «Только добавить в текущий конфиг»."
+
+msgid "Builds config.yaml from your subscription or node links."
+msgstr "Собирает config.yaml из вашей подписки или ссылок на узлы."
+
+msgid "How it fits together"
+msgstr "Как это связано"
+
+msgid "Inbound settings follow the interception mode chosen on the Settings page, so the firewall and mihomo agree."
+msgstr "Входящие настройки следуют режиму перехвата, выбранному на странице настроек, поэтому файрвол и mihomo согласованы."
+
+msgid "Nodes"
+msgstr "Узлы"
+
+msgid "Where your proxy servers come from."
+msgstr "Откуда берутся ваши прокси-серверы."
+
+msgid "Which resolver answers when a name is looked up."
+msgstr "Какой резолвер отвечает при поиске имени."
+
+msgid "Off by default."
+msgstr "По умолчанию выключено."
+
+msgid "Why use it?"
+msgstr "Зачем это нужно?"
+
+msgid "Routing and sites"
+msgstr "Маршрутизация и сайты"
+
+msgid "What goes through the proxy and what goes direct."
+msgstr "Что идёт через прокси, а что напрямую."
+
+msgid "Send one website to a chosen group."
+msgstr "Отправить один сайт в выбранную группу."
+
+msgid "How sites work"
+msgstr "Как работают сайты"
+
+msgid "Protocol split and apply"
+msgstr "Разделение протоколов и применение"
+
+msgid "Optional split, then generate and apply."
+msgstr "Необязательное разделение, затем сборка и применение."
+
+msgid "Why split?"
+msgstr "Зачем разделять?"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Turn the watchdog on"
+msgstr "Включить сторожа"
+
+msgid "Turn the watchdog off"
+msgstr "Выключить сторожа"
+
+msgid "The watchdog is on."
+msgstr "Сторож включён."
+
+msgid "The watchdog is off."
+msgstr "Сторож выключен."
+
+msgid "Could not change the watchdog: %s"
+msgstr "Не удалось изменить сторожа: %s"
+
+msgid "Applies at once, without Save."
+msgstr "Применяется сразу, без кнопки «Сохранить»."
+
+msgid "ms"
+msgstr "мс"
+
+msgid "Watchdog off"
+msgstr "Сторож выкл"
+
+msgid "Watchdog: bypass, VPN unavailable"
+msgstr "Сторож: обход, VPN недоступен"
+
+msgid "Watchdog on, all is well"
+msgstr "Сторож вкл, всё в порядке"
+
+msgid "Service off"
+msgstr "Служба выключена"
+
+msgid "ClashWrt is switched off. All traffic goes out directly and the watchdog sleeps."
+msgstr "ClashWrt выключен. Весь интернет идёт напрямую, сторож спит."
+
+msgid "The whole service. Off: nothing is steered, the watchdog sleeps, and it stays off after a reboot. Starts on."
+msgstr "Вся служба целиком. Выключена: ничего не перенаправляется, сторож спит, и после перезагрузки так и останется. По умолчанию включена."
+
+msgid "Switch ClashWrt on first."
+msgstr "Сначала включите ClashWrt."
+
+msgid "The watchdog sleeps while ClashWrt is off."
+msgstr "Сторож спит, пока ClashWrt выключен."
+
+msgid "Watchdog sleeps, ClashWrt is off"
+msgstr "Сторож спит, ClashWrt выключен"
+
+msgid "Still steered"
+msgstr "Правила остались"
+
+msgid "The proxy is set to off, but its firewall rules are still loaded, so traffic still goes through the core. Switch the proxy off again."
+msgstr "Прокси выключен, но его правила всё ещё загружены, и трафик по-прежнему идёт через ядро. Выключите прокси ещё раз."
+
+msgid "The proxy is set to off, but its firewall rules are still loaded and the core is not running, so traffic is being lost. Switch the proxy off again."
+msgstr "Прокси выключен, но его правила всё ещё загружены, а ядро не запущено, поэтому трафик теряется. Выключите прокси ещё раз."
+
+msgid "ClashWrt is set not to start after a reboot, but it is still running now."
+msgstr "После перезагрузки ClashWrt не запустится, но сейчас он всё ещё работает."
+
+msgid "Will not start after a reboot."
+msgstr "Не запустится после перезагрузки."
+
+msgid "Keep it on"
+msgstr "Оставить включённым"
+
+msgid "Watchdog not running"
+msgstr "Сторож не запущен"
+
+msgid "Watchdog idle, the proxy is off"
+msgstr "Сторож отдыхает, прокси выключен"
+
+msgid "Whatever config.yaml does not send to the proxy"
+msgstr "Всё, что config.yaml не отправляет в прокси"
+
+msgid "Add the rules from config.yaml"
+msgstr "Добавить правила из config.yaml"
+
+msgid "Also uses the addresses and domains your config.yaml rules send to the proxy (or, with a list of what skips the proxy, the addresses they send direct). Domains need the dnsmasq-full package. Default: on."
+msgstr "Берёт ещё и адреса и домены, которые правила вашего config.yaml отправляют в прокси (а для списка того, что идёт мимо прокси, — адреса, которые они отправляют напрямую). Для доменов нужен пакет dnsmasq-full. По умолчанию: включено."
+
+msgid "Fastest node"
+msgstr "Самый быстрый узел"
+
+msgid "On by default."
+msgstr "По умолчанию включено."
+
+msgid "Pick the fastest node automatically"
+msgstr "Автоматически выбирать самый быстрый узел"
+
+msgid "How it picks"
+msgstr "Как он выбирает"
+
+msgid "Adds an \"Auto\" group that times every node every five minutes and follows the fastest, and puts it first in Proxy, so a node can still be chosen by hand in the dashboard. With the protocol split, \"Auto UDP\" does the same for the QUIC nodes."
+msgstr "Добавляет группу «Auto», которая раз в пять минут замеряет задержку каждого узла и переключается на самый быстрый, и ставит её первой в Proxy — узел по-прежнему можно выбрать вручную в панели. При разделении протоколов группа «Auto UDP» делает то же для QUIC-узлов."
+
+msgid "Skips mihomo in the kernel, which is faster. Default: whatever config.yaml does not send to the proxy."
+msgstr "Обходит mihomo на уровне ядра — так быстрее. По умолчанию: всё, что config.yaml не отправляет в прокси."
+
+msgid "Fake-IP DNS"
+msgstr "DNS в режиме fake-ip"
+
+msgid "Answer lookups with addresses from mihomo's own range"
+msgstr "Отвечать на запросы адресами из диапазона mihomo"
+
+msgid "What it changes"
+msgstr "Что это меняет"
+
+msgid "Connections start without waiting for a real lookup, and proxied names are never resolved on the router. In exchange the kernel bypass set stops working (it is held back automatically), and while the proxy is switched off or bypassed by the watchdog, devices keep using the fake addresses they cached and cannot reach sites until that cache expires."
+msgstr "Соединения начинаются без ожидания настоящего DNS-ответа, а домены, идущие через прокси, вообще не резолвятся на роутере. Взамен перестаёт работать обход на уровне ядра (он отключается автоматически), а пока прокси выключен или сторож пустил трафик напрямую, устройства продолжают использовать закэшированные фиктивные адреса и не могут открыть сайты, пока этот кэш не истечёт."
+
+msgid "More switches"
+msgstr "Остальные переключатели"
+
+msgid "The core is not installed. Install it under Maintenance below."
+msgstr "Ядро не установлено. Установите его в разделе «Обслуживание» ниже."
+
+msgid "Node:"
+msgstr "Узел:"
+
+msgid "no answer"
+msgstr "нет ответа"
+
+msgid "Kernel bypass:"
+msgstr "Обход в ядре:"
+
+msgid "held back"
+msgstr "приостановлен"
+
+msgid "%s, %d entries in the kernel"
+msgstr "%s, записей в ядре: %d"
+
+msgid "Status, switches and maintenance. Settings are in the tabs above."
+msgstr "Состояние, переключатели и обслуживание. Настройки — во вкладках выше."
+
+msgid "The bypass set is held back: everything goes to mihomo."
+msgstr "Обход приостановлен: весь трафик идёт в mihomo."
+
+msgid "Install dnsmasq-full?"
+msgstr "Установить dnsmasq-full?"
+
+msgid "Replaces the router's dnsmasq with dnsmasq-full. Your DHCP and DNS settings are kept, but name lookups on the network stop for a few seconds while it restarts."
+msgstr "Заменяет dnsmasq на роутере на dnsmasq-full. Настройки DHCP и DNS сохраняются, но на несколько секунд, пока он перезапускается, DNS в сети не отвечает."
+
+msgid "Installing, this takes a minute…"
+msgstr "Устанавливаю, это займёт около минуты…"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Install dnsmasq-full"
+msgstr "Установить dnsmasq-full"
+
+msgid "Traffic that goes through mihomo is relayed by the router's CPU, one connection at a time. Traffic the kernel lets past mihomo stays an ordinary routed connection, so the router can treat it as such."
+msgstr "Трафик через mihomo процессор роутера пересылает сам, соединение за соединением. Трафик, который ядро пропускает мимо mihomo, остаётся обычным маршрутизируемым соединением, и роутер может обращаться с ним как с таковым."
+
+msgid "What that gives you"
+msgstr "Что это даёт"
+
+msgid "Hardware and software flow offloading work for it: once a connection is set up, its packets skip most of the kernel (and with hardware offloading, the CPU altogether). Connections relayed by mihomo can never be offloaded."
+msgstr "Для него работает программная и аппаратная разгрузка потоков (flow offloading): после установки соединения его пакеты обходят большую часть ядра, а при аппаратной разгрузке — и процессор целиком. Соединения через mihomo разгрузить нельзя."
+
+msgid "SQM (cake, fq_codel) sees every device separately and keeps latency low under load. Through mihomo, all traffic leaves from the router itself, as if from one device."
+msgstr "SQM (cake, fq_codel) видит каждое устройство отдельно и держит задержку низкой под нагрузкой. Через mihomo весь трафик уходит от самого роутера, как будто от одного устройства."
+
+msgid "Full line speed on a slow CPU, and less load and heat on a fast one."
+msgstr "Полная скорость канала на слабом процессоре и меньше нагрузки и нагрева на мощном."
+
+msgid "Only what would go direct anyway is let past: what the proxy has to carry still reaches mihomo."
+msgstr "Мимо пропускается только то, что всё равно пошло бы напрямую: то, что должно идти через прокси, по-прежнему попадает в mihomo."
+
+msgid "Download through the proxy"
+msgstr "Скачивать через прокси"
+
+msgid "The core, ClashWrt updates, dashboards and bypass lists are fetched through the proxy first, and directly only if that fails. Default: on."
+msgstr "Ядро, обновления ClashWrt, панели и списки обхода сначала скачиваются через прокси и только при неудаче — напрямую. По умолчанию: включено."
+
+msgid "could not check for updates"
+msgstr "не удалось проверить обновления"
+
+msgid "Download settings"
+msgstr "Скачать настройки"
+
+msgid "Restore these settings?"
+msgstr "Восстановить эти настройки?"
+
+msgid "Replaces the ClashWrt settings, config.yaml and the rule files with the ones in the file. The current config.yaml is backed up first, and nothing is changed if mihomo does not accept the new one."
+msgstr "Заменяет настройки ClashWrt, config.yaml и файлы правил содержимым файла. Текущий config.yaml сначала сохраняется в резервную копию, и ничего не меняется, если mihomo не примет новый."
+
+msgid "Restore"
+msgstr "Восстановить"
+
+msgid "Restore from file…"
+msgstr "Восстановить из файла…"
+
+msgid "Settings backup"
+msgstr "Резервная копия настроек"
+
+msgid "The ClashWrt settings, config.yaml and your rule files, in one file. Downloaded lists and providers are not included; they come back by themselves."
+msgstr "Настройки ClashWrt, config.yaml и ваши файлы правил — одним файлом. Скачиваемые списки и провайдеры не входят: они вернутся сами."
+
+msgid "Blocked"
+msgstr "Заблокировано"
+
+msgid "The VPN is down and the kill switch is on: your network has no internet until the VPN is back."
+msgstr "VPN не работает, а kill switch включён: в сети нет интернета, пока VPN не вернётся."
+
+msgid "The VPN is not responding, so the kill switch keeps your network offline. It can come back in %s s at the earliest."
+msgstr "VPN не отвечает, поэтому kill switch держит сеть без интернета. Вернуть можно не раньше чем через %s с."
+
+msgid "LAN networks"
+msgstr "Сети LAN"
+
+msgid "Only traffic arriving on these networks is intercepted. Add a guest or IoT network to proxy it too. Default: lan."
+msgstr "Перехватывается только трафик из этих сетей. Добавьте гостевую или IoT-сеть, чтобы проксировать и её. По умолчанию: lan."
+
+msgid "Block IPv6 past the proxy"
+msgstr "Блокировать IPv6 в обход прокси"
+
+msgid "The proxy handles IPv4 only, so IPv6 from your devices would reach the internet directly, with your real address. Devices fall back to IPv4. Default: on. Turn off only if you need IPv6 and accept it goes direct."
+msgstr "Прокси работает только с IPv4, поэтому IPv6 с ваших устройств уходил бы в интернет напрямую, с вашим настоящим адресом. Устройства переходят на IPv4. По умолчанию: включено. Выключайте, только если нужен IPv6 и вас устраивает, что он идёт напрямую."
+
+msgid "Block DNS-over-TLS"
+msgstr "Блокировать DNS-over-TLS"
+
+msgid "Devices with their own encrypted DNS (Android Private DNS and the like) skip the router's DNS, so the bypass set never learns their sites. Blocking port 853 makes them fall back to it. Default: on."
+msgstr "Устройства со своим шифрованным DNS (частный DNS в Android и подобное) обходят DNS роутера, и набор обхода не узнаёт их сайты. Блокировка порта 853 заставляет их вернуться к DNS роутера. По умолчанию: включено."
+
+msgid "Block DNS-over-HTTPS"
+msgstr "Блокировать DNS-over-HTTPS"
+
+msgid "The same for browsers' built-in DoH: HTTPS to known public DoH resolvers is refused, from a list refreshed daily. Default: on."
+msgstr "То же для встроенного в браузеры DoH: HTTPS к известным публичным DoH-серверам запрещается, по списку, который обновляется ежедневно. По умолчанию: включено."
+
+msgid "More DoH resolvers"
+msgstr "Дополнительные DoH-серверы"
+
+msgid "Extra IPv4 addresses to treat as DoH resolvers."
+msgstr "Дополнительные IPv4-адреса, которые считать DoH-серверами."
+
+msgid "When the VPN fails"
+msgstr "Когда VPN падает"
+
+msgid "What the watchdog does when the VPN stops working while the internet is fine. Default: let traffic go direct."
+msgstr "Что делает сторож, когда VPN перестаёт работать, а интернет есть. По умолчанию: пускать трафик напрямую."
+
+msgid "Let traffic go direct (the internet keeps working, without the VPN)"
+msgstr "Пускать трафик напрямую (интернет работает, но без VPN)"
+
+msgid "Cut the network off (kill switch: nothing leaves without the VPN)"
+msgstr "Отключать сеть (kill switch: без VPN ничего не уходит)"
+
+msgid "Keep rule and proxy providers in RAM"
+msgstr "Хранить провайдеры правил и подписок в ОЗУ"
+
+msgid "Their daily refreshes then cost the flash no writes. Only while RAM can spare it: on routers under 256 MB, or when free RAM or /tmp runs low, they stay on (or go back to) flash. Default: on."
+msgstr "Тогда их ежедневные обновления не изнашивают флеш. Только пока ОЗУ хватает: на роутерах меньше 256 МБ или когда свободной ОЗУ или места в /tmp мало, они остаются на флеше (или возвращаются туда). По умолчанию: включено."
+
+msgid "Providers now"
+msgstr "Провайдеры сейчас"
+
+msgid "in RAM, %d MB"
+msgstr "в ОЗУ, %d МБ"
+
+msgid "on flash: %s"
+msgstr "на флеше: %s"
+
+msgid "the config names no providers"
+msgstr "в конфиге нет провайдеров"
+
+msgid "system — the kernel's own, fastest (default)"
+msgstr "system — стек ядра, самый быстрый (по умолчанию)"
+
+msgid "gvisor — userspace, for kernels where system misbehaves"
+msgstr "gvisor — в пользовательском пространстве, для ядер, где system работает плохо"
+
+msgid "mixed — system for TCP, gvisor for UDP"
+msgstr "mixed — system для TCP, gvisor для UDP"
+
+msgid "mips — userspace, built for slow MIPS routers"
+msgstr "mips — в пользовательском пространстве, для слабых MIPS-роутеров"
+
+msgid "TUN stack"
+msgstr "Стек TUN"
+
+msgid "How the tun device hands packets to mihomo. Leave at system unless something does not work."
+msgstr "Как устройство tun передаёт пакеты в mihomo. Оставьте system, если всё работает."
+
+msgid "in RAM, packed on flash"
+msgstr "в RAM, сжатое на флеше"
+
+msgid "in RAM only"
+msgstr "только в RAM"
+
+msgid "on flash"
+msgstr "на флеше"
+
+msgid "in RAM (%s), packed on flash (%s)"
+msgstr "в RAM (%s), сжатое на флеше (%s)"
+
+msgid "in RAM only (%s)"
+msgstr "только в RAM (%s)"
+
+msgid "on flash (%s)"
+msgstr "на флеше (%s)"
+
+msgid "not installed"
+msgstr "не установлено"
+
+msgid "Moving, this can take a minute…"
+msgstr "Перемещаю, это может занять минуту…"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Now: "
+msgstr "Сейчас: "
+
+msgid "On flash"
+msgstr "На флеше"
+
+msgid "Packed on flash, unpacked into RAM at boot"
+msgstr "Сжато на флеше, распаковка в RAM при загрузке"
+
+msgid "Only in RAM, downloaded at every boot"
+msgstr "Только в RAM, скачивается при каждой загрузке"
+
+msgid "The mihomo core is about 55 MB, more than many routers have free on flash. Packed it takes about 22 MB of flash; kept only in RAM, none. Either way it then takes about 55 MB of RAM, so this needs a router with 256 MB of RAM or more."
+msgstr "Ядро mihomo весит около 55 МБ — больше, чем свободно на флеше у многих роутеров. Сжатое оно занимает около 22 МБ флеша, только в RAM — нисколько. В обоих случаях оно занимает около 55 МБ RAM, поэтому нужен роутер с 256 МБ RAM или больше."
+
+msgid "Only in RAM means downloading it at every boot: while GitHub cannot be reached there is no core, and LAN traffic gets what \"When the VPN fails\" says. Packed on flash has no such gap."
+msgstr "«Только в RAM» значит скачивать ядро при каждой загрузке: пока GitHub недоступен, ядра нет, и трафик LAN идёт так, как задано в «Когда VPN падает». У сжатого на флеше такого промежутка нет."
+
+msgid "Software"
+msgstr "Программно"
+
+msgid "Software and hardware"
+msgstr "Программно и аппаратно"
+
+msgid "active, in hardware"
+msgstr "работает, аппаратно"
+
+msgid "active, in software"
+msgstr "работает, программно"
+
+msgid "not active"
+msgstr "не работает"
+
+msgid "Reloading the firewall…"
+msgstr "Перезагружаю файрвол…"
+
+msgid "Could not change flow offloading: %s"
+msgstr "Не удалось изменить flow offloading: %s"
+
+msgid "Flow offloading"
+msgstr "Flow offloading"
+
+msgid "Speeds up what the bypass lets past mihomo; what goes through mihomo is not affected. Hardware offloading works only on chips that support it, and SQM does not work together with it."
+msgstr "Ускоряет то, что bypass пропускает мимо mihomo; трафик через mihomo это не затрагивает. Аппаратный offloading работает только на чипах, которые его поддерживают, и несовместим с SQM."
+
+msgid "Storage and memory"
+msgstr "Хранение и память"
+
+msgid "Memory ceiling for mihomo"
+msgstr "Предел памяти для mihomo"
+
+msgid "A soft limit for the Go runtime: near it mihomo frees memory more often instead of growing; nothing is killed past it. Auto: 48 MB under 256 MB of RAM, 96 MB under 512 MB, none above. Takes effect when mihomo restarts. Not used by meow-openwrt, which sizes itself by the RAM."
+msgstr "Мягкий предел для среды Go: у этой границы mihomo чаще освобождает память, а не растёт; за ней ничего не убивается. Авто: 48 МБ при RAM меньше 256 МБ, 96 МБ — меньше 512 МБ, выше — без предела. Применяется при перезапуске mihomo. Для meow-openwrt не используется: оно само подстраивается под объём RAM."
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "auto, off, or a number of megabytes"
+msgstr "auto, off или число мегабайт"
+
+msgid "Check the core download"
+msgstr "Проверять загрузку ядра"
+
+msgid "A downloaded core must match the SHA-256 GitHub lists for it, or it is not installed."
+msgstr "Скачанное ядро должно совпадать с SHA-256, который GitHub указывает для него, иначе оно не ставится."
+
+msgid "ClashWrt is installed"
+msgstr "ClashWrt установлен"
+
+msgid "One step is left: tell it about your VPN. The wizard takes about two minutes and switches everything on at the end."
+msgstr "Остался один шаг: рассказать ему о вашем VPN. Мастер займёт около двух минут и в конце сам всё включит."
+
+msgid "Open the setup wizard"
+msgstr "Открыть мастер настройки"
+
+msgid "How LAN traffic is caught. The default works on every kernel; the setup wizard tests this router and picks TPROXY when it works."
+msgstr "Как перехватывается трафик LAN. Значение по умолчанию работает на любом ядре; мастер настройки проверяет этот роутер и выбирает TPROXY, если он работает."
+
+msgid "Step %d of %d"
+msgstr "Шаг %d из %d"
+
+msgid "The wizard did not write this config.yaml. Applying replaces it whole (a backup is kept); to keep it, use \"Add to current config only\" under \"For experienced users\"."
+msgstr "Этот config.yaml написан не мастером. Применение заменит его целиком (резервная копия сохранится); чтобы сохранить его, используйте «Добавить только в текущий конфиг» в разделе «Для опытных»."
+
+msgid "%d line(s) are neither a link nor a subscription and were ignored."
+msgstr "Строк, не похожих ни на ссылку, ни на подписку, пропущено: %d."
+
+msgid "Apply without switching on"
+msgstr "Применить, не включая"
+
+msgid "your own servers"
+msgstr "свои серверы"
+
+msgid "%d subscription(s), %d node link(s)"
+msgstr "подписок: %d, ссылок на узлы: %d"
+
+msgid "Routing"
+msgstr "Маршрутизация"
+
+msgid "none"
+msgstr "нет"
+
+msgid "%d, to %s"
+msgstr "%d, в %s"
+
+msgid "Testing how this router can intercept traffic…"
+msgstr "Проверяю, как этот роутер может перехватывать трафик…"
+
+msgid "TPROXY works here: using it."
+msgstr "TPROXY здесь работает — использую его."
+
+msgid "Using the mode that works on every router."
+msgstr "Использую режим, который работает на любом роутере."
+
+msgid "Paste a subscription URL or at least one node link."
+msgstr "Вставьте ссылку на подписку или хотя бы одну ссылку на узел."
+
+msgid "Could not switch it on."
+msgstr "Не удалось включить."
+
+msgid "Saving your answers…"
+msgstr "Сохраняю ответы…"
+
+msgid "Writing and checking the configuration…"
+msgstr "Записываю и проверяю конфигурацию…"
+
+msgid "mihomo did not accept the configuration; nothing was changed."
+msgstr "mihomo не принял конфигурацию; ничего не изменено."
+
+msgid "Starting the VPN…"
+msgstr "Запускаю VPN…"
+
+msgid "Checking that the VPN answers…"
+msgstr "Проверяю, что VPN отвечает…"
+
+msgid "Done: the VPN works (%d ms)."
+msgstr "Готово: VPN работает (%d мс)."
+
+msgid "Open a site from your lists to check. "
+msgstr "Откройте сайт из своих списков, чтобы проверить. "
+
+msgid "Go to the Overview"
+msgstr "Перейти в Обзор"
+
+msgid "The proxy is on, but the VPN has not answered yet."
+msgstr "Прокси включён, но VPN пока не ответил."
+
+msgid "A subscription can take a minute to download. If it stays this way, check the subscription link or the node; the Logs page says why. "
+msgstr "Подписка может скачиваться около минуты. Если так и останется — проверьте ссылку на подписку или узел; причина видна на странице «Логи». "
+
+msgid "Something went wrong."
+msgstr "Что-то пошло не так."
+
+msgid "Replace and switch on"
+msgstr "Заменить и включить"
+
+msgid "Apply and switch on"
+msgstr "Применить и включить"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Your VPN"
+msgstr "Ваш VPN"
+
+msgid "What goes through it"
+msgstr "Что идёт через него"
+
+msgid "Check and switch on"
+msgstr "Проверка и включение"
+
+msgid "Paste what your VPN provider gave you: a subscription link, or node links. One per line, in any order."
+msgstr "Вставьте то, что дал вам VPN-провайдер: ссылку на подписку или ссылки на узлы. По одной в строке, в любом порядке."
+
+msgid "Choose what goes through the VPN. The defaults suit most people."
+msgstr "Выберите, что пойдёт через VPN. Значения по умолчанию подходят большинству."
+
+msgid "Check your answers, then switch the VPN on. Nothing changes on the network before you press the button."
+msgstr "Проверьте ответы и включите VPN. До нажатия кнопки в сети ничего не меняется."
+
+msgid "More settings (DNS, fastest node, protocol split)"
+msgstr "Ещё настройки (DNS, самый быстрый узел, разделение протоколов)"
+
+msgid "Which resolver answers when a name is looked up. The default suits most people."
+msgstr "Какой сервер отвечает на DNS-запросы. Значение по умолчанию подходит большинству."
+
+msgid "For experienced users: preview, apply without switching on"
+msgstr "Для опытных: предпросмотр, применение без включения"
+
+msgid "Three short steps: your VPN, what goes through it, switch on."
+msgstr "Три коротких шага: ваш VPN, что идёт через него, включение."
+
+msgid "Your configuration can be updated"
+msgstr "Конфигурацию можно обновить"
+
+msgid "This version of ClashWrt writes better configs: the router fetches its updates and lists through the VPN with either core, proxy servers are found even where the ISP blocks encrypted DNS, AI services (ChatGPT, Claude, Gemini) go through one server, less memory, faster TUN. Your answers are saved, so updating changes nothing else."
+msgstr "Эта версия ClashWrt пишет конфиг лучше: роутер скачивает обновления и списки через VPN с любым ядром, серверы прокси находятся, даже когда провайдер блокирует шифрованный DNS, нейросети (ChatGPT, Claude, Gemini) идут через один сервер, меньше памяти, быстрее TUN. Ваши ответы сохранены, так что обновление больше ничего не меняет."
+
+msgid "Update the configuration"
+msgstr "Обновить конфигурацию"
+
+msgid "Not now"
+msgstr "Не сейчас"
+
+msgid "config.yaml keeps only the listeners of the current mode (an idle tun and ports cost the core memory); Save & Apply switches them over, restarting meow-openwrt, which cannot change them in place."
+msgstr "В config.yaml остаются только входы текущего режима (простаивающие tun и порты тратят память ядра); «Сохранить и применить» переключает их, а meow-openwrt при этом перезапускается — менять их на лету он не умеет."
+
+msgid "Auto — test this router, TPROXY if it works (recommended)"
+msgstr "Авто — проверить роутер, TPROXY, если он работает (рекомендуется)"
+
+msgid "Interception"
+msgstr "Перехват"
+
+msgid "More settings (interception, DNS, fastest node, protocol split)"
+msgstr "Ещё настройки (перехват, DNS, самый быстрый узел, разделение протоколов)"
+
+msgid "How LAN traffic reaches mihomo. Auto suits nearly everyone; it can be changed later in Settings → Advanced."
+msgstr "Как трафик LAN попадает в mihomo. «Авто» подходит почти всем; позже режим можно сменить в «Настройки» → «Дополнительно»."
+
+msgid "AI services"
+msgstr "Нейросети"
+
+msgid "through one server"
+msgstr "через один сервер"
+
+msgid "like other traffic"
+msgstr "как остальной трафик"
+
+msgid "Send ChatGPT, Claude, Gemini, Perplexity and Grok through one server"
+msgstr "Пускать ChatGPT, Claude, Gemini, Perplexity и Grok через один сервер"
+
+msgid "Why one server?"
+msgstr "Зачем один сервер?"
+
+msgid "These services flag or block an account whose address keeps jumping between countries. An \"AI\" group picks the fastest node, of any protocol, but only among the nodes of one country, so the address may change provider but never country; a node can be pinned in the dashboard. The list shows the countries named in your nodes, most nodes first; those the services refuse (Russia, Belarus, China, Hong Kong, Iran and a few more) cannot be picked. Whatever the routing strategy, they go through the VPN, and if the watchdog lets traffic go direct, they are blocked instead."
+msgstr "Эти сервисы помечают или блокируют аккаунт, чей адрес прыгает между странами. Группа «AI» выбирает самый быстрый узел любого протокола, но только среди узлов одной страны: адрес может сменить провайдера, но не страну; узел можно закрепить в панели. В списке — страны, названные в ваших узлах, сначала те, где узлов больше; страны, где сервисы не работают (Россия, Беларусь, Китай, Гонконг, Иран и ещё несколько), выбрать нельзя. При любой стратегии маршрутизации они идут через VPN, а если сторож пускает трафик напрямую — блокируются."
+
+
+msgid "%d node(s)"
+msgstr "узлов: %d"
+
+msgid "not found now"
+msgstr "сейчас не найдена"
+
+msgid "not served"
+msgstr "не обслуживается"
+
+msgid "Looking at the subscription…"
+msgstr "Смотрю подписку…"
+
+msgid "%d node(s), %d with a country in the name."
+msgstr "Узлов: %d, со страной в названии: %d."
+
+msgid "%d subscription(s) could not be downloaded."
+msgstr "Не удалось скачать подписок: %d."
+
+msgid "through one server in %s"
+msgstr "через один сервер, %s"
+
+msgid "Country:"
+msgstr "Страна:"
+
+msgid "Look again"
+msgstr "Проверить снова"
+
+msgid "No country in the node names: the fastest node the services serve"
+msgstr "В названиях узлов нет стран: самый быстрый узел там, где сервисы работают"
+
+msgid "Looking for countries…"
+msgstr "Ищу страны…"
+
+msgid "mihomo"
+msgstr "mihomo"
+
+msgid "meow-openwrt tiny: Trojan, VLESS, Hysteria2"
+msgstr "meow-openwrt tiny: Trojan, VLESS, Hysteria2"
+
+msgid "meow-openwrt: tiny plus Shadowsocks, VMess, AnyTLS"
+msgstr "meow-openwrt: tiny и ещё Shadowsocks, VMess, AnyTLS"
+
+msgid "meow-openwrt full: every protocol"
+msgstr "meow-openwrt full: все протоколы"
+
+msgid "Proxy core"
+msgstr "Ядро прокси"
+
+msgid "meow-openwrt is a mihomo-compatible core in Rust: the same config.yaml and API in 9–14 MB of flash and little RAM, for aarch64, ARMv7 (IPQ40xx), MT7621 and ath79. It is installed as a package and stays on flash. Nodes of a protocol the chosen build lacks load as unavailable."
+msgstr "meow-openwrt — совместимое с mihomo ядро на Rust: тот же config.yaml и API в 9–14 МБ флеша и с малым расходом RAM, для aarch64, ARMv7 (IPQ40xx), MT7621 и ath79. Ставится пакетом и хранится на флеше. Узлы протоколов, которых нет в выбранной сборке, будут недоступны."
+
+msgid "The core captures by itself (meow-openwrt)"
+msgstr "Ядро перехватывает само (meow-openwrt)"
+
+msgid "Auto — the core captures by itself (recommended for meow-openwrt)"
+msgstr "Авто — ядро перехватывает само (рекомендуется для meow-openwrt)"
+
+msgid "<strong>The core captures by itself</strong> (meow-openwrt only): meow installs its own nftables rules and, under “direct except the lists”, captures only the addresses its DNS answers name for proxied sites; everything else is forwarded by the kernel, offloading included. It captures every network but its own, LAN DNS goes through dnsmasq to the core, and per-device bypass is not available."
+msgstr "<strong>Ядро перехватывает само</strong> (только meow-openwrt): meow ставит свои правила nftables и в режиме «напрямую, кроме списков» перехватывает только адреса, которые его DNS выдал для сайтов через прокси; всё остальное ядро Linux пересылает само, с offload. Перехватываются все сети, кроме собственных сетей роутера, DNS из LAN идёт через dnsmasq в ядро, обход прокси для отдельных устройств недоступен."
+
+msgid "Proxies"
+msgstr "Прокси"
+
+msgid "Test delay"
+msgstr "Проверить задержку"
+
+msgid "Testing…"
+msgstr "Проверяю…"
+
+msgid "timeout"
+msgstr "нет ответа"
+
+msgid "the core did not answer"
+msgstr "ядро не ответило"
+
+msgid "The core does not answer: %s"
+msgstr "Ядро не отвечает: %s"
+
+msgid "Start it on the Overview page."
+msgstr "Запустите его на странице «Обзор»."
+
+msgid "This configuration has no proxy groups."
+msgstr "В этой конфигурации нет групп прокси."
+
+msgid "The node each group uses, picked here instead of in a web dashboard. A choice lasts until the core restarts, unless config.yaml keeps it (profile: store-selected: true)."
+msgstr "Какой узел использует каждая группа — выбор прямо здесь, без веб-дашборда. Выбор действует до перезапуска ядра, если config.yaml его не сохраняет (profile: store-selected: true)."

@@ -1,0 +1,1760 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Status unavailable."
+msgstr ""
+
+msgid "Mode"
+msgstr ""
+
+msgid "Firewall ruleset"
+msgstr ""
+
+msgid "mihomo daemon"
+msgstr ""
+
+msgid "Tun device"
+msgstr ""
+
+msgid "Tun route"
+msgstr ""
+
+msgid "TPROXY port"
+msgstr ""
+
+msgid "Redirect port"
+msgstr ""
+
+msgid "Testing, this takes a few seconds…"
+msgstr ""
+
+msgid "No output."
+msgstr ""
+
+msgid "Test TPROXY support"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "enabled"
+msgstr ""
+
+msgid "disabled"
+msgstr ""
+
+msgid "Disable protocol split"
+msgstr ""
+
+msgid "Enable protocol split"
+msgstr ""
+
+msgid "TCP / UDP protocol split"
+msgstr ""
+
+msgid "Interception mode"
+msgstr ""
+
+msgid "TPROXY — TCP + UDP"
+msgstr ""
+
+msgid "TPROXY for TCP + tun for UDP"
+msgstr ""
+
+msgid "Tun — TCP + UDP"
+msgstr ""
+
+msgid "NAT redirect for TCP + tun for UDP"
+msgstr ""
+
+msgid "LAN device"
+msgstr ""
+
+msgid "Mihomo directory"
+msgstr ""
+
+msgid "Manage firewall zone"
+msgstr ""
+
+msgid "Block QUIC"
+msgstr ""
+
+msgid "Hijack LAN DNS"
+msgstr ""
+
+msgid "Bypass destinations"
+msgstr ""
+
+msgid "Bypass clients"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Mihomo DNS port"
+msgstr ""
+
+msgid "Mihomo API port"
+msgstr ""
+
+msgid "Mihomo routing mark"
+msgstr ""
+
+msgid "TCP fwmark"
+msgstr ""
+
+msgid "Tun fwmark"
+msgstr ""
+
+msgid "TPROXY routing table"
+msgstr ""
+
+msgid "Tun routing table"
+msgstr ""
+
+msgid "Rule preference"
+msgstr ""
+
+msgid "Tun wait (seconds)"
+msgstr ""
+
+msgid "Downloading and installing…"
+msgstr ""
+
+msgid "Install selected"
+msgstr ""
+
+msgid "Enter a URL first."
+msgstr ""
+
+msgid "Install from URL"
+msgstr ""
+
+msgid "Web dashboard"
+msgstr ""
+
+msgid "Dashboard:"
+msgstr ""
+
+msgid "Or install any other dashboard from a .tar.gz archive containing index.html. Note that .zip is not supported: OpenWrt images routinely ship without unzip."
+msgstr ""
+
+msgid "Checking…"
+msgstr ""
+
+msgid "Check syntax"
+msgstr ""
+
+msgid "Save and apply"
+msgstr ""
+
+msgid "The configuration will be checked, backed up and installed, then mihomo will be restarted. If the check fails nothing is changed."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Applying…"
+msgstr ""
+
+msgid "Reloaded from disk."
+msgstr ""
+
+msgid "Discard changes"
+msgstr ""
+
+msgid "Backups:"
+msgstr ""
+
+msgid "Restoring…"
+msgstr ""
+
+msgid "Restore selected"
+msgstr ""
+
+msgid "nothing open"
+msgstr ""
+
+msgid "Delete file"
+msgstr ""
+
+msgid "Delete %s? A config that still refers to it will fail to load."
+msgstr ""
+
+msgid "Deleted."
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Lines"
+msgstr ""
+
+msgid "Bytes"
+msgstr ""
+
+msgid "Enter a file name first."
+msgstr ""
+
+msgid "New file staged. It is created on the router when you save."
+msgstr ""
+
+msgid "New file"
+msgstr ""
+
+msgid "Open or create a file first."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Save file"
+msgstr ""
+
+msgid "Rule files"
+msgstr ""
+
+msgid "Files in %s"
+msgstr ""
+
+msgid "Everything direct, except the selected lists"
+msgstr ""
+
+msgid "Everything through the proxy, except Russia"
+msgstr ""
+
+msgid "empty = all nodes"
+msgstr ""
+
+msgid "No nodes yet."
+msgstr ""
+
+msgid "Parsed %d node(s): %d UDP-native (%s), %d TCP-based."
+msgstr ""
+
+msgid "Splitting will have nothing to send UDP through."
+msgstr ""
+
+msgid "Subscription only — node protocols are unknown until it is fetched, so the split relies on the name filters below."
+msgstr ""
+
+msgid "%d line(s) could not be parsed."
+msgstr ""
+
+msgid "Add a subscription URL or at least one working node link first."
+msgstr ""
+
+msgid "Generated. Review it below, then apply."
+msgstr ""
+
+msgid "Generate"
+msgstr ""
+
+msgid "Replace configuration"
+msgstr ""
+
+msgid "This replaces mihomo's config.yaml. The current one is backed up first, and nothing is installed unless mihomo accepts the new file."
+msgstr ""
+
+msgid "Replace and apply"
+msgstr ""
+
+msgid "Apply configuration"
+msgstr ""
+
+msgid "Setup wizard"
+msgstr ""
+
+msgid "Subscription URLs"
+msgstr ""
+
+msgid "One per line. Each becomes a proxy-provider."
+msgstr ""
+
+msgid "Node links"
+msgstr ""
+
+msgid "vless://, vmess://, trojan://, ss://, hysteria2://, tuic:// — one per line."
+msgstr ""
+
+msgid "DNS"
+msgstr ""
+
+msgid "Custom servers, one per line. If filled, these win over the preset."
+msgstr ""
+
+msgid "Routing strategy"
+msgstr ""
+
+msgid "Lists"
+msgstr ""
+
+msgid "Used by the \"everything direct, except…\" strategy."
+msgstr ""
+
+msgid "Split TCP and UDP across protocols"
+msgstr ""
+
+msgid "Sends UDP to QUIC-based nodes (Hysteria2, TUIC) and leaves everything else on the TCP-based ones. Worth doing when a subscription carries both: the QUIC protocols handle datagrams natively instead of tunnelling them."
+msgstr ""
+
+msgid "UDP node filter (regex, Go RE2 — no lookahead):"
+msgstr ""
+
+msgid "TCP node filter:"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Configuration"
+msgstr ""
+
+msgid "ClashWrt"
+msgstr ""
+
+msgid "checking…"
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+msgid "Applies to the configuration that is installed now, whether the wizard wrote it or you did. The result is checked before it replaces anything."
+msgstr ""
+
+msgid "unavailable"
+msgstr ""
+
+msgid "No dashboard list available."
+msgstr ""
+
+msgid "Restarting mihomo…"
+msgstr ""
+
+msgid "mihomo restarted."
+msgstr ""
+
+msgid "Restart mihomo"
+msgstr ""
+
+msgid "Open dashboard"
+msgstr ""
+
+msgid "If the panel still looks unchanged, reload its tab once — the previous dashboard holds it in the browser cache until then."
+msgstr ""
+
+msgid "filter, e.g. an IP or a domain"
+msgstr ""
+
+msgid "%d line(s)"
+msgstr ""
+
+msgid "connecting to %s"
+msgstr ""
+
+msgid "this browser cannot read a streaming response"
+msgstr ""
+
+msgid "stream ended"
+msgstr ""
+
+msgid "stream error: %s"
+msgstr ""
+
+msgid "If mihomo is running, check that its API is reachable at %s."
+msgstr ""
+
+msgid "nothing logged yet"
+msgstr ""
+
+msgid "reading from %s"
+msgstr ""
+
+msgid "proxy-related"
+msgstr ""
+
+msgid "everything"
+msgstr ""
+
+msgid "kernel"
+msgstr ""
+
+msgid "mihomo (live)"
+msgstr ""
+
+msgid "system log"
+msgstr ""
+
+msgid "Level:"
+msgstr ""
+
+msgid "Show:"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Logs"
+msgstr ""
+
+msgid "The live view is mihomo's own log, read straight from its API — this is where you see which rule matched a connection and which node carried it. The system log shows everything around it: the firewall engine, hotplug and the daemon being restarted."
+msgstr ""
+
+msgid "Source:"
+msgstr ""
+
+msgid "Filter:"
+msgstr ""
+
+msgid "Auto-scroll"
+msgstr ""
+
+msgid "update available"
+msgstr ""
+
+msgid "up to date"
+msgstr ""
+
+msgid "cannot tell"
+msgstr ""
+
+msgid "Update core"
+msgstr ""
+
+msgid "Update ClashWrt"
+msgstr ""
+
+msgid "Downloading the core, this takes a while…"
+msgstr ""
+
+msgid "Update finished. Reload this page to load the new interface — you may have to log in again, because the update restarts rpcd."
+msgstr ""
+
+msgid "Lost contact with the router, which is what the last step of the update looks like: it restarts rpcd and ends this session. Log in again and reload the page."
+msgstr ""
+
+msgid "Starting the update…"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "mihomo core"
+msgstr ""
+
+msgid "Updating the core downloads the build for this CPU and restarts mihomo if it was running; your configuration is untouched. Updating ClashWrt re-runs the installer, which keeps /etc/config/clashwrt and config.yaml but replaces the LuCI pages — reload the page once it reports finished."
+msgstr ""
+
+msgid "If unsure, try TPROXY first and fall back to NAT redirect + tun."
+msgstr ""
+
+msgid "Currently installed:"
+msgstr ""
+
+msgid "Address:"
+msgstr ""
+
+msgid "Editing:"
+msgstr ""
+
+msgid "present"
+msgstr ""
+
+msgid "absent"
+msgstr ""
+
+msgid "running"
+msgstr ""
+
+msgid "stopped"
+msgstr ""
+
+msgid "up"
+msgstr ""
+
+msgid "missing"
+msgstr ""
+
+msgid "ok"
+msgstr ""
+
+msgid "<strong>TPROXY</strong> is the correct transparent-proxy mechanism and the only one that preserves the original destination of UDP without a tun device — but on some kernels it is silently broken: the rule matches and marks the packet, yet it is never delivered to the transparent socket."
+msgstr ""
+
+msgid "<strong>NAT redirect</strong> always works but cannot carry UDP at all (there is no SO_ORIGINAL_DST for datagrams), so it has to be paired with a tun device."
+msgstr ""
+
+msgid "<strong>Tun</strong> works everywhere but every packet takes a trip through userspace, which costs throughput."
+msgstr ""
+
+msgid "Bypass"
+msgstr ""
+
+msgid "A list of your own"
+msgstr ""
+
+msgid "Work it out from mihomo's routing"
+msgstr ""
+
+msgid "List URL"
+msgstr ""
+
+msgid "Plain CIDR per line, or a YAML <code>payload:</code> list. Anything that is not an IPv4 network is ignored."
+msgstr ""
+
+msgid "Refresh interval (seconds)"
+msgstr ""
+
+msgid "Refresh now"
+msgstr ""
+
+msgid "Downloading…"
+msgstr ""
+
+msgid "Russian sites through Yandex DNS"
+msgstr ""
+
+msgid "Resolves Russian domains with Yandex over DoH, and everything else with the resolver chosen above. A resolver abroad returns whichever CDN node is closest to itself, so RU sites end up pointed at distant edges — and those answers are the ones least in need of hiding."
+msgstr ""
+
+msgid "Use Yandex DNS for the Russian domain set"
+msgstr ""
+
+msgid "Skip the proxy for"
+msgstr ""
+
+msgid "Nothing — everything goes to mihomo"
+msgstr ""
+
+msgid "Russian networks (ipdeny)"
+msgstr ""
+
+msgid "Russian networks (meta-rules-dat)"
+msgstr ""
+
+msgid "Everything except what is blocked in Russia (Re-filter)"
+msgstr ""
+
+msgid "Which way round"
+msgstr ""
+
+msgid "Skip the proxy for the listed addresses"
+msgstr ""
+
+msgid "Skip the proxy for everything except the listed addresses"
+msgstr ""
+
+msgid "Done."
+msgstr ""
+
+msgid "config.yaml cannot serve this"
+msgstr ""
+
+msgid "Its inbounds fit: "
+msgstr ""
+
+msgid "matches config.yaml"
+msgstr ""
+
+msgid "config.yaml not readable"
+msgstr ""
+
+msgid "https://example.com or a service name, e.g. youtube"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "No sites added."
+msgstr ""
+
+msgid "Not recognised as a site — enter a URL, a hostname, or a service name."
+msgstr ""
+
+msgid "Will add %d domain(s): %s"
+msgstr ""
+
+msgid "Added %d domain(s): %s"
+msgstr ""
+
+msgid "The installed config.yaml has %d inline node(s) that the wizard cannot recover from it. Generating without pasting their links again drops them."
+msgstr ""
+
+msgid "A generated configuration only has the Proxy group. Pick Proxy or DIRECT, or use \"Add to current config only\" to target \"%s\"."
+msgstr ""
+
+msgid "The preview holds the \"add to current config\" result. Press Generate first, or use \"Add to current config only\" to apply it."
+msgstr ""
+
+msgid "Add at least one site first."
+msgstr ""
+
+msgid "Every one of these sites is already in the config for that group."
+msgstr ""
+
+msgid "Rules are inserted before the first catch-all rule; the rest of the file is untouched. Review the result below, then confirm."
+msgstr ""
+
+msgid "Add sites to current configuration"
+msgstr ""
+
+msgid "This adds %d site(s) to the rules of the installed config.yaml, sending them to \"%s\". The current file is backed up first, and nothing is installed unless mihomo accepts the result."
+msgstr ""
+
+msgid "Add and apply"
+msgstr ""
+
+msgid "Add to current config only"
+msgstr ""
+
+msgid "config.yaml could not be read."
+msgstr ""
+
+msgid "Fields reloaded from the installed config.yaml."
+msgstr ""
+
+msgid "Reload from config.yaml"
+msgstr ""
+
+msgid "Sites"
+msgstr ""
+
+msgid "Add a website by URL or by service name. Its domains are written into the config as plain rules and sent to the chosen group, ahead of the lists above."
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Added %d domain(s) to the editor: %s. Not saved yet — check the syntax, then save."
+msgstr ""
+
+msgid "Add site:"
+msgstr ""
+
+msgid "Show all %d sites"
+msgstr ""
+
+msgid "Show only the first %d"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Renaming…"
+msgstr ""
+
+msgid "New name for \"%s\":"
+msgstr ""
+
+msgid "Rename backup"
+msgstr ""
+
+msgid "Deleting…"
+msgstr ""
+
+msgid "Delete backup"
+msgstr ""
+
+msgid "Use a name like config-before-upgrade.yaml: it must start with \"config-\", end with \".yaml\", and contain only letters, digits, dots, dashes and underscores."
+msgstr ""
+
+msgid "Delete the backup \"%s\"? This cannot be undone."
+msgstr ""
+
+msgid "A backup with that name already exists."
+msgstr ""
+
+msgid "The new name is the same as the old one."
+msgstr ""
+
+msgid "Nothing to preview yet: add a subscription URL or a node link, and pick Proxy or DIRECT for added sites."
+msgstr ""
+
+msgid "Install from a URL"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "The router did not answer. Reload the page."
+msgstr ""
+
+msgid "Direct"
+msgstr ""
+
+msgid "The core is running, but the proxy is off: all traffic goes out directly."
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "The mihomo core is not installed yet. All traffic goes out directly."
+msgstr ""
+
+msgid "Everything is off. All traffic goes out directly."
+msgstr ""
+
+msgid "Bypassed"
+msgstr ""
+
+msgid "The proxy path is down, so traffic goes direct until it recovers."
+msgstr ""
+
+msgid "Broken"
+msgstr ""
+
+msgid "The proxy is on but the core is not running, so traffic is being lost. Start the core or turn the proxy off."
+msgstr ""
+
+msgid "The proxy is on but its firewall rules are missing. Turn it off and on again."
+msgstr ""
+
+msgid "No internet"
+msgstr ""
+
+msgid "Your internet connection is down. The proxy cannot fix that."
+msgstr ""
+
+msgid "Protected"
+msgstr ""
+
+msgid "Traffic from your network goes through the proxy."
+msgstr ""
+
+msgid "Hand-maintained lists a config refers to as file-backed rule providers."
+msgstr ""
+
+msgid "Example"
+msgstr ""
+
+msgid "Reference a list as <code>{ behavior: classical, type: file, format: text, path: ./lst/mylist.txt }</code>. One rule per line, such as <code>DOMAIN-SUFFIX,example.com</code>."
+msgstr ""
+
+msgid "No backups yet. One is made each time you save."
+msgstr ""
+
+msgid "The previous version is kept every time you save."
+msgstr ""
+
+msgid "Editor"
+msgstr ""
+
+msgid "Backups"
+msgstr ""
+
+msgid "Edit config.yaml. Mihomo must accept a change before it is installed."
+msgstr ""
+
+msgid "Live mihomo log, or the system log."
+msgstr ""
+
+msgid "What each log shows"
+msgstr ""
+
+msgid "Proxy"
+msgstr ""
+
+msgid "Steers your network into the core. Off: it behaves as if ClashWrt were not installed. Starts off."
+msgstr ""
+
+msgid "The engine itself. Off: it also stays stopped after a reboot. Starts on."
+msgstr ""
+
+msgid "Everything"
+msgstr ""
+
+msgid "Both together, in the safe order. Use this when something is wrong."
+msgstr ""
+
+msgid "Switching on…"
+msgstr ""
+
+msgid "Switching off…"
+msgstr ""
+
+msgid "Turn off the core?"
+msgstr ""
+
+msgid "The proxy is still on. With the core off, your network would lose its connection until the proxy is turned off too."
+msgstr ""
+
+msgid "Turn off both (recommended)"
+msgstr ""
+
+msgid "Restart core"
+msgstr ""
+
+msgid "Watchdog is on. The VPN is responding, all is well."
+msgstr ""
+
+msgid "The watchdog has just started and is still looking around."
+msgstr ""
+
+msgid "The VPN stopped responding. Checking again (%s of %s)."
+msgstr ""
+
+msgid "The VPN is not responding, so the internet goes direct. It can come back in %s s at the earliest."
+msgstr ""
+
+msgid "There is no internet at all, so the VPN is not to blame. Waiting."
+msgstr ""
+
+msgid "The proxy is off, so the watchdog has nothing to do."
+msgstr ""
+
+msgid "Cannot check the VPN: %s"
+msgstr ""
+
+msgid "The watchdog is not running."
+msgstr ""
+
+msgid "Probing…"
+msgstr ""
+
+msgid "Probe now"
+msgstr ""
+
+msgid "Restore the proxy now?"
+msgstr ""
+
+msgid "This brings the proxy back right away, even if the VPN is still not working. After a short pause the watchdog will check it again."
+msgstr ""
+
+msgid "Restore now"
+msgstr ""
+
+msgid "Restore proxy now"
+msgstr ""
+
+msgid "Turn it on in Settings"
+msgstr ""
+
+msgid "Watchdog"
+msgstr ""
+
+msgid "Website names may not open: DNS could not be switched away from the stopped core."
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Group: %s · failed probes: %s · passed probes: %s · quick relapses: %s"
+msgstr ""
+
+msgid "on"
+msgstr ""
+
+msgid "off"
+msgstr ""
+
+msgid "Start the core first."
+msgstr ""
+
+msgid "The core is not installed. Install it from Settings."
+msgstr ""
+
+msgid "Update available"
+msgstr ""
+
+msgid "Status and kill switches. Everything else is in the tabs above."
+msgstr ""
+
+msgid "Start and stop live on the Overview page."
+msgstr ""
+
+msgid "Checks that this kernel delivers TPROXY packets. Briefly attaches a test interface."
+msgstr ""
+
+msgid "More about the test"
+msgstr ""
+
+msgid "Recommends an interception mode. Requires socat."
+msgstr ""
+
+msgid "Update the mihomo core?"
+msgstr ""
+
+msgid "mihomo restarts for a moment. Your configuration is untouched."
+msgstr ""
+
+msgid "Update ClashWrt?"
+msgstr ""
+
+msgid "The installer replaces the pages and restarts rpcd. You may have to log in again."
+msgstr ""
+
+msgid "What updating does"
+msgstr ""
+
+msgid "Sends UDP to QUIC nodes, the rest to TCP nodes. Currently"
+msgstr ""
+
+msgid "How it works"
+msgstr ""
+
+msgid "Safe defaults are set. Change only what you need."
+msgstr ""
+
+msgid "Basic"
+msgstr ""
+
+msgid "Maintenance"
+msgstr ""
+
+msgid "How LAN traffic is caught. The default works on every kernel."
+msgstr ""
+
+msgid "Which one should I pick?"
+msgstr ""
+
+msgid "Only traffic arriving on this device is intercepted. Default: br-lan."
+msgstr ""
+
+msgid "Sends LAN DNS queries to mihomo. Default: off. Leave off if dnsmasq already forwards to mihomo."
+msgstr ""
+
+msgid "Makes browsers fall back to TCP, which the proxy carries more reliably where UDP is throttled. Default: on. Turn off when UDP is proxied well."
+msgstr ""
+
+msgid "VPN watchdog"
+msgstr ""
+
+msgid "Turns the proxy off for you if the VPN stops working, and back on when it recovers. Default: on."
+msgstr ""
+
+msgid "It tests the proxy every few seconds. After repeated failures with the internet itself up, LAN traffic goes direct until the proxy answers again. Switching the proxy off yourself always wins."
+msgstr ""
+
+msgid "While it is bypassed, DNS is switched to your uplink resolver, and switched back when the proxy returns."
+msgstr ""
+
+msgid "Destination networks that are never proxied. Default: none."
+msgstr ""
+
+msgid "LAN devices that are never proxied. Default: none."
+msgstr ""
+
+msgid "Skips mihomo in the kernel, which is faster. Default: nothing."
+msgstr ""
+
+msgid "Default: work it out from your mihomo routing."
+msgstr ""
+
+msgid "How often the list is downloaded again. Default: 86400 (one day)."
+msgstr ""
+
+msgid "Must match <code>tun.device</code> in config.yaml. Default: clash-tun."
+msgstr ""
+
+msgid "Where config.yaml lives; ports are read from it. Default: /etc/mihomo."
+msgstr ""
+
+msgid "Keeps an fw4 zone for the tun device. Default: on. Without it fw4 rejects forwarded tun traffic."
+msgstr ""
+
+msgid "Leave empty to read <code>tproxy-port</code> from config.yaml. Default: empty."
+msgstr ""
+
+msgid "Leave empty to read <code>redir-port</code> from config.yaml. Default: empty."
+msgstr ""
+
+msgid "Where mihomo's resolver listens. Default: 1053."
+msgstr ""
+
+msgid "Used by the dashboard and the watchdog. Default: 9090."
+msgstr ""
+
+msgid "Must match <code>routing-mark</code> in config.yaml, or mihomo's own traffic loops back into itself. Default: 2."
+msgstr ""
+
+msgid "Firewall mark for TPROXY traffic. Default: 1."
+msgstr ""
+
+msgid "Firewall mark for tun traffic. Default: 3."
+msgstr ""
+
+msgid "Routing table number for TPROXY. Default: 100."
+msgstr ""
+
+msgid "Routing table number for tun. Default: 151."
+msgstr ""
+
+msgid "Priority of the policy-routing rules. Default: 1002."
+msgstr ""
+
+msgid "How long to wait for the tun device at startup. Default: 10. Hotplug re-applies the route once it appears."
+msgstr ""
+
+msgid "Watchdog proxy group"
+msgstr ""
+
+msgid "Group whose delay is tested. Default: empty, read from config.yaml."
+msgstr ""
+
+msgid "Watchdog: failures before bypass"
+msgstr ""
+
+msgid "Failed tests in a row, with the internet up, before traffic goes direct. Default: 3."
+msgstr ""
+
+msgid "Watchdog: successes before restore"
+msgstr ""
+
+msgid "Good tests in a row before the proxy comes back. Default: 3."
+msgstr ""
+
+msgid "Watchdog: test interval (seconds)"
+msgstr ""
+
+msgid "Time between tests while all is well. Default: 20."
+msgstr ""
+
+msgid "Watchdog: fast interval (seconds)"
+msgstr ""
+
+msgid "Time between tests after a failure. Default: 5."
+msgstr ""
+
+msgid "Watchdog: minimum bypass (seconds)"
+msgstr ""
+
+msgid "Traffic stays direct at least this long. Default: 120."
+msgstr ""
+
+msgid "Watchdog: maximum bypass hold (seconds)"
+msgstr ""
+
+msgid "The hold doubles on repeated flips, up to this. Default: 900."
+msgstr ""
+
+msgid "Watchdog: boot grace (seconds)"
+msgstr ""
+
+msgid "No bypass this long after the proxy starts. Default: 90."
+msgstr ""
+
+msgid "Watchdog: test timeout (seconds)"
+msgstr ""
+
+msgid "How long one test waits for an answer. Default: 5."
+msgstr ""
+
+msgid "Filled in from your last saved answers."
+msgstr ""
+
+msgid "Filled in from the installed config.yaml."
+msgstr ""
+
+msgid "The wizard did not write this config.yaml. \"Apply configuration\" replaces it whole; to keep it, use \"Add to current config only\"."
+msgstr ""
+
+msgid "Builds config.yaml from your subscription or node links."
+msgstr ""
+
+msgid "How it fits together"
+msgstr ""
+
+msgid "Inbound settings follow the interception mode chosen on the Settings page, so the firewall and mihomo agree."
+msgstr ""
+
+msgid "Nodes"
+msgstr ""
+
+msgid "Where your proxy servers come from."
+msgstr ""
+
+msgid "Which resolver answers when a name is looked up."
+msgstr ""
+
+msgid "Off by default."
+msgstr ""
+
+msgid "Why use it?"
+msgstr ""
+
+msgid "Routing and sites"
+msgstr ""
+
+msgid "What goes through the proxy and what goes direct."
+msgstr ""
+
+msgid "Send one website to a chosen group."
+msgstr ""
+
+msgid "How sites work"
+msgstr ""
+
+msgid "Protocol split and apply"
+msgstr ""
+
+msgid "Optional split, then generate and apply."
+msgstr ""
+
+msgid "Why split?"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Turn the watchdog on"
+msgstr ""
+
+msgid "Turn the watchdog off"
+msgstr ""
+
+msgid "The watchdog is on."
+msgstr ""
+
+msgid "The watchdog is off."
+msgstr ""
+
+msgid "Could not change the watchdog: %s"
+msgstr ""
+
+msgid "Applies at once, without Save."
+msgstr ""
+
+msgid "ms"
+msgstr ""
+
+msgid "Watchdog off"
+msgstr ""
+
+msgid "Watchdog: bypass, VPN unavailable"
+msgstr ""
+
+msgid "Watchdog on, all is well"
+msgstr ""
+
+msgid "Service off"
+msgstr ""
+
+msgid "ClashWrt is switched off. All traffic goes out directly and the watchdog sleeps."
+msgstr ""
+
+msgid "The whole service. Off: nothing is steered, the watchdog sleeps, and it stays off after a reboot. Starts on."
+msgstr ""
+
+msgid "Switch ClashWrt on first."
+msgstr ""
+
+msgid "The watchdog sleeps while ClashWrt is off."
+msgstr ""
+
+msgid "Watchdog sleeps, ClashWrt is off"
+msgstr ""
+
+msgid "Still steered"
+msgstr ""
+
+msgid "The proxy is set to off, but its firewall rules are still loaded, so traffic still goes through the core. Switch the proxy off again."
+msgstr ""
+
+msgid "The proxy is set to off, but its firewall rules are still loaded and the core is not running, so traffic is being lost. Switch the proxy off again."
+msgstr ""
+
+msgid "ClashWrt is set not to start after a reboot, but it is still running now."
+msgstr ""
+
+msgid "Will not start after a reboot."
+msgstr ""
+
+msgid "Keep it on"
+msgstr ""
+
+msgid "Watchdog not running"
+msgstr ""
+
+msgid "Watchdog idle, the proxy is off"
+msgstr ""
+
+msgid "Whatever config.yaml does not send to the proxy"
+msgstr ""
+
+msgid "Add the rules from config.yaml"
+msgstr ""
+
+msgid "Also uses the addresses and domains your config.yaml rules send to the proxy (or, with a list of what skips the proxy, the addresses they send direct). Domains need the dnsmasq-full package. Default: on."
+msgstr ""
+
+msgid "Fastest node"
+msgstr ""
+
+msgid "On by default."
+msgstr ""
+
+msgid "Pick the fastest node automatically"
+msgstr ""
+
+msgid "How it picks"
+msgstr ""
+
+msgid "Adds an \"Auto\" group that times every node every five minutes and follows the fastest, and puts it first in Proxy, so a node can still be chosen by hand in the dashboard. With the protocol split, \"Auto UDP\" does the same for the QUIC nodes."
+msgstr ""
+
+msgid "Skips mihomo in the kernel, which is faster. Default: whatever config.yaml does not send to the proxy."
+msgstr ""
+
+msgid "Fake-IP DNS"
+msgstr ""
+
+msgid "Answer lookups with addresses from mihomo's own range"
+msgstr ""
+
+msgid "What it changes"
+msgstr ""
+
+msgid "Connections start without waiting for a real lookup, and proxied names are never resolved on the router. In exchange the kernel bypass set stops working (it is held back automatically), and while the proxy is switched off or bypassed by the watchdog, devices keep using the fake addresses they cached and cannot reach sites until that cache expires."
+msgstr ""
+
+msgid "More switches"
+msgstr ""
+
+msgid "The core is not installed. Install it under Maintenance below."
+msgstr ""
+
+msgid "Node:"
+msgstr ""
+
+msgid "no answer"
+msgstr ""
+
+msgid "Kernel bypass:"
+msgstr ""
+
+msgid "held back"
+msgstr ""
+
+msgid "%s, %d entries in the kernel"
+msgstr ""
+
+msgid "Status, switches and maintenance. Settings are in the tabs above."
+msgstr ""
+
+msgid "The bypass set is held back: everything goes to mihomo."
+msgstr ""
+
+msgid "Install dnsmasq-full?"
+msgstr ""
+
+msgid "Replaces the router's dnsmasq with dnsmasq-full. Your DHCP and DNS settings are kept, but name lookups on the network stop for a few seconds while it restarts."
+msgstr ""
+
+msgid "Installing, this takes a minute…"
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Install dnsmasq-full"
+msgstr ""
+
+msgid "Traffic that goes through mihomo is relayed by the router's CPU, one connection at a time. Traffic the kernel lets past mihomo stays an ordinary routed connection, so the router can treat it as such."
+msgstr ""
+
+msgid "What that gives you"
+msgstr ""
+
+msgid "Hardware and software flow offloading work for it: once a connection is set up, its packets skip most of the kernel (and with hardware offloading, the CPU altogether). Connections relayed by mihomo can never be offloaded."
+msgstr ""
+
+msgid "SQM (cake, fq_codel) sees every device separately and keeps latency low under load. Through mihomo, all traffic leaves from the router itself, as if from one device."
+msgstr ""
+
+msgid "Full line speed on a slow CPU, and less load and heat on a fast one."
+msgstr ""
+
+msgid "Only what would go direct anyway is let past: what the proxy has to carry still reaches mihomo."
+msgstr ""
+
+msgid "Download through the proxy"
+msgstr ""
+
+msgid "The core, ClashWrt updates, dashboards and bypass lists are fetched through the proxy first, and directly only if that fails. Default: on."
+msgstr ""
+
+msgid "could not check for updates"
+msgstr ""
+
+msgid "Download settings"
+msgstr ""
+
+msgid "Restore these settings?"
+msgstr ""
+
+msgid "Replaces the ClashWrt settings, config.yaml and the rule files with the ones in the file. The current config.yaml is backed up first, and nothing is changed if mihomo does not accept the new one."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Restore from file…"
+msgstr ""
+
+msgid "Settings backup"
+msgstr ""
+
+msgid "The ClashWrt settings, config.yaml and your rule files, in one file. Downloaded lists and providers are not included; they come back by themselves."
+msgstr ""
+
+msgid "Blocked"
+msgstr ""
+
+msgid "The VPN is down and the kill switch is on: your network has no internet until the VPN is back."
+msgstr ""
+
+msgid "The VPN is not responding, so the kill switch keeps your network offline. It can come back in %s s at the earliest."
+msgstr ""
+
+msgid "LAN networks"
+msgstr ""
+
+msgid "Only traffic arriving on these networks is intercepted. Add a guest or IoT network to proxy it too. Default: lan."
+msgstr ""
+
+msgid "Block IPv6 past the proxy"
+msgstr ""
+
+msgid "The proxy handles IPv4 only, so IPv6 from your devices would reach the internet directly, with your real address. Devices fall back to IPv4. Default: on. Turn off only if you need IPv6 and accept it goes direct."
+msgstr ""
+
+msgid "Block DNS-over-TLS"
+msgstr ""
+
+msgid "Devices with their own encrypted DNS (Android Private DNS and the like) skip the router's DNS, so the bypass set never learns their sites. Blocking port 853 makes them fall back to it. Default: on."
+msgstr ""
+
+msgid "Block DNS-over-HTTPS"
+msgstr ""
+
+msgid "The same for browsers' built-in DoH: HTTPS to known public DoH resolvers is refused, from a list refreshed daily. Default: on."
+msgstr ""
+
+msgid "More DoH resolvers"
+msgstr ""
+
+msgid "Extra IPv4 addresses to treat as DoH resolvers."
+msgstr ""
+
+msgid "When the VPN fails"
+msgstr ""
+
+msgid "What the watchdog does when the VPN stops working while the internet is fine. Default: let traffic go direct."
+msgstr ""
+
+msgid "Let traffic go direct (the internet keeps working, without the VPN)"
+msgstr ""
+
+msgid "Cut the network off (kill switch: nothing leaves without the VPN)"
+msgstr ""
+
+msgid "Keep rule and proxy providers in RAM"
+msgstr ""
+
+msgid "Their daily refreshes then cost the flash no writes. Only while RAM can spare it: on routers under 256 MB, or when free RAM or /tmp runs low, they stay on (or go back to) flash. Default: on."
+msgstr ""
+
+msgid "Providers now"
+msgstr ""
+
+msgid "in RAM, %d MB"
+msgstr ""
+
+msgid "on flash: %s"
+msgstr ""
+
+msgid "the config names no providers"
+msgstr ""
+
+msgid "system — the kernel's own, fastest (default)"
+msgstr ""
+
+msgid "gvisor — userspace, for kernels where system misbehaves"
+msgstr ""
+
+msgid "mixed — system for TCP, gvisor for UDP"
+msgstr ""
+
+msgid "mips — userspace, built for slow MIPS routers"
+msgstr ""
+
+msgid "TUN stack"
+msgstr ""
+
+msgid "How the tun device hands packets to mihomo. Leave at system unless something does not work."
+msgstr ""
+
+msgid "in RAM, packed on flash"
+msgstr ""
+
+msgid "in RAM only"
+msgstr ""
+
+msgid "on flash"
+msgstr ""
+
+msgid "in RAM (%s), packed on flash (%s)"
+msgstr ""
+
+msgid "in RAM only (%s)"
+msgstr ""
+
+msgid "on flash (%s)"
+msgstr ""
+
+msgid "not installed"
+msgstr ""
+
+msgid "Moving, this can take a minute…"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Now: "
+msgstr ""
+
+msgid "On flash"
+msgstr ""
+
+msgid "Packed on flash, unpacked into RAM at boot"
+msgstr ""
+
+msgid "Only in RAM, downloaded at every boot"
+msgstr ""
+
+msgid "The mihomo core is about 55 MB, more than many routers have free on flash. Packed it takes about 22 MB of flash; kept only in RAM, none. Either way it then takes about 55 MB of RAM, so this needs a router with 256 MB of RAM or more."
+msgstr ""
+
+msgid "Only in RAM means downloading it at every boot: while GitHub cannot be reached there is no core, and LAN traffic gets what \"When the VPN fails\" says. Packed on flash has no such gap."
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "Software and hardware"
+msgstr ""
+
+msgid "active, in hardware"
+msgstr ""
+
+msgid "active, in software"
+msgstr ""
+
+msgid "not active"
+msgstr ""
+
+msgid "Reloading the firewall…"
+msgstr ""
+
+msgid "Could not change flow offloading: %s"
+msgstr ""
+
+msgid "Flow offloading"
+msgstr ""
+
+msgid "Speeds up what the bypass lets past mihomo; what goes through mihomo is not affected. Hardware offloading works only on chips that support it, and SQM does not work together with it."
+msgstr ""
+
+msgid "Storage and memory"
+msgstr ""
+
+msgid "Memory ceiling for mihomo"
+msgstr ""
+
+msgid "A soft limit for the Go runtime: near it mihomo frees memory more often instead of growing; nothing is killed past it. Auto: 48 MB under 256 MB of RAM, 96 MB under 512 MB, none above. Takes effect when mihomo restarts. Not used by meow-openwrt, which sizes itself by the RAM."
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "auto, off, or a number of megabytes"
+msgstr ""
+
+msgid "Check the core download"
+msgstr ""
+
+msgid "A downloaded core must match the SHA-256 GitHub lists for it, or it is not installed."
+msgstr ""
+
+msgid "ClashWrt is installed"
+msgstr ""
+
+msgid "One step is left: tell it about your VPN. The wizard takes about two minutes and switches everything on at the end."
+msgstr ""
+
+msgid "Open the setup wizard"
+msgstr ""
+
+msgid "How LAN traffic is caught. The default works on every kernel; the setup wizard tests this router and picks TPROXY when it works."
+msgstr ""
+
+msgid "Step %d of %d"
+msgstr ""
+
+msgid "The wizard did not write this config.yaml. Applying replaces it whole (a backup is kept); to keep it, use \"Add to current config only\" under \"For experienced users\"."
+msgstr ""
+
+msgid "%d line(s) are neither a link nor a subscription and were ignored."
+msgstr ""
+
+msgid "Apply without switching on"
+msgstr ""
+
+msgid "your own servers"
+msgstr ""
+
+msgid "%d subscription(s), %d node link(s)"
+msgstr ""
+
+msgid "Routing"
+msgstr ""
+
+msgid "none"
+msgstr ""
+
+msgid "%d, to %s"
+msgstr ""
+
+msgid "Testing how this router can intercept traffic…"
+msgstr ""
+
+msgid "TPROXY works here: using it."
+msgstr ""
+
+msgid "Using the mode that works on every router."
+msgstr ""
+
+msgid "Paste a subscription URL or at least one node link."
+msgstr ""
+
+msgid "Could not switch it on."
+msgstr ""
+
+msgid "Saving your answers…"
+msgstr ""
+
+msgid "Writing and checking the configuration…"
+msgstr ""
+
+msgid "mihomo did not accept the configuration; nothing was changed."
+msgstr ""
+
+msgid "Starting the VPN…"
+msgstr ""
+
+msgid "Checking that the VPN answers…"
+msgstr ""
+
+msgid "Done: the VPN works (%d ms)."
+msgstr ""
+
+msgid "Open a site from your lists to check. "
+msgstr ""
+
+msgid "Go to the Overview"
+msgstr ""
+
+msgid "The proxy is on, but the VPN has not answered yet."
+msgstr ""
+
+msgid "A subscription can take a minute to download. If it stays this way, check the subscription link or the node; the Logs page says why. "
+msgstr ""
+
+msgid "Something went wrong."
+msgstr ""
+
+msgid "Replace and switch on"
+msgstr ""
+
+msgid "Apply and switch on"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Your VPN"
+msgstr ""
+
+msgid "What goes through it"
+msgstr ""
+
+msgid "Check and switch on"
+msgstr ""
+
+msgid "Paste what your VPN provider gave you: a subscription link, or node links. One per line, in any order."
+msgstr ""
+
+msgid "Choose what goes through the VPN. The defaults suit most people."
+msgstr ""
+
+msgid "Check your answers, then switch the VPN on. Nothing changes on the network before you press the button."
+msgstr ""
+
+msgid "More settings (DNS, fastest node, protocol split)"
+msgstr ""
+
+msgid "Which resolver answers when a name is looked up. The default suits most people."
+msgstr ""
+
+msgid "For experienced users: preview, apply without switching on"
+msgstr ""
+
+msgid "Three short steps: your VPN, what goes through it, switch on."
+msgstr ""
+
+msgid "Your configuration can be updated"
+msgstr ""
+
+msgid "This version of ClashWrt writes better configs: the router fetches its updates and lists through the VPN with either core, proxy servers are found even where the ISP blocks encrypted DNS, AI services (ChatGPT, Claude, Gemini) go through one server, less memory, faster TUN. Your answers are saved, so updating changes nothing else."
+msgstr ""
+
+msgid "Update the configuration"
+msgstr ""
+
+msgid "Not now"
+msgstr ""
+
+msgid "config.yaml keeps only the listeners of the current mode (an idle tun and ports cost the core memory); Save & Apply switches them over, restarting meow-openwrt, which cannot change them in place."
+msgstr ""
+
+msgid "Auto — test this router, TPROXY if it works (recommended)"
+msgstr ""
+
+msgid "Interception"
+msgstr ""
+
+msgid "More settings (interception, DNS, fastest node, protocol split)"
+msgstr ""
+
+msgid "How LAN traffic reaches mihomo. Auto suits nearly everyone; it can be changed later in Settings → Advanced."
+msgstr ""
+
+msgid "AI services"
+msgstr ""
+
+msgid "through one server"
+msgstr ""
+
+msgid "like other traffic"
+msgstr ""
+
+msgid "Send ChatGPT, Claude, Gemini, Perplexity and Grok through one server"
+msgstr ""
+
+msgid "Why one server?"
+msgstr ""
+
+msgid "These services flag or block an account whose address keeps jumping between countries. An \"AI\" group picks the fastest node, of any protocol, but only among the nodes of one country, so the address may change provider but never country; a node can be pinned in the dashboard. The list shows the countries named in your nodes, most nodes first; those the services refuse (Russia, Belarus, China, Hong Kong, Iran and a few more) cannot be picked. Whatever the routing strategy, they go through the VPN, and if the watchdog lets traffic go direct, they are blocked instead."
+msgstr ""
+
+
+msgid "%d node(s)"
+msgstr ""
+
+msgid "not found now"
+msgstr ""
+
+msgid "not served"
+msgstr ""
+
+msgid "Looking at the subscription…"
+msgstr ""
+
+msgid "%d node(s), %d with a country in the name."
+msgstr ""
+
+msgid "%d subscription(s) could not be downloaded."
+msgstr ""
+
+msgid "through one server in %s"
+msgstr ""
+
+msgid "Country:"
+msgstr ""
+
+msgid "Look again"
+msgstr ""
+
+msgid "No country in the node names: the fastest node the services serve"
+msgstr ""
+
+msgid "Looking for countries…"
+msgstr ""
+
+msgid "mihomo"
+msgstr ""
+
+msgid "meow-openwrt tiny: Trojan, VLESS, Hysteria2"
+msgstr ""
+
+msgid "meow-openwrt: tiny plus Shadowsocks, VMess, AnyTLS"
+msgstr ""
+
+msgid "meow-openwrt full: every protocol"
+msgstr ""
+
+msgid "Proxy core"
+msgstr ""
+
+msgid "meow-openwrt is a mihomo-compatible core in Rust: the same config.yaml and API in 9–14 MB of flash and little RAM, for aarch64, ARMv7 (IPQ40xx), MT7621 and ath79. It is installed as a package and stays on flash. Nodes of a protocol the chosen build lacks load as unavailable."
+msgstr ""
+
+msgid "The core captures by itself (meow-openwrt)"
+msgstr ""
+
+msgid "Auto — the core captures by itself (recommended for meow-openwrt)"
+msgstr ""
+
+msgid "<strong>The core captures by itself</strong> (meow-openwrt only): meow installs its own nftables rules and, under “direct except the lists”, captures only the addresses its DNS answers name for proxied sites; everything else is forwarded by the kernel, offloading included. It captures every network but its own, LAN DNS goes through dnsmasq to the core, and per-device bypass is not available."
+msgstr ""
+
+msgid "Proxies"
+msgstr ""
+
+msgid "Test delay"
+msgstr ""
+
+msgid "Testing…"
+msgstr ""
+
+msgid "timeout"
+msgstr ""
+
+msgid "the core did not answer"
+msgstr ""
+
+msgid "The core does not answer: %s"
+msgstr ""
+
+msgid "Start it on the Overview page."
+msgstr ""
+
+msgid "This configuration has no proxy groups."
+msgstr ""
+
+msgid "The node each group uses, picked here instead of in a web dashboard. A choice lasts until the core restarts, unless config.yaml keeps it (profile: store-selected: true)."
+msgstr ""
