@@ -96,7 +96,7 @@ cp "$CORE" /usr/bin/meow.quattrowrt-new
 chmod 755 /usr/bin/meow.quattrowrt-new
 mv /usr/bin/meow.quattrowrt-new /usr/bin/meow
 ln -s /usr/bin/meow /usr/bin/mihomo
-SRC_FILE="$WORK/source.tar.gz" SKIP_CORE=1 REPO_URL="$RELEASE/quattrowrt-v$VERSION.tar.gz" \
+QUATTROWRT_FRESH=1 SRC_FILE="$WORK/source.tar.gz" SKIP_CORE=1 REPO_URL="$RELEASE/quattrowrt-v$VERSION.tar.gz" \
 	sh "$SOURCE/install-clashwrt.sh"
 chmod 700 /etc/mihomo
 chmod 600 /etc/mihomo/config.yaml /etc/config/clashwrt

@@ -845,7 +845,10 @@ if [ "$SVC_STATE" = "off" ]; then
 else
 	/etc/init.d/clashwrt enable >/dev/null 2>&1 || true
 fi
-if [ "$CORE_STATE" = "off" ]; then
+if [ "${QUATTROWRT_FRESH:-0}" = 1 ]; then
+	/etc/init.d/mihomo disable >/dev/null 2>&1 || true
+	say "QuattroWrt: core stays stopped until the local setup wizard is applied"
+elif [ "$CORE_STATE" = "off" ]; then
 	say "the mihomo core is switched off on this router; leaving it that way"
 else
 	/etc/init.d/mihomo enable  >/dev/null 2>&1 || true

@@ -27,7 +27,7 @@ jobs:
       - name: Check
         run: |
           sh tools/check.sh
-          for t in tests/*.test.js; do node "$t"; done
+          sh tests/run.sh
 
       # backup and install write to / and need root: a throwaway busybox
       # container, which is also what OpenWrt's shell is
