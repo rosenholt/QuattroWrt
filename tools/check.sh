@@ -25,7 +25,7 @@ clashwrt/files/etc/init.d/clashwrt
 clashwrt/files/etc/hotplug.d/net/30-clashwrt
 clashwrt/files/etc/uci-defaults/99-clashwrt
 $(ls clashwrt/files/usr/libexec/clashwrt/*.sh)
-tools/check.sh"
+tools/check.sh tools/package-postinst.sh tools/package-sdk.sh"
 for f in $SCRIPTS; do
 	sh -n "$f" || fail "syntax: $f"
 done

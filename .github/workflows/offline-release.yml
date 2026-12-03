@@ -31,6 +31,25 @@ jobs:
             -e CLASHWRT_SANDBOX=1 \
             -e ROSENMEOW_TEST_BUNDLE=/src/dist/offline/rosenmeow-x86_64.tar.gz \
             -v "$PWD:/src:ro" alpine:3.21 sh /src/tests/offline.test.sh
+      - name: Native package tools
+        run: |
+          sudo apt-get install -y -qq fakeroot zstd >/dev/null
+          sh tools/package-sdk.sh /tmp/rosenmeow-sdk
+          test -x /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk
+      - name: Build signed APK and IPK packages
+        env:
+          PACKAGE_SIGNING_KEY: ${{ secrets.ROSENMEOW_PACKAGE_SIGNING_KEY }}
+        run: |
+          test -n "$PACKAGE_SIGNING_KEY"
+          umask 077
+          printf '%s\n' "$PACKAGE_SIGNING_KEY" > /tmp/rosenmeow-package-key.pem
+          trap 'rm -f /tmp/rosenmeow-package-key.pem' EXIT
+          fakeroot python3 tools/build-packages.py \
+            --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk \
+            --key /tmp/rosenmeow-package-key.pem
+          python3 tests/packages.test.py --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk
+          docker run --rm --network none -e CLASHWRT_SANDBOX=1 \
+            -v "$PWD:/src:ro" alpine:3.21 sh /src/tests/packages.test.sh
       - name: Publish tested release bundles
         env:
           GH_TOKEN: ${{ github.token }}

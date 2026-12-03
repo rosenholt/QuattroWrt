@@ -81,3 +81,11 @@ stability guarantee.
 - Prerequisites are checked before changes; missing system dependencies are
   refused, never downloaded in offline mode. Runtime subscription fetches and
   subsequent rule updates still require the network.
+# Native packages
+
+Native APK/IPK payload checks cover file ownership, disabled defaults, complete
+components, hook syntax and APK signature verification/rejection of unknown keys.
+The x86-64 native payload and install/remove hooks are additionally rehearsed in
+a network-disabled BusyBox container with simulated OpenWrt services. This is
+not a LuCI Upload Package, package database, ARM runtime or hardware/dataplane test.
+Packages are fresh-install only. APK requires importing the release public key.
