@@ -33,7 +33,7 @@ jobs:
             -v "$PWD:/src:ro" alpine:3.21 sh /src/tests/offline.test.sh
       - name: Native package tools
         run: |
-          sudo apt-get install -y -qq fakeroot zstd >/dev/null
+          sudo apt-get install -y -qq zstd >/dev/null
           sh tools/package-sdk.sh /tmp/rosenmeow-sdk
           test -x /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk
       - name: Build signed APK and IPK packages
@@ -44,7 +44,9 @@ jobs:
           umask 077
           printf '%s\n' "$PACKAGE_SIGNING_KEY" > /tmp/rosenmeow-package-key.pem
           trap 'rm -f /tmp/rosenmeow-package-key.pem' EXIT
-          fakeroot python3 tools/build-packages.py \
+          # SDK apk uses a musl loader, so glibc fakeroot cannot intercept it.
+          # Real root staging ensures APK payload ownership is actually 0:0.
+          sudo python3 tools/build-packages.py \
             --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk \
             --key /tmp/rosenmeow-package-key.pem
           python3 tests/packages.test.py --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk

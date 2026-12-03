@@ -5,7 +5,7 @@ set -eu
 [ "$(id -u)" = 0 ] && [ "${CLASHWRT_SANDBOX:-}" = 1 ] || exit 0
 T="$(cd "$(dirname "$0")" && pwd)"
 . "$T/lib.sh"
-mkdir -p /tmp/pkg/control /tmp/db /usr/share/rpcd /www /etc/config /lib
+mkdir -p /tmp/pkg/control /tmp/db /usr/share/rpcd /usr/share/luci/menu.d /www /etc/config /lib
 tar xzf /src/dist/offline/rosenmeow-x86_64.ipk -C /tmp/pkg
 tar xzf /tmp/pkg/control.tar.gz -C /tmp/pkg/control
 export UCI_DB=/tmp/db
@@ -38,6 +38,8 @@ uci set clashwrt.config.ui_store=gz
 /usr/bin/meow --version | grep -q 52d9b14 && pass "real packaged core" || fail "core version"
 [ -s /etc/mihomo/config.yaml ] && pass "private placeholder generated locally" || fail "config"
 [ "$(uci -q get clashwrt.config.enabled)" = 0 ] && pass "interception off" || fail "enabled"
+grep -q RosenMeow /usr/share/luci/menu.d/luci-app-clashwrt.json &&
+	pass "branded menu published" || fail "menu missing"
 /usr/libexec/clashwrt/uictl.sh prepare
 [ -f /etc/mihomo/ui/index.html ] && pass "local dashboard prepares" || fail "dashboard"
 [ ! -e /tmp/network-attempts ] && pass "no downloads" || fail "network attempted"

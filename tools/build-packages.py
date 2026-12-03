@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repackage verified offline bundles as native OpenWrt IPK and APK v3 packages.
 
-Run on Linux. APK requires the host apk from the pinned OpenWrt SDK and a
+Run as root on a disposable Linux builder. APK requires the host apk from the pinned OpenWrt SDK and a
 persistent signing key. Never includes OpenWrt system packages or private data.
 """
 import argparse
@@ -55,7 +55,7 @@ def copy(root, name, source, mode=0o644):
 def stage(bundle, root, target):
     metadata = json.loads((bundle / "BUILD.json").read_text())
     if metadata["commit"] != subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip():
+            ["git", "-c", f"safe.directory={ROOT}", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip():
         raise ValueError("Bundle must come from this source commit")
     if (bundle / "TARGET").read_text().strip() != target:
         raise ValueError("Wrong bundle target")
@@ -116,6 +116,12 @@ def stage(bundle, root, target):
     copy(root, "usr/share/rosenmeow/LICENSE", ROOT / "LICENSE")
     write(root, "usr/libexec/clashwrt/.install-info",
           f"repo=https://github.com/rosenholt/RosenMeow\nversion=0.2.0\ncommit={metadata['commit']}\n")
+    # Do not let the signing step's restrictive umask turn /usr or /etc into
+    # private directories in the installed filesystem.
+    for path in root.rglob("*"):
+        if path.is_dir() and not path.is_symlink():
+            path.chmod(0o755)
+    (root / "etc/mihomo").chmod(0o700)
 
 
 def scripts():
@@ -153,12 +159,15 @@ def tar_bytes(directory):
 
 
 def build(args):
+    if os.geteuid() != 0:
+        raise SystemExit("Run as root on a disposable Linux builder for correct APK ownership")
     args.out.mkdir(parents=True, exist_ok=True)
     public = args.out / "rosenmeow-packages.pem"
     subprocess.run(["openssl", "pkey", "-in", str(args.key), "-pubout", "-out", str(public)], check=True)
     if public.read_bytes() != (ROOT / "keys/rosenmeow-packages.pem").read_bytes():
         raise ValueError("Signing key does not match the committed RosenMeow public key")
-    revision = subprocess.check_output(["git", "rev-list", "--count", "HEAD"], cwd=ROOT, text=True).strip()
+    revision = subprocess.check_output(["git", "-c", f"safe.directory={ROOT}",
+                                        "rev-list", "--count", "HEAD"], cwd=ROOT, text=True).strip()
     # Each source commit is a distinct package version; upgrades remain refused.
     for arch, (pkgarch, target) in ARCHES.items():
         with tempfile.TemporaryDirectory(prefix="rosenmeow-package-") as work:
@@ -207,6 +216,8 @@ def build(args):
             print(f"Built native packages for {pkgarch}")
     files = sorted(p for p in args.out.iterdir() if p.name != "SHA256SUMS")
     (args.out / "SHA256SUMS").write_text("".join(f"{offline.digest(p)}  {p.name}\n" for p in files))
+    for path in args.out.iterdir():
+        path.chmod(0o644)
 
 
 if __name__ == "__main__":

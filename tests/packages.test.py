@@ -43,6 +43,8 @@ with tempfile.TemporaryDirectory() as work:
                     "add", "--allow-untrusted", str(fixture),
                     str(dist / "rosenmeow-x86_64.apk")], check=True)
     assert (database / "usr/bin/meow").is_file()
+    assert (database / "usr/bin/meow").stat().st_uid == 0
+    assert (database / "usr/bin/meow").stat().st_gid == 0
     assert (database / "etc/config/clashwrt").is_file()
     subprocess.run(["sudo", args.apk, "--root", str(database), "--no-network",
                     "--no-scripts", "del", "rosenmeow"], check=True)
@@ -61,6 +63,9 @@ with tempfile.TemporaryDirectory() as work:
                 assert files["usr/bin/mihomo"].issym()
                 assert files["usr/bin/mihomo"].linkname == "/usr/bin/meow"
                 assert all(m.uid == 0 and m.gid == 0 for m in files.values())
+                assert files["usr"].mode == 0o755
+                assert files["etc"].mode == 0o755
+                assert files["etc/mihomo"].mode == 0o700
                 config = data.extractfile("./etc/config/clashwrt").read()
                 assert b"option enabled '0'" in config
                 assert b"\toption tproxy_port '7894'" in config
