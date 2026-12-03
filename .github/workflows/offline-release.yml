@@ -52,6 +52,13 @@ jobs:
           sudo python3 tests/packages.test.py --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk
           docker run --rm --network none -e CLASHWRT_SANDBOX=1 \
             -v "$PWD:/src:ro" alpine:3.21 sh /src/tests/packages.test.sh
+      - name: Preserve tested release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rosenmeow-tested-release
+          path: dist/offline/*
+          if-no-files-found: error
+          retention-days: 7
       - name: Publish tested release bundles
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,6 +72,10 @@ jobs:
           Fresh installations only. OpenWrt/LuCI/system packages are prerequisites, not firmware.
           Early release: the checks below are not a production stability guarantee.
           Manual installation: see INSTALL.md in this commit.
+          Native APK/IPK packages contain the application; system dependencies come from your firmware repositories.
+          APK requires importing rosenmeow-packages.pem once before LuCI Upload Package.
+          Native package architecture must match the package manager architecture exactly.
+          APK signatures and unknown-key rejection checked; x86-64 APK database install/remove checked with fixture dependencies.
           x86-64 install tested in a network-disabled simulated OpenWrt container.
           ARM runtime installation is not certified by that test.
           EOF
