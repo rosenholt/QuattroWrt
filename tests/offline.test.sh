@@ -19,10 +19,14 @@ printf "DISTRIB_ARCH='x86_64'\n" > /etc/openwrt_release
 : > /etc/ssl/certs/ca-certificates.crt
 printf '#!/bin/sh\nexit 0\n' > /etc/rc.common
 for cmd in fw4 nft socat ip; do
+	rm -f "/usr/bin/$cmd"
 	printf '#!/bin/sh\nexit 0\n' > "/usr/bin/$cmd"
 	chmod +x "/usr/bin/$cmd"
 done
 for cmd in curl wget apk opkg; do
+	# Alpine tools can be links to the running BusyBox executable. Unlink
+	# only this command before replacing it, never truncate its shared target.
+	rm -f "/usr/bin/$cmd"
 	printf '#!/bin/sh\necho "%s $*" >> /tmp/network-attempts\nexit 99\n' "$cmd" > "/usr/bin/$cmd"
 	chmod +x "/usr/bin/$cmd"
 done
@@ -32,6 +36,7 @@ tar czf "$2" /etc/config
 EOF
 # The container kernel is not an OpenWrt kernel. Simulate only the prerequisite
 # probe; this does NOT validate TPROXY itself.
+rm -f /usr/bin/grep
 cat > /usr/bin/grep <<'EOF'
 #!/bin/sh
 case "$*" in *"^nft_tproxy "*" /proc/modules") exit 0 ;; esac
