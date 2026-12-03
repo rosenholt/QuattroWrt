@@ -638,7 +638,7 @@ return view.extend({
 		};
 
 		o = adv(form.Flag, 'fetch_via_proxy', _('Download through the proxy'),
-			_('The core, ClashWrt updates, dashboards and bypass lists are fetched through the proxy first, and directly only if that fails. Default: on.'));
+			_('The core, RosenMeow updates, dashboards and bypass lists are fetched through the proxy first, and directly only if that fails. Default: on.'));
 		o.default = '1';
 		o.rmempty = false;
 

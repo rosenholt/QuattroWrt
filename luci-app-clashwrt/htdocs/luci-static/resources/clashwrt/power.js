@@ -74,7 +74,7 @@ function serviceHalf(st) {
 function classifyLive(st) {
 	if (!serviceOn(st))
 		return { key: 'svc_off', tone: 'gray', label: _('Service off'),
-			message: _('ClashWrt is switched off. All traffic goes out directly and the watchdog sleeps.') };
+			message: _('RosenMeow is switched off. All traffic goes out directly and the watchdog sleeps.') };
 
 	var proxyOn = st['proxy'] === 'on';
 	var coreUp = st['core'] === 'running';
@@ -129,7 +129,7 @@ function classify(st) {
 	var c = classifyLive(st);
 	c.half = serviceHalf(st);
 	if (c.half)
-		c.message += ' ' + _('ClashWrt is set not to start after a reboot, but it is still running now.');
+		c.message += ' ' + _('RosenMeow is set not to start after a reboot, but it is still running now.');
 	return c;
 }
 

@@ -4,6 +4,16 @@ var fs = require('fs');
 var gen = require('./loadjs').gen();
 var sample = [{ name: 'Test node', type: 'socks5', server: '127.0.0.1', port: 1080 }];
 var count = 0;
+var path = require('path');
+var uiRoot = path.join(__dirname, '../luci-app-clashwrt');
+var menu = JSON.parse(fs.readFileSync(path.join(uiRoot, 'root/usr/share/luci/menu.d/luci-app-clashwrt.json'), 'utf8'));
+assert.strictEqual(menu['admin/services/clashwrt'].title, 'RosenMeow');
+['view/clashwrt/overview.js', 'view/clashwrt/setup-wizard.js', 'clashwrt/maint.js',
+	'clashwrt/power.js', 'view/clashwrt/settings.js'].forEach(function (name) {
+	var source = fs.readFileSync(path.join(uiRoot, 'htdocs/luci-static/resources', name), 'utf8');
+	assert.ok(source.indexOf('RosenMeow') >= 0, name);
+	assert.ok(!/_\('[^'\n]*(?:ClashWrt|RosenWRT)/.test(source), name);
+});
 [true, false].forEach(function (auto) {
 	[true, false].forEach(function (ai) {
 		[true, false].forEach(function (split) {
@@ -29,7 +39,7 @@ assert.ok(install.indexOf('Fresh installs only') >= 0);
 assert.ok(install.indexOf('sysupgrade -b') < install.indexOf('STARTED=1'));
 assert.ok(install.indexOf('sha256sum -c -') < install.indexOf('STARTED=1'));
 assert.ok(!/https?:\/\/[^\s'"]*(?:token=|password=)/.test(install));
-console.log('ok - ' + count + ' RosenWRT generator variants and installer safeguards');
+console.log('ok - ' + count + ' RosenMeow generator variants and installer safeguards');
 
 var profile = gen.generate({
 	routing: 'quattro', subscriptions: ['https://primary.example.invalid/sub'],
@@ -74,8 +84,10 @@ assert.ok(!/ProxyUDP/.test(profile));
 assert.deepStrictEqual(gen.groupNames(profile.split('\n')), ['Auto', 'RU', 'Proxy', 'AI', 'Sub 1', 'Sub 2', 'GLOBAL']);
 var answers = gen.parseConfig(profile);
 assert.strictEqual(answers.routing, 'quattro');
-assert.strictEqual(gen.parseConfig(profile.replace(/# RosenWRT /g, '# QuattroWrt ')).routing, 'quattro');
-assert.ok(profile.indexOf('# RosenWRT routing:') >= 0);
+['QuattroWrt', 'RosenWRT'].forEach(function (legacy) {
+	assert.strictEqual(gen.parseConfig(profile.replace(/# RosenMeow /g, '# ' + legacy + ' ')).routing, 'quattro');
+});
+assert.ok(profile.indexOf('# RosenMeow routing:') >= 0);
 assert.deepStrictEqual(answers.subs, ['https://primary.example.invalid/sub']);
 assert.deepStrictEqual(answers.quattroSubs, ['https://secondary.example.invalid/sub']);
 assert.deepStrictEqual(answers.extraDomains, []);

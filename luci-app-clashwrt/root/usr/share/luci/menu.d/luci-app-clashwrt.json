@@ -1,6 +1,6 @@
 {
 	"admin/services/clashwrt": {
-		"title": "ClashWrt",
+		"title": "RosenMeow",
 		"order": 30,
 		"action": {
 			"type": "firstchild"

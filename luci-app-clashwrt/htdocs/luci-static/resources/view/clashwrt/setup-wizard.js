@@ -196,7 +196,7 @@ return view.extend({
 		}, '');
 
 		var routeSel = E('select', { 'class': 'cbi-input-select' }, [
-			E('option', { 'value': 'quattro' }, _('RosenWRT - лучший выбор')),
+			E('option', { 'value': 'quattro' }, _('RosenMeow - лучший выбор')),
 			E('option', { 'value': 'direct_except_list' },
 				_('Everything direct, except the selected lists')),
 			E('option', { 'value': 'proxy_except_ru' },

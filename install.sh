@@ -1,14 +1,14 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# RosenWRT fresh installer. Subscription input belongs ONLY in local LuCI.
+# RosenMeow fresh installer. Subscription input belongs ONLY in local LuCI.
 set -eu
 umask 077
 VERSION=0.1.1
 # Published v0.1.1 archive names and internal markers retain their legacy names.
 BUILD=52d9b14
-RELEASE="https://github.com/rosenholt/RosenWRT/releases/download/v$VERSION"
+RELEASE="https://github.com/rosenholt/RosenMeow/releases/download/v$VERSION"
 CORE_RELEASE=https://github.com/meow-rs/meow-rs/releases/download/Prerelease-Alpha
-die() { echo "RosenWRT: $*" >&2; exit 1; }
+die() { echo "RosenMeow: $*" >&2; exit 1; }
 free_kb() { df -Pk "$1" | awk 'END {print $4}'; }
 fetch() {
 	if command -v curl >/dev/null 2>&1; then
@@ -45,7 +45,7 @@ done
 [ "$(awk '/MemTotal:/ {print $2}' /proc/meminfo)" -ge 196608 ] || die "Need at least 256 MB RAM for the packed dashboard."
 [ "$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)" -ge 65536 ] || die "Need 64 MiB available RAM."
 [ "$(free_kb /tmp)" -ge 49152 ] || die "Need 48 MiB free /tmp."
-echo "RosenWRT $VERSION: preflight OK ($TARGET)."
+echo "RosenMeow $VERSION: preflight OK ($TARGET)."
 [ "${1:-}" != --check ] || exit 0
 WORK="$(mktemp -d /tmp/quattrowrt.XXXXXX)"
 STARTED=0
@@ -113,5 +113,5 @@ uci commit clashwrt
 /etc/init.d/mihomo disable
 /etc/init.d/mihomo stop
 SUCCESS=1
-echo "RosenWRT installed. Backup: $BACKUP"
+echo "RosenMeow installed. Backup: $BACKUP"
 echo "Open LuCI -> Services -> ClashWrt -> Настроить. Enter YOUR subscription there."

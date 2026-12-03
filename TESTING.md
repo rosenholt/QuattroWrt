@@ -1,11 +1,11 @@
 # Validation
 
-## RosenWRT working-tree changes
+## RosenMeow changes
 
 - JavaScript suites pass with isolated subscription groups, all-provider AI,
   subscription metadata naming, and EU/unknown flags in wizard input.
 - Generated presets route all four Avito domain suffixes to DIRECT and read
-  both legacy QuattroWrt and new RosenWRT configuration markers.
+  legacy QuattroWrt/RosenWRT and new RosenMeow configuration markers.
 - Deployed the content-stamped wizard, overview and generator on the Cudy test
   router, with a private backup. The running controller reports DIRECT for
   all four Avito rules; unrelated configuration and selector choices are retained.
@@ -13,6 +13,10 @@
   Successful browser access to Avito is not yet confirmed.
 - These changes are not a new packaged release. The v0.1.1 installer still
   downloads its original, checksum-pinned legacy-named archive.
+- RosenMeow branding is checked in the canonical menu and UI modules. Updated
+  the Russian catalogue and deployed it with the stamped assets; the menu and
+  HTTP-served overview, wizard and maintenance modules were verified on Cudy.
+  The routing configuration hash was unchanged during this UI-only deployment.
 
 ## v0.1.1 routing preset
 

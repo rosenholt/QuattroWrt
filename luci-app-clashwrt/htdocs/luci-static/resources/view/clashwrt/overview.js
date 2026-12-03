@@ -90,14 +90,14 @@ return view.extend({
 		 * the same thing. So they wait one click away. */
 		var rows = [
 			makeSwitch('proxy', _('Proxy'),
-				_('Steers your network into the core. Off: it behaves as if ClashWrt were not installed. Starts off.')),
+				_('Steers your network into the core. Off: it behaves as if RosenMeow were not installed. Starts off.')),
 			E('details', { 'class': 'cw-more' }, [
 				E('summary', { 'style': 'cursor:pointer;padding:8px 0' }, _('More switches')),
 				makeSwitch('core', _('mihomo core'),
 					_('The engine itself. Off: it also stays stopped after a reboot. Starts on.')),
 				makeSwitch('all', _('Everything'),
 					_('Both together, in the safe order. Use this when something is wrong.')),
-				makeSwitch('svc', _('ClashWrt'),
+				makeSwitch('svc', _('RosenMeow'),
 					_('The whole service. Off: nothing is steered, the watchdog sleeps, and it stays off after a reboot. Starts on.'))
 			])
 		];
@@ -331,7 +331,7 @@ return view.extend({
 		function paintWatchdog(s) {
 			if (!power.serviceOn(s)) {
 				dom.content(wdBox, E('div', { 'class': 'cw-wd-off', 'style': 'font-size:90%;opacity:.75' },
-					_('The watchdog sleeps while ClashWrt is off.')));
+					_('The watchdog sleeps while RosenMeow is off.')));
 				return;
 			}
 			if (s['wd_enabled'] !== 'on') {
@@ -398,8 +398,8 @@ return view.extend({
 			var proxyBlocked = !proxyOn && !coreUp;
 			var missing = cur['core'] === 'missing';
 			dom.content(switches.proxy.note,
-				!svcBoot ? _('Switch ClashWrt on first.') : (proxyBlocked && known ? _('Start the core first.') : ''));
-			dom.content(switches.all.note, !svcBoot ? _('Switch ClashWrt on first.') : '');
+				!svcBoot ? _('Switch RosenMeow on first.') : (proxyBlocked && known ? _('Start the core first.') : ''));
+			dom.content(switches.all.note, !svcBoot ? _('Switch RosenMeow on first.') : '');
 			dom.content(switches.core.note, missing ? _('The core is not installed. Install it under Maintenance below.') : '');
 			dom.content(switches.svc.note, power.serviceHalf(cur) ? [
 				_('Will not start after a reboot.') + ' ',
@@ -431,7 +431,7 @@ return view.extend({
 		function updateFound(what, state) {
 			found[what] = state === 'available';
 			var names = [];
-			if (found.self) names.push(_('ClashWrt'));
+			if (found.self) names.push(_('RosenMeow'));
 			if (found.core) names.push(_('mihomo core'));
 			dom.content(updBox, names.length ? E('a', { 'href': '#cw-maint', 'class': 'cw-upd-link', 'click': openMaint }, [
 				power.pill('amber', _('Update available')),
@@ -508,7 +508,7 @@ return view.extend({
 				return '';
 			var card = E('div', { 'class': 'cbi-section', 'style': 'border:2px solid #1967d2;border-radius:6px;padding:12px' }, [
 				E('strong', {}, _('Your configuration can be updated')),
-				E('p', { 'style': 'margin:6px 0' }, _('This version of ClashWrt writes better configs: the router fetches its updates and lists through the VPN with either core, proxy servers are found even where the ISP blocks encrypted DNS, AI services (ChatGPT, Claude, Gemini) go through one server, less memory, faster TUN. Your answers are saved, so updating changes nothing else.')),
+				E('p', { 'style': 'margin:6px 0' }, _('This version of RosenMeow writes better configs: the router fetches its updates and lists through the VPN with either core, proxy servers are found even where the ISP blocks encrypted DNS, AI services (ChatGPT, Claude, Gemini) go through one server, less memory, faster TUN. Your answers are saved, so updating changes nothing else.')),
 				E('a', { 'class': 'cbi-button cbi-button-positive',
 					'href': L.url('admin', 'services', 'clashwrt', 'wizard') + '#regen' }, _('Update the configuration')),
 				' ',
@@ -544,7 +544,7 @@ return view.extend({
 		return E('div', { 'class': 'cbi-map' }, [
 			E('style', {}, CSS),
 			E('h2', {}, [
-				_('ClashWrt'),
+				_('RosenMeow'),
 				E('span', { 'style': 'font-size:55%;font-weight:normal;opacity:0.6;margin-left:8px' }, 'ui ' + UI_VERSION)
 			]),
 			E('div', { 'class': 'cbi-map-descr' }, _('Status, switches and maintenance. Settings are in the tabs above.')),
@@ -552,10 +552,10 @@ return view.extend({
 			 * switches stay below for whoever wants them. */
 			regenCard(),
 			power.firstRun(cfgText) ? E('div', { 'class': 'cbi-section', 'style': 'border:2px solid #1967d2;border-radius:6px;padding:14px' }, [
-				E('h3', { 'style': 'margin-top:0' }, _('ClashWrt is installed')),
+				E('h3', { 'style': 'margin-top:0' }, _('RosenMeow is installed')),
 				E('p', {}, _('One step is left: tell it about your VPN. The wizard takes about two minutes and switches everything on at the end.')),
 				E('a', { 'class': 'cbi-button cbi-button-positive', 'style': 'font-size:110%;padding:.5em 1.4em;display:inline-block',
-					'href': L.url('admin', 'services', 'clashwrt', 'wizard') }, 'Настроить RosenWRT')
+					'href': L.url('admin', 'services', 'clashwrt', 'wizard') }, 'Настроить RosenMeow')
 			]) : '',
 			E('div', { 'class': 'cbi-section' }, [
 				E('div', { 'style': 'font-size:120%' }, [ pillBox, msgBox, updBox ]),

@@ -19,7 +19,7 @@
 
 set -e
 
-SLUG="${SLUG:-rosenholt/RosenWRT}"
+SLUG="${SLUG:-rosenholt/RosenMeow}"
 
 # The updater of 1.3.x and later passes these; they are not for hand use.
 # REPO_URL names the source tarball, SKIP_CORE=1 leaves the core alone.
@@ -847,7 +847,7 @@ else
 fi
 if [ "${QUATTROWRT_FRESH:-0}" = 1 ]; then
 	/etc/init.d/mihomo disable >/dev/null 2>&1 || true
-	say "RosenWRT: core stays stopped until the local setup wizard is applied"
+	say "RosenMeow: core stays stopped until the local setup wizard is applied"
 elif [ "$CORE_STATE" = "off" ]; then
 	say "the mihomo core is switched off on this router; leaving it that way"
 else

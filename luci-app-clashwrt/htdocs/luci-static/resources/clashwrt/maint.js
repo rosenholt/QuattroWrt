@@ -101,7 +101,7 @@ function watchdogPill(st) {
 		return pill('#e6f4ea', '#137333', _('Watchdog on, all is well'));
 	}
 	if (st['service'] === 'off')
-		return pill('#f1f3f4', '#5f6368', _('Watchdog sleeps, ClashWrt is off'));
+		return pill('#f1f3f4', '#5f6368', _('Watchdog sleeps, RosenMeow is off'));
 	if (st['watchdog'] !== 'on')
 		return pill('#f1f3f4', '#5f6368', _('Watchdog off'));
 	/* with the proxy off the init script starts no watchdog at all */
@@ -294,7 +294,7 @@ function buildUpdates() {
 	var btnSelf = E('button', {
 		'class': 'cbi-button cbi-button-action',
 		'disabled': 'disabled'
-	}, _('Update ClashWrt'));
+	}, _('Update RosenMeow'));
 
 	function report(ok, text) {
 		dom.content(out, E('div', {
@@ -441,9 +441,9 @@ function buildUpdates() {
 
 	btnSelf.addEventListener('click', function (ev) {
 		var b = ev.target;
-		confirmThen(_('Update ClashWrt?'),
+		confirmThen(_('Update RosenMeow?'),
 			_('The installer replaces the pages and restarts rpcd. You may have to log in again.'),
-			_('Update ClashWrt'), function () { runSelfUpdate(b); });
+			_('Update RosenMeow'), function () { runSelfUpdate(b); });
 	});
 
 	loadCore();
@@ -461,11 +461,11 @@ function buildUpdates() {
 		E('h3', {}, _('Updates')),
 		E('table', { 'class': 'table' }, [
 			row(_('mihomo core'), coreVer, coreState, btnCore),
-			row(_('ClashWrt'), selfVer, selfState, btnSelf)
+			row(_('RosenMeow'), selfVer, selfState, btnSelf)
 		]),
 		E('details', { 'style': 'font-size:90%;opacity:0.75;margin-top:6px' }, [
 			E('summary', {}, _('What updating does')),
-			_('Updating the core downloads the build for this CPU and restarts mihomo if it was running; your configuration is untouched. Updating ClashWrt re-runs the installer, which keeps /etc/config/clashwrt and config.yaml but replaces the LuCI pages — reload the page once it reports finished.')
+			_('Updating the core downloads the build for this CPU and restarts mihomo if it was running; your configuration is untouched. Updating RosenMeow re-runs the installer, which keeps /etc/config/clashwrt and config.yaml but replaces the LuCI pages — reload the page once it reports finished.')
 		]),
 		logBox,
 		out
@@ -585,7 +585,7 @@ function buildBackup() {
 			var b = ev.target;
 			ui.uploadFile('/tmp/clashwrt-settings-restore.tar.gz', ev.target).then(function () {
 				confirmThen(_('Restore these settings?'),
-					_('Replaces the ClashWrt settings, config.yaml and the rule files with the ones in the file. The current config.yaml is backed up first, and nothing is changed if mihomo does not accept the new one.'),
+					_('Replaces the RosenMeow settings, config.yaml and the rule files with the ones in the file. The current config.yaml is backed up first, and nothing is changed if mihomo does not accept the new one.'),
 					_('Restore'), function () {
 						b.disabled = true;
 						dom.content(out, E('em', {}, [ _('Restoring…') ]));
@@ -602,7 +602,7 @@ function buildBackup() {
 	return E('div', { 'class': 'cbi-section' }, [
 		E('h3', {}, _('Settings backup')),
 		E('p', { 'style': 'font-size:90%;opacity:.8' }, [
-			_('The ClashWrt settings, config.yaml and your rule files, in one file. Downloaded lists and providers are not included; they come back by themselves.')
+			_('The RosenMeow settings, config.yaml and your rule files, in one file. Downloaded lists and providers are not included; they come back by themselves.')
 		]),
 		btnExport, btnImport,
 		out

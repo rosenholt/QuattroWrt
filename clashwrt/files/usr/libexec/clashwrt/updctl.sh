@@ -28,7 +28,7 @@
 #
 # CLASHWRT_TMPDIR names a directory to unpack the core in ahead of /tmp.
 
-SLUG_DEFAULT="rosenholt/RosenWRT"
+SLUG_DEFAULT="rosenholt/RosenMeow"
 # Releases are the default channel: a router should not pick up whatever landed
 # on the branch an hour ago. An install that came from a branch keeps tracking
 # that branch, because switching channels under someone is not an update.
@@ -1722,7 +1722,7 @@ do_log() {
 if [ -e /etc/mihomo/.quattrowrt-pinned ]; then
 	case "${1:-}" in
 		core-install|core-use|core-store|core-retry|self-update)
-			die "RosenWRT pins meow 52d9b14; automatic core/package changes are disabled." ;;
+			die "RosenMeow pins meow 52d9b14; automatic core/package changes are disabled." ;;
 	esac
 fi
 
