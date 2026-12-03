@@ -469,6 +469,7 @@ if ! have_cmd fw4 && [ ! -x /sbin/fw4 ]; then
 	die "this needs OpenWrt's fw4 firewall (22.03 or newer); fw3/iptables is not supported"
 fi
 
+if [ "${ROSENMEOW_OFFLINE:-0}" != 1 ]; then
 say "refreshing the package index"
 $PKG_UPDATE >/dev/null 2>&1 || warn "package index refresh failed; continuing with what is installed"
 
@@ -492,6 +493,13 @@ need_pkg kmod-nft-tproxy || warn "kmod-nft-tproxy unavailable -- the tproxy mode
 
 # socat is only used by the TPROXY selftest
 need_pkg socat || warn "socat not installed -- the TPROXY selftest will be unavailable"
+else
+	# The outer installer checked prerequisites before writing anything.
+	# Never invoke a package manager or a download in offline mode.
+	[ -n "${SRC_FILE:-}" ] && [ "$SKIP_CORE" = 1 ] && [ "$UI_NAME" = none ] ||
+		die "offline install requires local source, existing core and local dashboard"
+	say "offline mode: package downloads disabled"
+fi
 
 # --------------------------------------------------------------------------
 # this package

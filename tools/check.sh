@@ -20,7 +20,7 @@ trap 'rm -rf "$TMP"' EXIT
 step "shell syntax and shellcheck"
 # The hotplug script has no shebang (hotplug sources it), so the list is
 # explicit rather than found by shebang.
-SCRIPTS="install.sh install-clashwrt.sh uninstall.sh
+SCRIPTS="install.sh install-offline.sh install-clashwrt.sh uninstall.sh
 clashwrt/files/etc/init.d/clashwrt
 clashwrt/files/etc/hotplug.d/net/30-clashwrt
 clashwrt/files/etc/uci-defaults/99-clashwrt

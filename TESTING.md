@@ -15,8 +15,8 @@
   all four Avito rules; unrelated configuration and selector choices are retained.
 - Router-originated HTTPS connectivity returned 204; Avito returned 429.
   Successful browser access to Avito is not yet confirmed.
-- These changes are not a new packaged release. The v0.1.1 installer still
-  downloads its original, checksum-pinned legacy-named archive.
+- The legacy v0.1.1 archive is unchanged. The new installer uses the
+  offline-latest release channel, published only by the offline release workflow.
 - RosenMeow branding is checked in the canonical menu and UI modules. Updated
   the Russian catalogue and deployed it with the stamped assets; the menu and
   HTTP-served overview, wizard and maintenance modules were verified on Cudy.
@@ -55,7 +55,29 @@ This is not certification for every router. ARMv7 and x86-64 targets have not ha
 equivalent full installation rehearsals. Full router reboot and browser-driven
 wizard activation are not covered by this clean-install rehearsal.
 
-Known issue: the inherited concurrent stale-lock stress test passed in one CI
-run but failed in another (10 of 12 counter updates). Its cause is not resolved.
-Avoid concurrent firewall/power operations; this preview is not a production
+The inherited stale-lock stress test intermittently lost counter updates.
+The local fix replaces the removable shared lock directory with a permanent
+registry and per-participant bakery tickets. The updated lock suite passed
+13 tests under Git Bash, including 12 concurrent updates, dead participants,
+bounded waits, and paused ticket publication. This does not yet establish
+Linux CI or OpenWrt runtime validation of the new protocol.
+The fix is not included in the published v0.1.1 archive: avoid concurrent
+firewall/power operations on that version. This preview is not a production
 stability guarantee.
+
+## Offline bundle validation
+
+- The builder packages committed source, SHA-256-pinned meow and Zashboard,
+  all 17 public rule-provider files exposed by the wizard, provenance and sums.
+- ARM64, ARMv7/VFP and x86-64 get separate application archives. These are not
+  firmware images and do not contain arbitrary OpenWrt kernel packages.
+- Release workflow runs source checks and regression tests before building,
+  then tests the x86-64 bundle in a disposable BusyBox container with networking
+  disabled. The container simulates OpenWrt commands; it is not dataplane,
+  kernel-module, reboot or real ARM-router validation.
+- The offline sandbox test checks architecture/tampering/dependency rejection,
+  installation of the real pinned x86 core, local dashboard/rules, fresh-install
+  protection and absence of downloader/package-manager calls.
+- Prerequisites are checked before changes; missing system dependencies are
+  refused, never downloaded in offline mode. Runtime subscription fetches and
+  subsequent rule updates still require the network.

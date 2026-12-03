@@ -3,11 +3,11 @@
 # RosenMeow fresh installer. Subscription input belongs ONLY in local LuCI.
 set -eu
 umask 077
-VERSION=0.1.1
-# Published v0.1.1 archive names and internal markers retain their legacy names.
+VERSION=0.2.0
+# Online bootstrap downloads the newest published, tested bundle. The same
+# script inside that bundle installs exclusively from local files.
 BUILD=52d9b14
-RELEASE="https://github.com/rosenholt/RosenMeow/releases/download/v$VERSION"
-CORE_RELEASE=https://github.com/meow-rs/meow-rs/releases/download/Prerelease-Alpha
+RELEASE="https://github.com/rosenholt/RosenMeow/releases/download/offline-latest"
 die() { echo "RosenMeow: $*" >&2; exit 1; }
 free_kb() { df -Pk "$1" | awk 'END {print $4}'; }
 fetch() {
@@ -45,8 +45,36 @@ done
 [ "$(awk '/MemTotal:/ {print $2}' /proc/meminfo)" -ge 196608 ] || die "Need at least 256 MB RAM for the packed dashboard."
 [ "$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)" -ge 65536 ] || die "Need 64 MiB available RAM."
 [ "$(free_kb /tmp)" -ge 49152 ] || die "Need 48 MiB free /tmp."
+if [ -n "${ROSENMEOW_BUNDLE:-}" ]; then
+	BUNDLE="$(cd "$ROSENMEOW_BUNDLE" && pwd)"
+	[ "$(cat "$BUNDLE/TARGET")" = "$TARGET" ] || die "Bundle CPU does not match $TARGET."
+	(cd "$BUNDLE" && sha256sum -c SHA256SUMS) || die "Bundle SHA-256 mismatch."
+	# All system dependencies must be present already. Kernel packages cannot
+	# safely be shared across arbitrary OpenWrt versions and kernel ABIs.
+	for cmd in nft curl socat sysupgrade; do
+		command -v "$cmd" >/dev/null 2>&1 || die "Offline prerequisite missing: $cmd."
+	done
+	[ -f /etc/ssl/certs/ca-certificates.crt ] || die "Offline prerequisite missing: ca-bundle."
+	ip rule show >/dev/null 2>&1 || die "Offline prerequisite missing: policy routing (ip-full)."
+	[ -d /sys/module/nft_tproxy ] || grep -q '^nft_tproxy ' /proc/modules ||
+		die "Offline prerequisite missing: loaded nft_tproxy (kmod-nft-tproxy)."
+fi
 echo "RosenMeow $VERSION: preflight OK ($TARGET)."
 [ "${1:-}" != --check ] || exit 0
+if [ -z "${ROSENMEOW_BUNDLE:-}" ]; then
+	DOWNLOAD="$(mktemp -d /tmp/rosenmeow-download.XXXXXX)"
+	trap 'rm -rf "$DOWNLOAD"' EXIT
+	trap 'exit 1' HUP INT TERM
+	ASSET="rosenmeow-$TARGET.tar.gz"
+	fetch "$RELEASE/$ASSET" "$DOWNLOAD/$ASSET"
+	fetch "$RELEASE/SHA256SUMS" "$DOWNLOAD/sums"
+	EXPECTED="$(awk -v n="$ASSET" '$2 == n {print $1}' "$DOWNLOAD/sums")"
+	[ "${#EXPECTED}" = 64 ] || die "Missing bundle checksum."
+	echo "$EXPECTED  $DOWNLOAD/$ASSET" | sha256sum -c - || die "Bundle download SHA-256 mismatch."
+	tar xzf "$DOWNLOAD/$ASSET" -C "$DOWNLOAD"
+	ROSENMEOW_BUNDLE="$DOWNLOAD/RosenMeow" sh "$DOWNLOAD/RosenMeow/install.sh"
+	exit $?
+fi
 WORK="$(mktemp -d /tmp/quattrowrt.XXXXXX)"
 STARTED=0
 SUCCESS=0
@@ -68,7 +96,7 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
-fetch "$CORE_RELEASE/meow-alpha-$BUILD-$TARGET.tar.gz" "$WORK/core.tar.gz"
+cp "$BUNDLE/core.tar.gz" "$WORK/core.tar.gz"
 echo "$SHA  $WORK/core.tar.gz" | sha256sum -c - || die "Core SHA-256 mismatch."
 mkdir "$WORK/core"
 tar xzf "$WORK/core.tar.gz" -C "$WORK/core"
@@ -79,11 +107,7 @@ chmod 700 "$CORE"
 mkdir "$WORK/probe"
 printf 'mode: rule\nlog-level: warning\nrules:\n  - MATCH,DIRECT\n' > "$WORK/probe/config.yaml"
 "$CORE" -t -d "$WORK/probe" || die "Core self-test failed."
-fetch "$RELEASE/quattrowrt-v$VERSION.tar.gz" "$WORK/source.tar.gz"
-fetch "$RELEASE/SHA256SUMS" "$WORK/sums"
-EXPECTED="$(awk -v n="quattrowrt-v$VERSION.tar.gz" '{sub(/^\*/, "", $2); sub(/\r$/, "", $2)} $2 == n {print $1}' "$WORK/sums")"
-[ "${#EXPECTED}" = 64 ] || die "Missing release checksum."
-echo "$EXPECTED  $WORK/source.tar.gz" | sha256sum -c - || die "Source SHA-256 mismatch."
+cp "$BUNDLE/source.tar.gz" "$WORK/source.tar.gz"
 mkdir "$WORK/source"
 tar xzf "$WORK/source.tar.gz" -C "$WORK/source"
 SOURCE="$WORK/source/QuattroWrt"
@@ -97,14 +121,15 @@ cp "$CORE" /usr/bin/meow.quattrowrt-new
 chmod 755 /usr/bin/meow.quattrowrt-new
 mv /usr/bin/meow.quattrowrt-new /usr/bin/meow
 ln -s /usr/bin/meow /usr/bin/mihomo
-QUATTROWRT_FRESH=1 SRC_FILE="$WORK/source.tar.gz" SKIP_CORE=1 REPO_URL="$RELEASE/quattrowrt-v$VERSION.tar.gz" \
+ROSENMEOW_OFFLINE=1 QUATTROWRT_FRESH=1 SRC_FILE="$WORK/source.tar.gz" SKIP_CORE=1 \
 	sh "$SOURCE/install-clashwrt.sh"
 chmod 700 /etc/mihomo
 chmod 600 /etc/mihomo/config.yaml /etc/config/clashwrt
 touch /etc/mihomo/.quattrowrt-pinned
 uci set clashwrt.config.ui_store=gz
 uci commit clashwrt
-/usr/libexec/clashwrt/uictl.sh install zashboard
+ROSENMEOW_UI_ARCHIVE="$BUNDLE/zashboard.tar.gz" /usr/libexec/clashwrt/uictl.sh install zashboard
+cp -R "$BUNDLE/rules/." /etc/mihomo/
 uci set clashwrt.config.enabled=0
 uci set clashwrt.config.mode=tproxy
 uci set clashwrt.config.tproxy_port=7894
@@ -114,4 +139,4 @@ uci commit clashwrt
 /etc/init.d/mihomo stop
 SUCCESS=1
 echo "RosenMeow installed. Backup: $BACKUP"
-echo "Open LuCI -> Services -> ClashWrt -> Настроить. Enter YOUR subscription there."
+echo "Open LuCI -> Services -> RosenMeow -> Мастер настройки. Enter YOUR subscription there."

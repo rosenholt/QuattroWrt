@@ -25,13 +25,13 @@ L="$TMP/a.lock"
 
 out="$(locked "$L" 2 'echo got')"
 eq "acquires and runs" "got" "$out"
-[ ! -e "$L.d" ] && pass "released on exit" || fail "lock dir left behind"
+[ -d "$L.d" ] && [ -z "$(ls -A "$L.d")" ] && pass "released on exit; registry retained" || fail "participant left behind"
 
 # released when the owner is killed by a signal
 sh -c '. "$1/lock.sh"; die() { exit 1; }; cw_lock "$2" 30 test; sleep 30' sh "$LIB" "$L" &
 HOLDER=$!
 sleep 1
-[ -d "$L.d" ] && pass "held while the owner lives" || fail "not held"
+[ -n "$(ls -A "$L.d")" ] && pass "held while the owner lives" || fail "not held"
 out="$(locked "$L" 1 'echo got')"
 case "$out" in "DIE: busy:"*) pass "bounded wait fails with a message" ;; *) fail "wait: '$out'" ;; esac
 kill "$HOLDER"; wait "$HOLDER" 2>/dev/null
@@ -44,23 +44,63 @@ rm -rf "$L.d"; mkdir "$L.d"; : > "$L.d/own.$DEAD"
 out="$(locked "$L" 2 'echo got')"
 eq "takes over a dead owner's lock" "got" "$out"
 
-# empty lock dir (owner died before naming itself) is cleared after a few seconds
+# An empty registry is free immediately, not a nameless lock to time out.
 rm -rf "$L.d"; mkdir "$L.d"
-out="$(locked "$L" 20 'echo got')"
-eq "clears a nameless lock" "got" "$out"
+out="$(locked "$L" 0 'echo got')"
+eq "empty registry needs no stale timeout" "got" "$out"
+
+# A killed participant can leave a slot before or after ticket publication.
+mkdir "$L.d/own.$DEAD.choosing" "$L.d/own.$DEAD.published"
+echo 7 > "$L.d/own.$DEAD.published/ticket"
+out="$(locked "$L" 2 'echo got')"
+eq "takes over dead choosing and published participants" "got" "$out"
 
 # a live owner's lock must survive any number of stale-looking observers
 rm -rf "$L.d"; mkdir "$L.d"; : > "$L.d/own.$DEAD"
 echo 0 > "$TMP/counter"
+workers=""
 for n in 1 2 3 4 5 6 7 8 9 10 11 12; do
 	locked "$L" 30 '
 		v="$(cat '"$TMP"'/counter)"
 		sleep 0.05
 		echo $((v + 1)) > '"$TMP"'/counter
 	' >/dev/null &
+	workers="$workers $!"
 done
-wait
+for worker in $workers; do
+	wait "$worker" || fail "racer failed"
+done
 eq "12 racers over a stale lock lose no update" "12" "$(cat "$TMP/counter")"
-[ ! -e "$L.d" ] && pass "no lock left after the race" || fail "lock left after the race"
+[ -z "$(ls -A "$L.d")" ] && pass "no participant left after the race" || fail "participant left after the race"
+
+# Pause ticket publication: another process must wait, not delete the slot
+# as an apparently nameless lock. No test hooks are needed in production.
+sh -c '
+	die() { exit 1; }
+	. "$1/lock.sh"
+	# Save the synchronization paths outside the mv positional parameters.
+	ready="$3"; resume="$4"
+	mv() {
+		: > "$ready"
+		while [ ! -e "$resume" ]; do sleep 0.02; done
+		command mv "$@"
+	}
+	cw_lock "$2" 30 test
+	echo 1 > "$5"
+' sh "$LIB" "$L" "$TMP/ready" "$TMP/resume" "$TMP/published" &
+HOLDER=$!
+i=0
+while [ ! -e "$TMP/ready" ] && [ "$i" -lt 200 ]; do sleep 0.02; i=$((i + 1)); done
+if [ -e "$TMP/ready" ]; then
+	out="$(locked "$L" 1 'echo got')"
+	case "$out" in "DIE: busy:"*) pass "a live choosing participant cannot be stolen" ;; *) fail "choosing wait: '$out'" ;; esac
+else
+	fail "ticket publication did not start"
+fi
+: > "$TMP/resume"
+wait "$HOLDER" || fail "paused holder failed"
+eq "choosing participant eventually acquires" "1" "$(cat "$TMP/published")"
+out="$(locked "$L" 2 'echo got')"
+eq "timeout cleans up the waiting participant" "got" "$out"
 
 finish

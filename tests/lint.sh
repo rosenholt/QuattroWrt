@@ -5,7 +5,7 @@ rc=0
 
 SH_FILES="$(ls clashwrt/files/usr/libexec/clashwrt/*.sh clashwrt/files/etc/init.d/clashwrt \
 	clashwrt/files/etc/hotplug.d/net/30-clashwrt clashwrt/files/etc/uci-defaults/99-clashwrt \
-	install.sh install-clashwrt.sh uninstall.sh tools/*.sh tests/*.sh 2>/dev/null)"
+	install.sh install-offline.sh install-clashwrt.sh uninstall.sh tools/*.sh tests/*.sh 2>/dev/null)"
 JS_FILES="$(find luci-app-clashwrt/htdocs tests -name '*.js')"
 UI_FILES="$(find luci-app-clashwrt/htdocs -name '*.js')"
 

@@ -220,10 +220,15 @@ install_from() {
 	tmp="$(mktemp -d /tmp/clashwrt-ui.XXXXXX)" || die "cannot create a temporary directory"
 	tgz="$tmp/ui.tar.gz"
 
+	if [ -n "${ROSENMEOW_UI_ARCHIVE:-}" ]; then
+		[ "$url" = "$QUATTROWRT_UI_URL" ] || die "local archive is only supported for pinned Zashboard"
+		cp "$ROSENMEOW_UI_ARCHIVE" "$tgz" || die "cannot copy local dashboard"
+	else
 	echo "downloading $url"
 	if ! cw_curl -sSL --fail --proto '=https' --max-filesize 67108864 -m 180 -o "$tgz" "$url"; then
 		rm -rf "$tmp"
 		die "download failed"
+	fi
 	fi
 	[ -s "$tgz" ] || { rm -rf "$tmp"; die "downloaded file is empty"; }
 	check_pinned_ui "$url" "$tgz" || { rm -rf "$tmp"; die "Zashboard SHA-256 mismatch"; }

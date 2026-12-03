@@ -1,0 +1,54 @@
+name: Offline bundle release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Validate source
+        run: |
+          sudo apt-get install -y -qq gettext >/dev/null
+          sh tools/check.sh
+          sh tests/run.sh
+      - name: Build all application bundles
+        run: python3 tools/build-offline.py
+      - name: Offline installation in isolated BusyBox container
+        run: |
+          docker run --rm --network none \
+            -e CLASHWRT_SANDBOX=1 \
+            -e ROSENMEOW_TEST_BUNDLE=/src/dist/offline/rosenmeow-x86_64-unknown-linux-musl.tar.gz \
+            -v "$PWD:/src:ro" alpine:3.21 sh /src/tests/offline.test.sh
+      - name: Publish tested preview bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="offline-${GITHUB_SHA:0:12}"
+          cat > /tmp/notes.md <<EOF
+          Complete RosenMeow application bundles: ClashWrt + pinned meow-rs + Zashboard + initial public rules.
+          Source commit: $GITHUB_SHA
+          Preview, fresh installations only. OpenWrt/LuCI/system packages are prerequisites, not firmware.
+          Manual installation: see INSTALL.md in this commit.
+          x86-64 install tested in a network-disabled simulated OpenWrt container.
+          ARM runtime installation is not certified by that test.
+          EOF
+          gh release create "$TAG" dist/offline/* --target "$GITHUB_SHA" \
+            --title "RosenMeow offline preview ${GITHUB_SHA:0:12}" --prerelease --notes-file /tmp/notes.md
+          # Publish the rolling pointer only AFTER immutable assets and tests
+          # exist. A client seeing mixed generations fails its checksum safely.
+          gh release view offline-latest >/dev/null 2>&1 ||
+            gh release create offline-latest --target "$GITHUB_SHA" --title "Latest tested offline preview" --prerelease --notes-file /tmp/notes.md
+          gh release upload offline-latest dist/offline/* --clobber
+          gh release edit offline-latest --notes-file /tmp/notes.md
