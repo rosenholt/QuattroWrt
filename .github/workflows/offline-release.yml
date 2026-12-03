@@ -31,24 +31,27 @@ jobs:
             -e CLASHWRT_SANDBOX=1 \
             -e ROSENMEOW_TEST_BUNDLE=/src/dist/offline/rosenmeow-x86_64-unknown-linux-musl.tar.gz \
             -v "$PWD:/src:ro" alpine:3.21 sh /src/tests/offline.test.sh
-      - name: Publish tested preview bundles
+      - name: Publish tested release bundles
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="offline-${GITHUB_SHA:0:12}"
+          VERSION="$(sed -n 's/^VERSION=//p' install.sh)"
+          test -n "$VERSION"
           cat > /tmp/notes.md <<EOF
           Complete RosenMeow application bundles: ClashWrt + pinned meow-rs + Zashboard + initial public rules.
           Source commit: $GITHUB_SHA
-          Preview, fresh installations only. OpenWrt/LuCI/system packages are prerequisites, not firmware.
+          Fresh installations only. OpenWrt/LuCI/system packages are prerequisites, not firmware.
+          Early release: the checks below are not a production stability guarantee.
           Manual installation: see INSTALL.md in this commit.
           x86-64 install tested in a network-disabled simulated OpenWrt container.
           ARM runtime installation is not certified by that test.
           EOF
           gh release create "$TAG" dist/offline/* --target "$GITHUB_SHA" \
-            --title "RosenMeow offline preview ${GITHUB_SHA:0:12}" --prerelease --notes-file /tmp/notes.md
+            --title "RosenMeow $VERSION — offline bundle (${GITHUB_SHA:0:12})" --latest --notes-file /tmp/notes.md
           # Publish the rolling pointer only AFTER immutable assets and tests
           # exist. A client seeing mixed generations fails its checksum safely.
           gh release view offline-latest >/dev/null 2>&1 ||
-            gh release create offline-latest --target "$GITHUB_SHA" --title "Latest tested offline preview" --prerelease --notes-file /tmp/notes.md
+            gh release create offline-latest --target "$GITHUB_SHA" --title "RosenMeow — offline download channel" --prerelease --latest=false --notes-file /tmp/notes.md
           gh release upload offline-latest dist/offline/* --clobber
           gh release edit offline-latest --notes-file /tmp/notes.md
