@@ -53,9 +53,9 @@ CA-сертификаты, `ip` с поддержкой policy routing, `sysupgr
 
 | Архитектура роутера (`uname -m`) | Файл |
 | --- | --- |
-| `aarch64` — ARM64 | `rosenmeow-aarch64-unknown-linux-musl.tar.gz` |
-| `armv7l` — ARMv7 с VFP/hard-float | `rosenmeow-armv7-unknown-linux-musleabihf.tar.gz` |
-| `x86_64` | `rosenmeow-x86_64-unknown-linux-musl.tar.gz` |
+| `aarch64` — ARM64 | `rosenmeow-arm64.tar.gz` |
+| `armv7l` — ARMv7 с VFP/hard-float | `rosenmeow-armv7.tar.gz` |
+| `x86_64` | `rosenmeow-x86_64.tar.gz` |
 
 Например, для **Cudy TR3000 256MB v1** нужен ARM64-архив.
 Если не знаете архитектуру, подключитесь по SSH и выполните `uname -m`.
@@ -63,7 +63,7 @@ CA-сертификаты, `ip` с поддержкой policy routing, `sysupgr
 Проверьте SHA-256 скачанного архива по `SHA256SUMS`. В PowerShell:
 
 ```powershell
-Get-FileHash .\rosenmeow-aarch64-unknown-linux-musl.tar.gz -Algorithm SHA256
+Get-FileHash .\rosenmeow-arm64.tar.gz -Algorithm SHA256
 ```
 
 Сумма должна полностью совпасть со строкой этого файла в `SHA256SUMS`.
@@ -89,7 +89,7 @@ HTTPS/GitHub, отдельная криптографическая подпис
 Пример для ARM64:
 
 ```sh
-scp -O rosenmeow-aarch64-unknown-linux-musl.tar.gz root@192.168.1.1:/tmp/rosenmeow-bundle.tar.gz
+scp -O rosenmeow-arm64.tar.gz root@192.168.1.1:/tmp/rosenmeow-bundle.tar.gz
 ```
 
 Замените имя файла и адрес на свои. `-O` выбирает старый протокол SCP,

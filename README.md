@@ -30,15 +30,15 @@
 
 | Роутер / архитектура | Архив |
 | --- | --- |
-| ARM64 (`aarch64`), в том числе Cudy TR3000 256MB v1 | `rosenmeow-aarch64-unknown-linux-musl.tar.gz` |
-| ARMv7 с VFP/hard-float (`armv7l`) | `rosenmeow-armv7-unknown-linux-musleabihf.tar.gz` |
-| x86-64 (`x86_64`) | `rosenmeow-x86_64-unknown-linux-musl.tar.gz` |
+| ARM64 (`aarch64`), в том числе Cudy TR3000 256MB v1 | `rosenmeow-arm64.tar.gz` |
+| ARMv7 с VFP/hard-float (`armv7l`) | `rosenmeow-armv7.tar.gz` |
+| x86-64 (`x86_64`) | `rosenmeow-x86_64.tar.gz` |
 
 3. Сверьте SHA-256 архива с `SHA256SUMS`. В Windows: `Get-FileHash .\ИМЯ-АРХИВА.tar.gz -Algorithm SHA256`.
 4. Через **WinSCP, протокол SCP** скопируйте архив в `/tmp/` роутера под именем `rosenmeow-bundle.tar.gz`. Либо выполните на компьютере (пример ARM64):
 
 ```sh
-scp -O rosenmeow-aarch64-unknown-linux-musl.tar.gz root@192.168.1.1:/tmp/rosenmeow-bundle.tar.gz
+scp -O rosenmeow-arm64.tar.gz root@192.168.1.1:/tmp/rosenmeow-bundle.tar.gz
 ssh root@192.168.1.1
 ```
 

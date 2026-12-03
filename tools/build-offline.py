@@ -80,7 +80,8 @@ def build(targets, out):
             files = sorted(p for p in bundle.rglob("*") if p.is_file())
             (bundle / "SHA256SUMS").write_text("".join(
                 f"{digest(p)}  {p.relative_to(bundle).as_posix()}\n" for p in files))
-            dest = out / f"rosenmeow-{target}.tar.gz"
+            arch = {"aarch64": "arm64", "armv7": "armv7", "x86_64": "x86_64"}[target.split("-")[0]]
+            dest = out / f"rosenmeow-{arch}.tar.gz"
             with tarfile.open(dest, "w:gz") as archive:
                 archive.add(bundle, arcname="RosenMeow")
             archives.append(dest)

@@ -65,7 +65,12 @@ if [ -z "${ROSENMEOW_BUNDLE:-}" ]; then
 	DOWNLOAD="$(mktemp -d /tmp/rosenmeow-download.XXXXXX)"
 	trap 'rm -rf "$DOWNLOAD"' EXIT
 	trap 'exit 1' HUP INT TERM
-	ASSET="rosenmeow-$TARGET.tar.gz"
+	case "$TARGET" in
+		aarch64-*) ARCH=arm64 ;;
+		armv7-*) ARCH=armv7 ;;
+		x86_64-*) ARCH=x86_64 ;;
+	esac
+	ASSET="rosenmeow-$ARCH.tar.gz"
 	fetch "$RELEASE/$ASSET" "$DOWNLOAD/$ASSET"
 	fetch "$RELEASE/SHA256SUMS" "$DOWNLOAD/sums"
 	EXPECTED="$(awk -v n="$ASSET" '$2 == n {print $1}' "$DOWNLOAD/sums")"

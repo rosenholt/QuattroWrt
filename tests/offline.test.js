@@ -23,6 +23,8 @@ assert.strictEqual(new Set(names).size, names.length);
 var installer = fs.readFileSync(path.join(root, 'install.sh'), 'utf8');
 assert.ok(!/releases\/download\/v\$VERSION/.test(installer));
 assert.ok(installer.indexOf('releases/download/offline-latest') >= 0);
+assert.ok(installer.indexOf('ASSET="rosenmeow-$ARCH.tar.gz"') >= 0);
+assert.ok(!/ASSET="rosenmeow-\$TARGET/.test(installer));
 assert.ok(installer.indexOf('sha256sum -c SHA256SUMS') < installer.indexOf('STARTED=1'));
 assert.ok(installer.indexOf('Offline prerequisite missing') < installer.indexOf('STARTED=1'));
 assert.ok(installer.indexOf('ROSENMEOW_OFFLINE=1') >= 0);
