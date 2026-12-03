@@ -66,21 +66,10 @@ jobs:
           TAG="offline-${GITHUB_SHA:0:12}"
           VERSION="$(sed -n 's/^VERSION=//p' install.sh)"
           test -n "$VERSION"
-          cat > /tmp/notes.md <<EOF
-          Complete RosenMeow application bundles: ClashWrt + pinned meow-rs + Zashboard + initial public rules.
-          Source commit: $GITHUB_SHA
-          Fresh installations only. OpenWrt/LuCI/system packages are prerequisites, not firmware.
-          Early release: the checks below are not a production stability guarantee.
-          Manual installation: see INSTALL.md in this commit.
-          Native APK/IPK packages contain the application; system dependencies come from your firmware repositories.
-          APK requires importing rosenmeow-packages.pem once before LuCI Upload Package.
-          Native package architecture must match the package manager architecture exactly.
-          APK signatures and unknown-key rejection checked; x86-64 APK database install/remove checked with fixture dependencies.
-          x86-64 install tested in a network-disabled simulated OpenWrt container.
-          ARM runtime installation is not certified by that test.
-          EOF
+          cp .github/RELEASE_NOTES.md /tmp/notes.md
+          printf '\nКоммит сборки: `%s`\n' "$GITHUB_SHA" >> /tmp/notes.md
           gh release create "$TAG" dist/offline/* --target "$GITHUB_SHA" \
-            --title "RosenMeow $VERSION — offline bundle (${GITHUB_SHA:0:12})" --latest --notes-file /tmp/notes.md
+            --title "RosenMeow $VERSION — пакеты и установочные архивы (${GITHUB_SHA:0:12})" --latest --notes-file /tmp/notes.md
           # Publish the rolling pointer only AFTER immutable assets and tests
           # exist. A client seeing mixed generations fails its checksum safely.
           gh release view offline-latest >/dev/null 2>&1 ||

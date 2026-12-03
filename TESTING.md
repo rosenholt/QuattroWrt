@@ -1,5 +1,15 @@
 # Validation
 
+## User-confirmed hardware installation — 2026-12-03
+
+- Cudy TR3000 256MB v1, OpenWrt 25.12.6:
+  `rosenmeow-aarch64_cortex-a53.apk` installed through LuCI Upload Package.
+  The supplied installation log reports successful dependency installation,
+  configuration self-test and post-install completion.
+- The user subsequently confirmed that setup worked. This is a user report,
+  not an automated browser test or an exhaustive routing/reboot validation.
+- The isolated tests below retain their own, narrower scope.
+
 ## RosenMeow changes
 
 - The wizard has one subscription/node input. Tests cover migrating legacy
