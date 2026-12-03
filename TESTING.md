@@ -16,3 +16,8 @@
 This is not certification for every router. ARMv7 and x86-64 targets have not had
 equivalent full installation rehearsals. Full router reboot and browser-driven
 wizard activation are not covered by this clean-install rehearsal.
+
+Known issue: the inherited concurrent stale-lock stress test passed in one CI
+run but failed in another (10 of 12 counter updates). Its cause is not resolved.
+Avoid concurrent firewall/power operations; this preview is not a production
+stability guarantee.
