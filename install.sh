@@ -41,7 +41,7 @@ for p in /usr/bin/meow /usr/bin/mihomo /etc/mihomo /etc/config/clashwrt \
 	[ ! -e "$p" ] && [ ! -L "$p" ] || die "Existing proxy configuration: $p. Fresh installs only; nothing changed."
 done
 [ "$(free_kb /usr/bin)" -ge 28672 ] || die "Need 28 MiB free flash."
-[ "$(awk '/MemTotal:/ {print $2}' /proc/meminfo)" -ge 120000 ] || die "Need at least 128 MB RAM."
+[ "$(awk '/MemTotal:/ {print $2}' /proc/meminfo)" -ge 196608 ] || die "Need at least 256 MB RAM for the packed dashboard."
 [ "$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)" -ge 65536 ] || die "Need 64 MiB available RAM."
 [ "$(free_kb /tmp)" -ge 49152 ] || die "Need 48 MiB free /tmp."
 echo "QuattroWrt $VERSION: preflight OK ($TARGET)."
