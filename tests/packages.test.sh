@@ -32,6 +32,9 @@ tar xzf /tmp/pkg/data.tar.gz -C /
 printf '#!/bin/sh\ncase "$2" in start|restart) echo "$*" >> /tmp/started;; esac\nexit 0\n' > /etc/rc.common
 chmod +x /etc/rc.common
 sh /tmp/pkg/control/postinst
+# The test UCI shim has no parser for /etc/config; seed the shipped storage
+# default (the real UCI reads it directly). The Python test checks that file.
+uci set clashwrt.config.ui_store=gz
 /usr/bin/meow --version | grep -q 52d9b14 && pass "real packaged core" || fail "core version"
 [ -s /etc/mihomo/config.yaml ] && pass "private placeholder generated locally" || fail "config"
 [ "$(uci -q get clashwrt.config.enabled)" = 0 ] && pass "interception off" || fail "enabled"

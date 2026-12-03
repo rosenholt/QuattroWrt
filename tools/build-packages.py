@@ -154,6 +154,10 @@ def tar_bytes(directory):
 
 def build(args):
     args.out.mkdir(parents=True, exist_ok=True)
+    public = args.out / "rosenmeow-packages.pem"
+    subprocess.run(["openssl", "pkey", "-in", str(args.key), "-pubout", "-out", str(public)], check=True)
+    if public.read_bytes() != (ROOT / "keys/rosenmeow-packages.pem").read_bytes():
+        raise ValueError("Signing key does not match the committed RosenMeow public key")
     revision = subprocess.check_output(["git", "rev-list", "--count", "HEAD"], cwd=ROOT, text=True).strip()
     # Each source commit is a distinct package version; upgrades remain refused.
     for arch, (pkgarch, target) in ARCHES.items():
@@ -201,8 +205,6 @@ def build(args):
                         "--output", str(args.out / f"rosenmeow-{pkgarch}.apk")]
             subprocess.run(command, check=True, env=dict(os.environ, SOURCE_DATE_EPOCH="0"))
             print(f"Built native packages for {pkgarch}")
-    public = args.out / "rosenmeow-packages.pem"
-    subprocess.run(["openssl", "pkey", "-in", str(args.key), "-pubout", "-out", str(public)], check=True)
     files = sorted(p for p in args.out.iterdir() if p.name != "SHA256SUMS")
     (args.out / "SHA256SUMS").write_text("".join(f"{offline.digest(p)}  {p.name}\n" for p in files))
 

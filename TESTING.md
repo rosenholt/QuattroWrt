@@ -87,5 +87,7 @@ Native APK/IPK payload checks cover file ownership, disabled defaults, complete
 components, hook syntax and APK signature verification/rejection of unknown keys.
 The x86-64 native payload and install/remove hooks are additionally rehearsed in
 a network-disabled BusyBox container with simulated OpenWrt services. This is
-not a LuCI Upload Package, package database, ARM runtime or hardware/dataplane test.
+not a LuCI Upload Package, ARM runtime or hardware/dataplane test.
+The host OpenWrt apk also installs/removes the x86-64 APK in a throwaway database,
+with scripts disabled and test-only dependency providers (not real kernel modules).
 Packages are fresh-install only. APK requires importing the release public key.

@@ -2,6 +2,7 @@
 """Inspect complete native payloads and verify APK signatures with OpenWrt apk."""
 import argparse
 import io
+import os
 import pathlib
 import subprocess
 import tarfile
@@ -22,6 +23,32 @@ with tempfile.TemporaryDirectory() as work:
         subprocess.run([args.apk, "--keys-dir", str(keys), "verify", str(package)], check=True)
         assert subprocess.run([args.apk, "--keys-dir", str(empty), "verify", str(package)],
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0
+    # Exercise a real APK database transaction in a throwaway root. Stub ONLY
+    # system dependency providers; service hooks are tested in the container.
+    # Unsigned fixture acceptance here does not replace the trust tests above.
+    payload = work / "fixture"
+    payload.mkdir()
+    fixture = work / "prerequisites.apk"
+    dependencies = ["luci-base", "rpcd", "firewall4", "nftables", "ip-full",
+                    "kmod-nft-nat", "kmod-nft-tproxy", "kmod-tun", "curl", "ca-bundle", "socat"]
+    subprocess.run([args.apk, "mkpkg", "--info", "name:rosenmeow-test-prerequisites",
+                    "--info", "version:1-r1", "--info", "arch:x86_64",
+                    "--info", "description:Test-only dependency providers",
+                    "--info", "license:GPL-3.0-or-later",
+                    "--info", "provides:" + " ".join(p + "=1" for p in dependencies),
+                    "--files", str(payload), "--output", str(fixture)], check=True)
+    database = work / "database"
+    subprocess.run(["sudo", args.apk, "--root", str(database), "--initdb",
+                    "--no-network", "--no-scripts", "--keys-dir", str(keys),
+                    "add", "--allow-untrusted", str(fixture),
+                    str(dist / "rosenmeow-x86_64.apk")], check=True)
+    assert (database / "usr/bin/meow").is_file()
+    assert (database / "etc/config/clashwrt").is_file()
+    subprocess.run(["sudo", args.apk, "--root", str(database), "--no-network",
+                    "--no-scripts", "del", "rosenmeow"], check=True)
+    assert not (database / "usr/bin/meow").exists()
+    subprocess.run(["sudo", "chown", "-R", f"{os.getuid()}:{os.getgid()}",
+                    str(database)], check=True)
     for package in dist.glob("*.ipk"):
         with tarfile.open(package) as outer:
             with tarfile.open(fileobj=io.BytesIO(outer.extractfile("./data.tar.gz").read())) as data:
