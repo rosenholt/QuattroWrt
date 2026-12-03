@@ -9,7 +9,7 @@ T="$(cd "$(dirname "$0")" && pwd)"
 }
 [ -n "${ROSENMEOW_TEST_BUNDLE:-}" ] || { echo "skipped: no built bundle"; exit 0; }
 . "$T/lib.sh"
-mkdir -p /tmp/offline /tmp/db /usr/share/rpcd /www /etc/config /etc/init.d /lib /etc/ssl/certs
+mkdir -p /tmp/offline /tmp/db /usr/libexec /usr/share/rpcd /www /etc/config /etc/init.d /lib /etc/ssl/certs
 tar xzf "$ROSENMEOW_TEST_BUNDLE" -C /tmp/offline
 B=/tmp/offline/RosenMeow
 export UCI_DB=/tmp/db

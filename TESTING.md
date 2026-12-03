@@ -68,7 +68,7 @@ stability guarantee.
 ## Offline bundle validation
 
 - The builder packages committed source, SHA-256-pinned meow and Zashboard,
-  all 17 public rule-provider files exposed by the wizard, provenance and sums.
+  all public rule-provider files exposed by the wizard, provenance and sums.
 - ARM64, ARMv7/VFP and x86-64 get separate application archives. These are not
   firmware images and do not contain arbitrary OpenWrt kernel packages.
 - Release workflow runs source checks and regression tests before building,
