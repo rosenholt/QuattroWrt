@@ -2,6 +2,10 @@
 
 ## RosenMeow changes
 
+- The wizard has one subscription/node input. Tests cover migrating legacy
+  secondary subscriptions from config and UCI, deduplicating, adding a third
+  subscription, applying isolated groups, and saving/reloading a single list.
+
 - JavaScript suites pass with isolated subscription groups, all-provider AI,
   subscription metadata naming, and EU/unknown flags in wizard input.
 - Generated presets route all four Avito domain suffixes to DIRECT and read
