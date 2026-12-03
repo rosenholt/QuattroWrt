@@ -182,7 +182,7 @@ return view.extend({
 		}, '');
 		var quattroBox = E('textarea', {
 			'style': 'width:100%;min-height:4em;font-family:monospace;font-size:12px',
-			'placeholder': 'https://example.com/quattro/token'
+			'placeholder': 'https://example.com/subscription/token'
 		}, '');
 
 		var dnsSel = E('select', { 'class': 'cbi-input-select' },
@@ -196,7 +196,7 @@ return view.extend({
 		}, '');
 
 		var routeSel = E('select', { 'class': 'cbi-input-select' }, [
-			E('option', { 'value': 'quattro' }, _('QuattroWrt — моя маршрутизация (по умолчанию)')),
+			E('option', { 'value': 'quattro' }, _('RosenWRT - лучший выбор')),
 			E('option', { 'value': 'direct_except_list' },
 				_('Everything direct, except the selected lists')),
 			E('option', { 'value': 'proxy_except_ru' },
@@ -229,7 +229,8 @@ return view.extend({
 		 * name says a country is there nothing to choose. */
 		function fillCountries(selected) {
 			var found = aiFound || {};
-			var codes = Object.keys(found).sort(function (a, b) { return found[b] - found[a] || (a < b ? -1 : 1); });
+			var codes = Object.keys(found).filter(function (c) { return !!gen.COUNTRIES[c]; })
+				.sort(function (a, b) { return found[b] - found[a] || (a < b ? -1 : 1); });
 			if (selected && codes.indexOf(selected) < 0 && gen.COUNTRIES[selected]) codes.unshift(selected);
 			var usable = codes.filter(function (c) { return gen.AI_BLOCKED.indexOf(c) < 0; });
 			var opts = [];
@@ -250,8 +251,9 @@ return view.extend({
 
 		/* Node names from the pasted links, and from each subscription as the
 		 * router downloads it; once per set of nodes. */
+		var subscriptionMetadata = {};
 		function scanCountries(force) {
-			var subs = gen.subscriptionsOf(subsBox.value);
+			var subs = gen.subscriptionsOf(subsBox.value).concat(routeSel.value === 'quattro' ? gen.subscriptionsOf(quattroBox.value) : []);
 			var key = subs.join('\n') + '\n' + linksBox.value;
 			if (!force && key === aiScanKey) return aiScan;
 			aiScanKey = key;
@@ -261,6 +263,9 @@ return view.extend({
 			return aiScan = Promise.all(subs.map(function (u) {
 				return fs.exec(CONFCTL, ['subfetch', u]).then(function (r) {
 					if (r.code !== 0) { failed++; return; }
+					/* Keep only the title comment, not private expanded node data. */
+					var title = (r.stdout || '').match(/^# clashwrt-profile-title: [A-Za-z0-9+/=]+\s*$/m);
+					subscriptionMetadata[u] = title ? title[0] : '';
 					names = names.concat(gen.subNodeNames(r.stdout || ''));
 				}).catch(function () { failed++; });
 			})).then(function () {
@@ -268,7 +273,7 @@ return view.extend({
 				var found = {}, unknown = 0;
 				names.forEach(function (n) {
 					var c = gen.countryOf(n);
-					if (c) found[c] = (found[c] || 0) + 1; else unknown++;
+					if (c && gen.COUNTRIES[c]) found[c] = (found[c] || 0) + 1; else unknown++;
 				});
 				aiFound = found;
 				fillCountries(aiCountrySel.value);
@@ -565,6 +570,7 @@ return view.extend({
 				externalUi: uciGet('mihomo_dir', '/etc/mihomo') + '/ui',
 				subscriptions: gen.subscriptionsOf(ans.subs),
 				quattroSubscriptions: gen.subscriptionsOf(ans.quattroSubs),
+				subscriptionMetadata: subscriptionMetadata,
 				proxies: gen.parseLinks(ans.links).proxies,
 				dnsPreset: ans.dnsPreset,
 				dnsServers: servers,
@@ -626,7 +632,7 @@ return view.extend({
 		}
 		function groupOk(ans) {
 			if (!validSecondary(ans)) {
-				say(out, false, _('Quattro: используйте только ссылки подписки http:// или https://, по одной на строку.'));
+				say(out, false, _('Дополнительные подписки: используйте только ссылки http:// или https://, по одной на строку.'));
 				return false;
 			}
 			if (genGroup(ans))
@@ -816,7 +822,7 @@ return view.extend({
 				row(_('Nodes'), _('%d subscription(s), %d node link(s)').format(subs + gen.subscriptionsOf(ans.quattroSubs).length, links)),
 				row(_('Routing'), routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].text : ans.routing),
 				ans.routing === 'direct_except_list' ? row(_('Lists'), lists.length ? lists.join(', ') : _('none')) : '',
-				row(_('AI services'), ans.routing === 'quattro' ? _('Fastest eligible primary node; unsupported countries excluded') : !ans.aiGroup ? _('like other traffic')
+				row(_('AI services'), ans.routing === 'quattro' ? _('Fastest eligible node from all subscriptions; unsupported countries excluded') : !ans.aiGroup ? _('like other traffic')
 					: ans.aiCountry ? _('through one server in %s').format(gen.flagOf(ans.aiCountry) + ' ' + gen.COUNTRIES[ans.aiCountry][0])
 					: _('through one server')),
 				ans.extraDomains.length ? row(_('Sites'), _('%d, to %s').format(ans.extraDomains.length, ans.extraGroup)) : '',
@@ -895,7 +901,7 @@ return view.extend({
 			dom.content(mainOut, lines);
 			pickMode(log)
 				/* the country list may still be on its way from the subscription */
-				.then(function () { return aiCb.checked && routeSel.value !== 'quattro' ? scanCountries(false) : null; })
+				.then(function () { return aiCb.checked || routeSel.value === 'quattro' ? scanCountries(false) : null; })
 				.then(function () { ans = collect(); log(_('Saving your answers…')); return saveAnswers(ans); })
 				.then(function () {
 					log(_('Writing and checking the configuration…'));
@@ -960,7 +966,7 @@ return view.extend({
 		var titles = [];
 		function go(n) {
 			if (n === 3) refreshSummary();
-			if (n === 2 && aiCb.checked && routeSel.value !== 'quattro') scanCountries(false);
+			if (n === 2 && (aiCb.checked || routeSel.value === 'quattro')) scanCountries(false);
 			cur = n;
 			stepEls.forEach(function (el, i) { el.style.display = (i + 1 === n) ? '' : 'none'; });
 			dom.content(progress, titles.map(function (t, i) {
@@ -982,7 +988,7 @@ return view.extend({
 							return;
 						}
 						if (!validSecondary(collect())) {
-							dom.content(nodesErr, _('Quattro: используйте только ссылки подписки http:// или https://, по одной на строку.'));
+							dom.content(nodesErr, _('Дополнительные подписки: используйте только ссылки http:// или https://, по одной на строку.'));
 							quattroBox.focus();
 							return;
 						}
@@ -1006,7 +1012,7 @@ return view.extend({
 		stepEls = [
 			step(1, titles[0], _('Paste what your VPN provider gave you: a subscription link, or node links. One per line, in any order.'), [
 				nodesBox,
-				label(_('Дополнительная подписка Quattro (необязательно)'), _('Основная подписка выше используется для Proxy и AI; обе — для Auto и RU. Без дополнительной подписки группа Quattro использует основную. Ссылки хранятся только на роутере.')),
+				label(_('Дополнительные подписки (необязательно)'), _('Каждая подписка получает свою группу Sub 1, Sub 2… в порядке ввода. Auto, Proxy, AI и RU используют все подписки; для AI сохраняются исключения стран. Название провайдера не угадывается. Ссылки хранятся только на роутере.')),
 				quattroBox,
 				nodesErr,
 				detected,
@@ -1016,7 +1022,6 @@ return view.extend({
 			step(2, titles[1], _('Choose what goes through the VPN. The defaults suit most people.'), [
 				label(_('Routing strategy')),
 				routeSel,
-				E('p', {}, _('QuattroWrt: Авито → RU; российские сервисы → DIRECT; AI → отдельный Auto без неподдерживаемых стран; списки блокировок → Proxy; остальное → Proxy. LTE и «Белый список» исключаются. RU требует российского узла; при его отсутствии не выбирается иностранный узел.')),
 
 				label(_('Lists'), _('Used by the "everything direct, except…" strategy.')),
 				setList,

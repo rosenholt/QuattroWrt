@@ -555,7 +555,7 @@ return view.extend({
 				E('h3', { 'style': 'margin-top:0' }, _('ClashWrt is installed')),
 				E('p', {}, _('One step is left: tell it about your VPN. The wizard takes about two minutes and switches everything on at the end.')),
 				E('a', { 'class': 'cbi-button cbi-button-positive', 'style': 'font-size:110%;padding:.5em 1.4em;display:inline-block',
-					'href': L.url('admin', 'services', 'clashwrt', 'wizard') }, 'Настроить QuattroWrt')
+					'href': L.url('admin', 'services', 'clashwrt', 'wizard') }, 'Настроить RosenWRT')
 			]) : '',
 			E('div', { 'class': 'cbi-section' }, [
 				E('div', { 'style': 'font-size:120%' }, [ pillBox, msgBox, updBox ]),

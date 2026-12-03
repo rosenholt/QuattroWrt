@@ -29,7 +29,7 @@ assert.ok(install.indexOf('Fresh installs only') >= 0);
 assert.ok(install.indexOf('sysupgrade -b') < install.indexOf('STARTED=1'));
 assert.ok(install.indexOf('sha256sum -c -') < install.indexOf('STARTED=1'));
 assert.ok(!/https?:\/\/[^\s'"]*(?:token=|password=)/.test(install));
-console.log('ok - ' + count + ' QuattroWrt generator variants and installer safeguards');
+console.log('ok - ' + count + ' RosenWRT generator variants and installer safeguards');
 
 var profile = gen.generate({
 	routing: 'quattro', subscriptions: ['https://primary.example.invalid/sub'],
@@ -40,11 +40,12 @@ var profile = gen.generate({
 		{ name: '🇳🇱 Netherlands', type: 'socks5', server: '127.0.0.1', port: 1080 },
 		{ name: '🇷🇺 Russia', type: 'socks5', server: '127.0.0.1', port: 1080 },
 		{ name: 'Белый список', type: 'socks5', server: '127.0.0.1', port: 1080 },
+		{ name: '❗ Белые списки ниже', type: 'socks5', server: '127.0.0.1', port: 1080 },
 		{ name: 'LTE test', type: 'socks5', server: '127.0.0.1', port: 1080 }
 	]
 });
 var expectedRules = ['IN-NAME,clashwrt-fetch,Proxy'];
-['avito.ru', 'avito.st', 'avito.com', 'avito.tech'].forEach(function (d) { expectedRules.push('DOMAIN-SUFFIX,' + d + ',RU'); });
+['avito.ru', 'avito.st', 'avito.com', 'avito.tech'].forEach(function (d) { expectedRules.push('DOMAIN-SUFFIX,' + d + ',DIRECT'); });
 ['2gis.ru', '2gis.com', 'yandex.ru', 'yandex.net', 'yandex.cloud', 'ya.ru',
 	'vk.com', 'vk.ru', 'mail.ru', 'ok.ru', 'ozon.ru', 'wildberries.ru',
 	'sber.ru', 'sberbank.ru', 'gosuslugi.ru', 'nalog.ru', 'mos.ru', 'kinopoisk.ru',
@@ -60,15 +61,21 @@ assert.deepStrictEqual(actualRules, expectedRules, 'exact routing rules and prec
 function group(yaml, name) { return yaml.split('  - name: ' + name + '\n')[1].split(/  - name: |rule-providers:/)[0]; }
 assert.ok(/use: \[primary1, quattro1\]/.test(group(profile, 'Auto')));
 assert.ok(/filter: '🇷🇺'/.test(group(profile, 'RU')));
-assert.ok(/use: \[primary1\]/.test(group(profile, 'AI')));
+assert.ok(/use: \[primary1, quattro1\]/.test(group(profile, 'AI')));
 assert.ok(/exclude-filter:/.test(group(profile, 'AI')));
 assert.ok(!/🇷🇺 Russia/.test(group(profile, 'AI')));
-assert.ok(/use: \[quattro1\]/.test(group(profile, 'Quattro')));
+assert.ok(/use: \[primary1\]/.test(group(profile, 'Sub 1')));
+assert.ok(/use: \[quattro1\]/.test(group(profile, 'Sub 2')));
+assert.ok(!/quattro1/.test(group(profile, 'Sub 1')));
+assert.ok(!/primary1/.test(group(profile, 'Sub 2')));
+assert.ok(!/Белые списки/.test(profile));
 assert.ok(!/name: '(?:Белый список|LTE test)'/.test(profile));
 assert.ok(!/ProxyUDP/.test(profile));
-assert.deepStrictEqual(gen.groupNames(profile.split('\n')), ['Auto', 'RU', 'Proxy', 'AI', 'Quattro', 'GLOBAL']);
+assert.deepStrictEqual(gen.groupNames(profile.split('\n')), ['Auto', 'RU', 'Proxy', 'AI', 'Sub 1', 'Sub 2', 'GLOBAL']);
 var answers = gen.parseConfig(profile);
 assert.strictEqual(answers.routing, 'quattro');
+assert.strictEqual(gen.parseConfig(profile.replace(/# RosenWRT /g, '# QuattroWrt ')).routing, 'quattro');
+assert.ok(profile.indexOf('# RosenWRT routing:') >= 0);
 assert.deepStrictEqual(answers.subs, ['https://primary.example.invalid/sub']);
 assert.deepStrictEqual(answers.quattroSubs, ['https://secondary.example.invalid/sub']);
 assert.deepStrictEqual(answers.extraDomains, []);
@@ -76,6 +83,16 @@ var extra = gen.parseConfig(gen.generate({ routing: 'quattro', extraDomains: ['e
 assert.deepStrictEqual(extra.extraDomains, ['example.org']);
 assert.strictEqual(extra.extraGroup, 'DIRECT');
 var fallback = gen.generate({ routing: 'quattro', subscriptions: ['https://primary.example.invalid/sub'] });
-assert.ok(/use: \[primary1\]/.test(group(fallback, 'Quattro')));
+assert.ok(/use: \[primary1\]/.test(group(fallback, 'Sub 1')));
+assert.ok(!/name: Sub 2/.test(fallback));
+var multi = gen.generate({ routing: 'quattro',
+	subscriptions: ['https://one.invalid/sub', 'https://two.invalid/sub'],
+	quattroSubscriptions: ['https://three.invalid/sub', 'https://four.invalid/sub'] });
+['primary1', 'primary2', 'quattro1', 'quattro2'].forEach(function (provider, i) {
+	assert.ok(group(multi, 'Sub ' + (i + 1)).indexOf('use: [' + provider + ']') >= 0);
+});
+assert.ok(/use: \[primary1, primary2, quattro1, quattro2\]/.test(group(multi, 'AI')));
+assert.deepStrictEqual(gen.parseConfig(multi).subs, ['https://one.invalid/sub', 'https://two.invalid/sub']);
+assert.deepStrictEqual(gen.parseConfig(multi).quattroSubs, ['https://three.invalid/sub', 'https://four.invalid/sub']);
 assert.ok(/- REJECT/.test(group(gen.generate({ routing: 'quattro', proxies: sample }), 'RU')));
 console.log('ok - Quattro routing policy, provider isolation, exclusions and round-trip');

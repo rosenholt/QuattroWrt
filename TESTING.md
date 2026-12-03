@@ -1,5 +1,19 @@
 # Validation
 
+## RosenWRT working-tree changes
+
+- JavaScript suites pass with isolated subscription groups, all-provider AI,
+  subscription metadata naming, and EU/unknown flags in wizard input.
+- Generated presets route all four Avito domain suffixes to DIRECT and read
+  both legacy QuattroWrt and new RosenWRT configuration markers.
+- Deployed the content-stamped wizard, overview and generator on the Cudy test
+  router, with a private backup. The running controller reports DIRECT for
+  all four Avito rules; unrelated configuration and selector choices are retained.
+- Router-originated HTTPS connectivity returned 204; Avito returned 429.
+  Successful browser access to Avito is not yet confirmed.
+- These changes are not a new packaged release. The v0.1.1 installer still
+  downloads its original, checksum-pinned legacy-named archive.
+
 ## v0.1.1 routing preset
 
 - JavaScript regression tests cover exact rule order, group/provider membership,

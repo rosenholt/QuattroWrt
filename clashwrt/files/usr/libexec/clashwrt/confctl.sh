@@ -381,15 +381,25 @@ do_import() {
 # through rpcd to the page. The User-Agent asks for Clash YAML, which names
 # the nodes the way mihomo will see them.
 do_subfetch() {
-	local url="$1"
+	local url="$1" headers title
 	case "$url" in
 		http://*|https://*) ;;
 		*) die "not a subscription URL" ;;
 	esac
 	case "$url" in *[[:space:]]*) die "not a subscription URL" ;; esac
 	[ "${#url}" -le 2048 ] || die "the URL is too long"
-	cw_curl -sSL --fail --proto '=http,https' --proto-redir '=http,https' -m 25 \
-		--max-filesize 2097152 -A 'clash.meta' "$url" || die "could not download the subscription"
+	headers="$(mktemp /tmp/clashwrt-subheaders.XXXXXX)" || die "cannot create header file"
+	chmod 600 "$headers"
+	if ! cw_curl -sSL --fail --proto '=http,https' --proto-redir '=http,https' -m 25 \
+		--max-filesize 2097152 -D "$headers" -A 'clash.meta' "$url"; then
+		rm -f "$headers"
+		die "could not download the subscription"
+	fi
+	title="$(awk 'tolower($0) ~ /^profile-title:/ { sub(/^[^:]*:[ \t]*/, ""); sub(/\r$/, ""); title=$0 } END { print title }' "$headers")"
+	rm -f "$headers"
+	# A YAML comment keeps the existing node scanner/backward compatibility.
+	[ -z "$title" ] || printf '\n# clashwrt-profile-title: %s\n' "$(printf '%s' "$title" | base64 | tr -d '\n')"
+	return 0
 }
 
 case "${1:-}" in

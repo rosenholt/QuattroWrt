@@ -181,17 +181,21 @@ setTimeout(function () {
 	/* Exercise the new default through the same apply/save path, including
 	 * validation and a second render from private local UCI answers. */
 	store = {};
+	/* Real subscriptions include EU/unknown flags; these are not entries in
+	 * COUNTRIES and must not break title scanning or Apply. */
+	SUB += '  - { name: "🇪🇺 Авто", type: vless, server: e }\n' +
+		'  - { name: "🇿🇿 Unknown", type: vless, server: f }\n';
 	var qp = view.render([ null, { code: 0, stdout: '' } ]);
 	function findButton(label) {
 		return qp.find(function (e) { return e.tagName === 'button' && e.text() === label; })[0];
 	}
 	var main = qp.find(function (e) { return e.attrs['aria-describedby'] === 'cw-nodes-err'; })[0];
-	var secondary = qp.find(function (e) { return /example.com\/quattro/.test(e.attrs.placeholder || ''); })[0];
+	var secondary = qp.find(function (e) { return /example.com\/subscription/.test(e.attrs.placeholder || ''); })[0];
 	main.value = 'https://primary.example/sub';
 	main.listeners.input.forEach(function (f) { f({ target: main }); });
 	secondary.value = 'vless://not-a-subscription';
 	click(findButton('Next'));
-	assert.ok(/Quattro:/.test(qp.text()));
+	assert.ok(/Дополнительные подписки:/.test(qp.text()));
 	assert.ok(!store.wizard);
 	secondary.value = 'https://secondary.example/sub';
 	click(findButton('Next'));
@@ -203,11 +207,17 @@ setTimeout(function () {
 			assert.deepStrictEqual(store.wizard.subscription, ['https://primary.example/sub']);
 			assert.deepStrictEqual(store.wizard.quattro_subscription, ['https://secondary.example/sub']);
 			assert.strictEqual(gen.parseConfig(written).routing, 'quattro');
+			assert.ok(/name: Sub 1/.test(written));
+			assert.ok(/name: Sub 2/.test(written));
+			var ai = written.split('  - name: AI\n')[1].split('  - name: ')[0];
+			assert.ok(/use: \[primary1, quattro1\]/.test(ai));
+			assert.ok(/exclude-filter:/.test(ai));
 			assert.ok(/Done: the VPN works/.test(qp.text()));
+			assert.ok(!/Cannot read properties/.test(qp.text()));
 			var again = view.readAnswers(gen.parseConfig(written), true);
 			assert.strictEqual(again.quattroSubs, 'https://secondary.example/sub');
 			var reload = view.render([null, {code: 0, stdout: written}]);
-			var field = reload.find(function (e) { return /example.com\/quattro/.test(e.attrs.placeholder || ''); })[0];
+			var field = reload.find(function (e) { return /example.com\/subscription/.test(e.attrs.placeholder || ''); })[0];
 			assert.strictEqual(field.value, 'https://secondary.example/sub');
 		});
 		console.log(n + ' total wizard tests passed');
