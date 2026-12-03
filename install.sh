@@ -80,7 +80,7 @@ printf 'mode: rule\nlog-level: warning\nrules:\n  - MATCH,DIRECT\n' > "$WORK/pro
 "$CORE" -t -d "$WORK/probe" || die "Core self-test failed."
 fetch "$RELEASE/quattrowrt-v$VERSION.tar.gz" "$WORK/source.tar.gz"
 fetch "$RELEASE/SHA256SUMS" "$WORK/sums"
-EXPECTED="$(awk -v n="quattrowrt-v$VERSION.tar.gz" '$2 == n {print $1}' "$WORK/sums")"
+EXPECTED="$(awk -v n="quattrowrt-v$VERSION.tar.gz" '{sub(/^\*/, "", $2); sub(/\r$/, "", $2)} $2 == n {print $1}' "$WORK/sums")"
 [ "${#EXPECTED}" = 64 ] || die "Missing release checksum."
 echo "$EXPECTED  $WORK/source.tar.gz" | sha256sum -c - || die "Source SHA-256 mismatch."
 mkdir "$WORK/source"
