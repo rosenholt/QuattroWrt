@@ -82,6 +82,7 @@ return view.extend({
 			return {
 				source: 'uci',
 				subs: gl('subscription').join('\n'),
+				quattroSubs: gl('quattro_subscription').join('\n'),
 				links: gl('link').join('\n'),
 				dnsPreset: g('dns_preset', gen.DEFAULT_DNS),
 				fakeIp: g('fake_ip', '0') === '1',
@@ -106,8 +107,8 @@ return view.extend({
 
 		return {
 			source: 'none',
-			subs: '', links: '', dnsPreset: gen.DEFAULT_DNS, dnsCustom: '', fakeIp: false, tunStack: 'system',
-			routing: 'direct_except_list', ruleSets: [], udpSplit: false, autoBest: true, aiGroup: true, aiCountry: '',
+			subs: '', quattroSubs: '', links: '', dnsPreset: gen.DEFAULT_DNS, dnsCustom: '', fakeIp: false, tunStack: 'system',
+			routing: 'quattro', ruleSets: [], udpSplit: false, autoBest: true, aiGroup: true, aiCountry: '',
 			yandexDns: true, udpFilter: DEFAULT_UDP_FILTER, tcpFilter: '',
 			extraDomains: [], extraGroup: 'Proxy'
 		};
@@ -129,12 +130,13 @@ return view.extend({
 		return {
 			source: 'config',
 			subs: cfg.subs.join('\n'),
+			quattroSubs: (cfg.quattroSubs || []).join('\n'),
 			links: '',
 			dnsPreset: dnsPreset,
 			fakeIp: cfg.fakeIp,
 			tunStack: cfg.tunStack || 'system',
 			dnsCustom: (cfg.placeholder || preset) ? '' : cfg.dnsServers.join('\n'),
-			routing: cfg.routing || 'direct_except_list',
+			routing: cfg.placeholder ? 'quattro' : (cfg.routing || 'direct_except_list'),
 			ruleSets: cfg.ruleSets,
 			udpSplit: cfg.udpSplit,
 			/* a config written elsewhere has no Auto group; offer it anyway */
@@ -178,6 +180,10 @@ return view.extend({
 			'style': 'width:100%;min-height:5em;font-family:monospace;font-size:12px',
 			'placeholder': 'vless://…\nhysteria2://…'
 		}, '');
+		var quattroBox = E('textarea', {
+			'style': 'width:100%;min-height:4em;font-family:monospace;font-size:12px',
+			'placeholder': 'https://example.com/quattro/token'
+		}, '');
 
 		var dnsSel = E('select', { 'class': 'cbi-input-select' },
 			Object.keys(gen.DNS_PRESETS).map(function (k) {
@@ -190,6 +196,7 @@ return view.extend({
 		}, '');
 
 		var routeSel = E('select', { 'class': 'cbi-input-select' }, [
+			E('option', { 'value': 'quattro' }, _('QuattroWrt — моя маршрутизация (по умолчанию)')),
 			E('option', { 'value': 'direct_except_list' },
 				_('Everything direct, except the selected lists')),
 			E('option', { 'value': 'proxy_except_ru' },
@@ -422,6 +429,7 @@ return view.extend({
 
 		function applyAnswers(ans) {
 			subsBox.value = ans.subs;
+			quattroBox.value = ans.quattroSubs || '';
 			linksBox.value = ans.links;
 			nodesBox.value = [ ans.subs, ans.links ].filter(function (x) { return x && x.trim(); }).join('\n');
 			ignored = 0;
@@ -443,6 +451,7 @@ return view.extend({
 			sites = gen.normDomains(ans.extraDomains);
 			fillGroups(ans.extraGroup);
 			renderChips();
+			syncRouting();
 			updateDetected();
 			refreshPreview();
 		}
@@ -488,6 +497,20 @@ return view.extend({
 		}
 
 		nodesBox.addEventListener('input', function () { splitNodes(); updateDetected(); });
+		function syncRouting() {
+			var preset = routeSel.value === 'quattro';
+			[splitCb, autoCb, aiCb, aiCountrySel].forEach(function (el) { el.disabled = preset; });
+			Object.keys(setBoxes).forEach(function (k) { setBoxes[k].disabled = preset; });
+			quattroBox.disabled = !preset;
+			if (preset) {
+				splitCb.checked = false;
+				autoCb.checked = aiCb.checked = true;
+				Object.keys(setBoxes).forEach(function (k) {
+					setBoxes[k].checked = k === 'ru-bundle' || k === 're-filter';
+				});
+			}
+		}
+		routeSel.addEventListener('change', function () { syncRouting(); refreshPreview(); });
 		/* the AI group is a target for sites only while it is generated */
 		aiCb.addEventListener('change', function () {
 			fillGroups(groupSel.value === gen.AI_GROUP && !aiCb.checked ? 'Proxy' : groupSel.value);
@@ -500,6 +523,7 @@ return view.extend({
 			var sets = Object.keys(setBoxes).filter(function (k) { return setBoxes[k].checked; });
 			return {
 				subs: subsBox.value,
+				quattroSubs: routeSel.value === 'quattro' ? quattroBox.value : '',
 				links: linksBox.value,
 				dnsPreset: dnsSel.value,
 				dnsCustom: dnsCustom.value,
@@ -540,6 +564,7 @@ return view.extend({
 				selfMark: uciGet('self_mark', 2),
 				externalUi: uciGet('mihomo_dir', '/etc/mihomo') + '/ui',
 				subscriptions: gen.subscriptionsOf(ans.subs),
+				quattroSubscriptions: gen.subscriptionsOf(ans.quattroSubs),
 				proxies: gen.parseLinks(ans.links).proxies,
 				dnsPreset: ans.dnsPreset,
 				dnsServers: servers,
@@ -570,6 +595,7 @@ return view.extend({
 				if (arr.length) uci.set('clashwrt', 'wizard', k, arr);
 			};
 			setList('subscription', gen.subscriptionsOf(ans.subs));
+			setList('quattro_subscription', gen.subscriptionsOf(ans.quattroSubs));
 			setList('link', (ans.links || '').split(/[\r\n]+/)
 				.map(function (s) { return s.trim(); })
 				.filter(function (s) { return s.indexOf('://') > 0; }));
@@ -599,6 +625,10 @@ return view.extend({
 				(ans.aiGroup && ans.extraGroup === gen.AI_GROUP);
 		}
 		function groupOk(ans) {
+			if (!validSecondary(ans)) {
+				say(out, false, _('Quattro: используйте только ссылки подписки http:// или https://, по одной на строку.'));
+				return false;
+			}
 			if (genGroup(ans))
 				return true;
 			say(out, false, _('A generated configuration only has the Proxy group. Pick Proxy or DIRECT, or use "Add to current config only" to target "%s".')
@@ -609,6 +639,11 @@ return view.extend({
 		function hasNodes(ans) {
 			return gen.subscriptionsOf(ans.subs).length > 0 || gen.parseLinks(ans.links).proxies.length > 0;
 		}
+		function validSecondary(ans) {
+			return !(ans.quattroSubs || '').split(/[\r\n]+/).some(function (s) {
+				return s.trim() && !/^https?:\/\/\S+$/i.test(s.trim());
+			});
+		}
 
 		/* The preview is the generated config for whatever the form says right
 		 * now, so it is rebuilt on load and after every change instead of only
@@ -616,7 +651,7 @@ return view.extend({
 		 * was pre-filled and looks as if nothing happened. */
 		function refreshPreview() {
 			var ans = collect();
-			var good = hasNodes(ans) && genGroup(ans);
+			var good = hasNodes(ans) && genGroup(ans) && validSecondary(ans);
 			preview.value = good ? gen.generate(buildOptions(ans)) : '';
 			previewKind = good ? 'generate' : '';
 			return good;
@@ -778,10 +813,10 @@ return view.extend({
 				return E('div', { 'style': 'margin:2px 0' }, [ E('span', { 'style': 'opacity:.7' }, [ k + ': ' ]), E('strong', {}, [ v ]) ]);
 			};
 			dom.content(summaryBox, [
-				row(_('Nodes'), _('%d subscription(s), %d node link(s)').format(subs, links)),
+				row(_('Nodes'), _('%d subscription(s), %d node link(s)').format(subs + gen.subscriptionsOf(ans.quattroSubs).length, links)),
 				row(_('Routing'), routeSel.options[routeSel.selectedIndex] ? routeSel.options[routeSel.selectedIndex].text : ans.routing),
 				ans.routing === 'direct_except_list' ? row(_('Lists'), lists.length ? lists.join(', ') : _('none')) : '',
-				row(_('AI services'), !ans.aiGroup ? _('like other traffic')
+				row(_('AI services'), ans.routing === 'quattro' ? _('Fastest eligible primary node; unsupported countries excluded') : !ans.aiGroup ? _('like other traffic')
 					: ans.aiCountry ? _('through one server in %s').format(gen.flagOf(ans.aiCountry) + ' ' + gen.COUNTRIES[ans.aiCountry][0])
 					: _('through one server')),
 				ans.extraDomains.length ? row(_('Sites'), _('%d, to %s').format(ans.extraDomains.length, ans.extraGroup)) : '',
@@ -860,7 +895,7 @@ return view.extend({
 			dom.content(mainOut, lines);
 			pickMode(log)
 				/* the country list may still be on its way from the subscription */
-				.then(function () { return aiCb.checked ? scanCountries(false) : null; })
+				.then(function () { return aiCb.checked && routeSel.value !== 'quattro' ? scanCountries(false) : null; })
 				.then(function () { ans = collect(); log(_('Saving your answers…')); return saveAnswers(ans); })
 				.then(function () {
 					log(_('Writing and checking the configuration…'));
@@ -925,7 +960,7 @@ return view.extend({
 		var titles = [];
 		function go(n) {
 			if (n === 3) refreshSummary();
-			if (n === 2 && aiCb.checked) scanCountries(false);
+			if (n === 2 && aiCb.checked && routeSel.value !== 'quattro') scanCountries(false);
 			cur = n;
 			stepEls.forEach(function (el, i) { el.style.display = (i + 1 === n) ? '' : 'none'; });
 			dom.content(progress, titles.map(function (t, i) {
@@ -944,6 +979,11 @@ return view.extend({
 						if (!hasNodes(collect())) {
 							dom.content(nodesErr, _('Paste a subscription URL or at least one node link.'));
 							nodesBox.focus();
+							return;
+						}
+						if (!validSecondary(collect())) {
+							dom.content(nodesErr, _('Quattro: используйте только ссылки подписки http:// или https://, по одной на строку.'));
+							quattroBox.focus();
 							return;
 						}
 					}
@@ -966,6 +1006,8 @@ return view.extend({
 		stepEls = [
 			step(1, titles[0], _('Paste what your VPN provider gave you: a subscription link, or node links. One per line, in any order.'), [
 				nodesBox,
+				label(_('Дополнительная подписка Quattro (необязательно)'), _('Основная подписка выше используется для Proxy и AI; обе — для Auto и RU. Без дополнительной подписки группа Quattro использует основную. Ссылки хранятся только на роутере.')),
+				quattroBox,
 				nodesErr,
 				detected,
 				nav(1)
@@ -974,6 +1016,7 @@ return view.extend({
 			step(2, titles[1], _('Choose what goes through the VPN. The defaults suit most people.'), [
 				label(_('Routing strategy')),
 				routeSel,
+				E('p', {}, _('QuattroWrt: Авито → RU; российские сервисы → DIRECT; AI → отдельный Auto без неподдерживаемых стран; списки блокировок → Proxy; остальное → Proxy. LTE и «Белый список» исключаются. RU требует российского узла; при его отсутствии не выбирается иностранный узел.')),
 
 				label(_('Lists'), _('Used by the "everything direct, except…" strategy.')),
 				setList,

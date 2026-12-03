@@ -112,6 +112,19 @@ t('three steps, the first shown', function () {
 	assert.deepStrictEqual(shown(), [ '1' ]);
 });
 
+t('fresh installs default to Quattro routing; secondary subscriptions survive reload', function () {
+	var route = page.find(function (e) { return e.tagName === 'select' && e.options.some(function (o) { return o.value === 'quattro'; }); })[0];
+	assert.strictEqual(route.value, 'quattro');
+	var text = gen.generate({ routing: 'quattro', subscriptions: ['https://primary.example/sub'], quattroSubscriptions: ['https://secondary.example/sub'] });
+	var ans = view.answersFromConfig(gen.parseConfig(text));
+	assert.strictEqual(ans.routing, 'quattro');
+	assert.strictEqual(ans.subs, 'https://primary.example/sub');
+	assert.strictEqual(ans.quattroSubs, 'https://secondary.example/sub');
+	/* Keep the inherited country-choice test below on its original strategy. */
+	route.value = 'direct_except_list';
+	route.listeners.change.forEach(function (f) { f({ target: route }); });
+});
+
 t('Next refuses without nodes and says so at the field', function () {
 	click(btn('Next')[0]);
 	assert.deepStrictEqual(shown(), [ '1' ]);
@@ -165,4 +178,38 @@ setTimeout(function () {
 		assert.strictEqual(gen.parseConfig(preview.value).aiCountry, 'NL');
 	});
 	console.log(n + ' wizard tests passed');
+	/* Exercise the new default through the same apply/save path, including
+	 * validation and a second render from private local UCI answers. */
+	store = {};
+	var qp = view.render([ null, { code: 0, stdout: '' } ]);
+	function findButton(label) {
+		return qp.find(function (e) { return e.tagName === 'button' && e.text() === label; })[0];
+	}
+	var main = qp.find(function (e) { return e.attrs['aria-describedby'] === 'cw-nodes-err'; })[0];
+	var secondary = qp.find(function (e) { return /example.com\/quattro/.test(e.attrs.placeholder || ''); })[0];
+	main.value = 'https://primary.example/sub';
+	main.listeners.input.forEach(function (f) { f({ target: main }); });
+	secondary.value = 'vless://not-a-subscription';
+	click(findButton('Next'));
+	assert.ok(/Quattro:/.test(qp.text()));
+	assert.ok(!store.wizard);
+	secondary.value = 'https://secondary.example/sub';
+	click(findButton('Next'));
+	click(findButton('Next'));
+	click(findButton('Apply and switch on'));
+	setTimeout(function () {
+		t('Quattro default applies and saves both private subscriptions separately', function () {
+			assert.strictEqual(store.wizard.routing, 'quattro');
+			assert.deepStrictEqual(store.wizard.subscription, ['https://primary.example/sub']);
+			assert.deepStrictEqual(store.wizard.quattro_subscription, ['https://secondary.example/sub']);
+			assert.strictEqual(gen.parseConfig(written).routing, 'quattro');
+			assert.ok(/Done: the VPN works/.test(qp.text()));
+			var again = view.readAnswers(gen.parseConfig(written), true);
+			assert.strictEqual(again.quattroSubs, 'https://secondary.example/sub');
+			var reload = view.render([null, {code: 0, stdout: written}]);
+			var field = reload.find(function (e) { return /example.com\/quattro/.test(e.attrs.placeholder || ''); })[0];
+			assert.strictEqual(field.value, 'https://secondary.example/sub');
+		});
+		console.log(n + ' total wizard tests passed');
+	}, 200);
 }, 200);

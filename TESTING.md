@@ -1,4 +1,20 @@
-# Validation for v0.1.0 preview
+# Validation
+
+## v0.1.1 routing preset
+
+- JavaScript regression tests cover exact rule order, group/provider membership,
+  inline/provider exclusions, separate subscription reload and fresh wizard defaults.
+- The routing policy was compared read-only against the source router: no router
+  configuration, selected nodes or networking was changed.
+- The first rule additionally routes the local subscription-fetch listener to
+  Proxy; it does not change ordinary LAN routing.
+- Pinned ARM64 meow accepted generated inline-only and two-subscription configs
+  with `-t` in the isolated VM. This is offline validation: uncached rule-provider
+  payloads remain empty during the test, not proof of successful list downloads.
+  The core was not started for traffic interception; the VM was shut down after.
+- No browser-driven activation with real subscriptions is claimed.
+
+## v0.1.0 installation baseline
 
 - GitHub Actions on Linux: static checks, JavaScript and shell regression suites,
   plus the inherited disposable-container installer tests.

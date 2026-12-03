@@ -3,7 +3,7 @@
 # QuattroWrt fresh installer. Subscription input belongs ONLY in local LuCI.
 set -eu
 umask 077
-VERSION=0.1.0
+VERSION=0.1.1
 BUILD=52d9b14
 RELEASE="https://github.com/rosenholt/QuattroWrt/releases/download/v$VERSION"
 CORE_RELEASE=https://github.com/meow-rs/meow-rs/releases/download/Prerelease-Alpha
