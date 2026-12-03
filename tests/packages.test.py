@@ -28,6 +28,7 @@ with tempfile.TemporaryDirectory() as work:
     # Unsigned fixture acceptance here does not replace the trust tests above.
     payload = work / "fixture"
     payload.mkdir()
+    payload.chmod(0o755)
     fixture = work / "prerequisites.apk"
     dependencies = ["luci-base", "rpcd", "firewall4", "nftables", "ip-full",
                     "kmod-nft-nat", "kmod-nft-tproxy", "kmod-tun", "curl", "ca-bundle", "socat"]
@@ -43,6 +44,9 @@ with tempfile.TemporaryDirectory() as work:
                     "add", "--allow-untrusted", str(fixture),
                     str(dist / "rosenmeow-x86_64.apk")], check=True)
     assert (database / "usr/bin/meow").is_file()
+    assert database.stat().st_mode & 0o777 == 0o755
+    assert (database / "usr").stat().st_mode & 0o777 == 0o755
+    assert (database / "etc").stat().st_mode & 0o777 == 0o755
     assert (database / "usr/bin/meow").stat().st_uid == 0
     assert (database / "usr/bin/meow").stat().st_gid == 0
     assert (database / "etc/config/clashwrt").is_file()

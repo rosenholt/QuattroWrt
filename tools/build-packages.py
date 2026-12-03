@@ -53,6 +53,7 @@ def copy(root, name, source, mode=0o644):
 
 
 def stage(bundle, root, target):
+    root.chmod(0o755)
     metadata = json.loads((bundle / "BUILD.json").read_text())
     if metadata["commit"] != subprocess.check_output(
             ["git", "-c", f"safe.directory={ROOT}", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip():

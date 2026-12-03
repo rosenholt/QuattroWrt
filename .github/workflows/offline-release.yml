@@ -49,7 +49,7 @@ jobs:
           sudo python3 tools/build-packages.py \
             --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk \
             --key /tmp/rosenmeow-package-key.pem
-          python3 tests/packages.test.py --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk
+          sudo python3 tests/packages.test.py --apk /tmp/rosenmeow-sdk/*/staging_dir/host/bin/apk
           docker run --rm --network none -e CLASHWRT_SANDBOX=1 \
             -v "$PWD:/src:ro" alpine:3.21 sh /src/tests/packages.test.sh
       - name: Publish tested release bundles
