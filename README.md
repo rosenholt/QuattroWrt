@@ -54,3 +54,5 @@ sh /tmp/quattrowrt-install.sh
 Ядро: [meow-rs](https://github.com/meow-rs/meow-rs). Панель: [Zashboard](https://github.com/Zephyruso/zashboard). Их бинарники загружаются из upstream и не входят в этот репозиторий.
 
 Исходная документация: [EN](README.upstream.md), [RU](README.upstream.ru.md). Для установки QuattroWrt используйте инструкции **этой страницы**, а не upstream-команды.
+
+Что проверено и что пока нет: [TESTING.md](TESTING.md).
